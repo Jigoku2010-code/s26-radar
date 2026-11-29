@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-11-29T07:30:00+01:00",
+  "lastChecked": "2026-11-29T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -313,6 +313,12 @@
     }
   ],
   "alerts": [
+    {
+      "at": "2026-11-29T13:00:00+01:00",
+      "level": "ending",
+      "text": "Black Friday promos end soon: Samsung DE shop and Coolblue run until Mon 30 Nov 23:59; Samsung NL code BF26 status to confirm after that.",
+      "url": "https://www.coolblue.nl/en/mobile-phones/smartphones/samsung/black-friday/coolblues-choice"
+    },
     {
       "at": "2026-11-27T13:00:00+01:00",
       "level": "info",
