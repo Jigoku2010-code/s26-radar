@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-11-30T13:00:00+01:00",
+  "lastChecked": "2026-12-01T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -169,9 +169,9 @@
       "site": "samsung.com/nl",
       "kind": "code",
       "code": "BF26",
-      "detail": "10% off at checkout on samsung.com/nl, calculated on the price after any other promotion. The same code also works on samsung.com/be.",
+      "detail": "10% off at checkout on samsung.com/nl, calculated on the price after any other promotion. The same code also works on samsung.com/be. Black Friday code; may have ended with Black Friday (30 Nov). Check at checkout.",
       "ends": "",
-      "status": "active",
+      "status": "check",
       "url": "https://images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/Actievoorwaarden_Black_Friday_Voucher_2026_NL.pdf",
       "channel": "public"
     },
@@ -204,7 +204,7 @@
       "kind": "discount",
       "detail": "Deals appear in the app first and usually run until Cyber Monday.",
       "ends": "2026-11-30T23:59:00+01:00",
-      "status": "active",
+      "status": "expired",
       "url": "https://www.androidplanet.nl/deals/mediamarkt-black-friday-2026/",
       "channel": "public"
     },
@@ -313,6 +313,12 @@
     }
   ],
   "alerts": [
+    {
+      "at": "2026-12-01T07:30:00+01:00",
+      "level": "expired",
+      "text": "Black Friday is over: MediaMarkt NL app deals ended 30 Nov; Samsung Italy Black Friday ends today 09:00. Code BF26 on samsung.com/nl may no longer work.",
+      "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/"
+    },
     {
       "at": "2026-11-30T07:30:00+01:00",
       "level": "ending",
@@ -500,6 +506,11 @@
     },
     {
       "date": "2026-11-30",
+      "best512": 1079.0,
+      "where": "idealo (DE, last seen 22 Nov); NL low €1,099 Amazon"
+    },
+    {
+      "date": "2026-12-01",
       "best512": 1079.0,
       "where": "idealo (DE, last seen 22 Nov); NL low €1,099 Amazon"
     }
