@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-01T07:30:00+01:00",
+  "lastChecked": "2026-12-01T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -215,7 +215,7 @@
       "kind": "discount",
       "detail": "Black Friday offers on samsung.com/it until 1 December, 09:00.",
       "ends": "2026-12-01T09:00:00+01:00",
-      "status": "active",
+      "status": "expired",
       "url": "https://news.samsung.com/it/samsung-black-friday-2026-e-il-momento-giusto-per-un-nuovo-galaxy",
       "channel": "public"
     },
