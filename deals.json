@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-03T13:00:00+01:00",
+  "lastChecked": "2026-12-04T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -521,6 +521,11 @@
     },
     {
       "date": "2026-12-03",
+      "best512": 1079.0,
+      "where": "idealo (DE, last seen 22 Nov); NL low ~€1,065-1,099"
+    },
+    {
+      "date": "2026-12-04",
       "best512": 1079.0,
       "where": "idealo (DE, last seen 22 Nov); NL low ~€1,065-1,099"
     }
