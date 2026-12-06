@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-06T07:30:00+01:00",
+  "lastChecked": "2026-12-06T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -148,6 +148,17 @@
       "note": "Seen on the Android Planet tracker",
       "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
       "checked": "2026-11-29"
+    },
+    {
+      "country": "DE",
+      "site": "preisvergleich.heise.de",
+      "shop": "Heise price comparison (white)",
+      "storage": "512GB",
+      "price": 1039.9,
+      "sellerType": "shop",
+      "note": "Lowest listed offer for the white 512GB (SM-S948BZWGEUE, EU model); seller not shown in snippet — check shop rating and delivery to NL",
+      "url": "https://preisvergleich.heise.de/samsung-galaxy-s26-ultra-512gb-weiss-sm-s948bzwg-a3736465.html?va=b",
+      "checked": "2026-12-06"
     }
   ],
   "promos": [
@@ -313,6 +324,12 @@
     }
   ],
   "alerts": [
+    {
+      "at": "2026-12-06T13:00:00+01:00",
+      "level": "new-low",
+      "text": "Germany: white 512GB listed from €1,039.90 on Heise price comparison (EU model). Still above your €900 budget.",
+      "url": "https://preisvergleich.heise.de/samsung-galaxy-s26-ultra-512gb-weiss-sm-s948bzwg-a3736465.html?va=b"
+    },
     {
       "at": "2026-12-05T07:30:00+01:00",
       "level": "info",
@@ -542,8 +559,8 @@
     },
     {
       "date": "2026-12-06",
-      "best512": 1064.99,
-      "where": "bol.com plaza (NL)"
+      "best512": 1039.9,
+      "where": "Heise price comparison (DE)"
     }
   ],
   "dates": [
