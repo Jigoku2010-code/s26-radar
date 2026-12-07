@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-06T13:00:00+01:00",
+  "lastChecked": "2026-12-07T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -41,14 +41,14 @@
     },
     {
       "country": "NL",
-      "site": "androidplanet.nl",
-      "shop": "Lowest shop on Android Planet tracker",
+      "site": "belsimpel.nl",
+      "shop": "Belsimpel",
       "storage": "1TB",
-      "price": 1429.0,
+      "price": 1249.0,
       "sellerType": "shop",
-      "note": "Lowest Dutch 1TB price today.",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/",
-      "checked": "2026-11-24"
+      "note": "Lowest NL 1TB phone-only price on the Android Planet tracker",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/1000gb/",
+      "checked": "2026-12-07"
     },
     {
       "country": "IT",
@@ -325,6 +325,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-07T07:30:00+01:00",
+      "level": "new-low",
+      "text": "1TB dropped in NL: €1,249 at Belsimpel (was €1,429). Still above your €900 budget.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/1000gb/"
+    },
+    {
       "at": "2026-12-06T13:00:00+01:00",
       "level": "new-low",
       "text": "Germany: white 512GB listed from €1,039.90 on Heise price comparison (EU model). Still above your €900 budget.",
@@ -559,6 +565,11 @@
     },
     {
       "date": "2026-12-06",
+      "best512": 1039.9,
+      "where": "Heise price comparison (DE)"
+    },
+    {
+      "date": "2026-12-07",
       "best512": 1039.9,
       "where": "Heise price comparison (DE)"
     }
