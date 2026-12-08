@@ -1,0 +1,40 @@
+package dev.a52s.perflab
+
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Launches the real activity under Robolectric (API 34), waits for the first diagnostic and visits every tab. */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class SmokeTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    @Test fun launchesAndShowsAllTabs() {
+        rule.waitUntil(30_000) { rule.onAllNodesWithText("Where the slowdown can come from").fetchSemanticsNodes().isNotEmpty() }
+        val expected = linkedMapOf(
+            "Diagnostics" to "Device & firmware",
+            "CPU & RAM" to "Processor",
+            "Storage" to "Physical capacity",
+            "Apps" to "tap for App info",
+            "Optimise" to "Each item is triggered by a measurement",
+            "Benchmark" to "Run benchmark",
+            "Reports" to "Change log & rollback",
+            "Overview" to "Where the slowdown can come from",
+        )
+        expected.forEach { (tab, content) ->
+            rule.onNodeWithText(tab).performSemanticsAction(SemanticsActions.OnClick) // tab may be scrolled out of view
+            rule.waitForIdle()
+            rule.onNodeWithText(content, substring = true).assertExists()
+        }
+    }
+}
