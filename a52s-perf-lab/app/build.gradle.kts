@@ -66,6 +66,9 @@ android {
         abortOnError = true
         warningsAsErrors = false
         checkReleaseBuilds = true
+        // Library versions are pinned to releases that support compileSdk 34 (the A52s 5G's final Android 14);
+        // newer AndroidX releases require compileSdk 35/36.
+        disable += "GradleDependency"
     }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }

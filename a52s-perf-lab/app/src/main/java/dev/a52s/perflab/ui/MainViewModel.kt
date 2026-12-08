@@ -50,6 +50,7 @@ data class UiState(
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
+    @Suppress("StaticFieldLeak") // application context, not an Activity
     private val ctx = app.applicationContext
     private val store = Store(ctx)
     private val actions = Actions(ctx, store)

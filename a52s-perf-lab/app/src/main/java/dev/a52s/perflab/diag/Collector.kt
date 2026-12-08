@@ -4,7 +4,6 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.ActivityManager
 import android.app.AppOpsManager
 import android.app.WallpaperManager
-import android.app.role.RoleManager
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -14,7 +13,6 @@ import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
-import android.content.pm.PermissionInfo
 import android.hardware.display.DisplayManager
 import android.os.BatteryManager
 import android.os.Build
@@ -104,22 +102,22 @@ class Collector(private val ctx: Context) {
         val now = System.currentTimeMillis()
         val pmFlags = PackageManager.GET_PERMISSIONS
         val packages: List<PackageInfo> = try {
-            pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(pmFlags.toLong()))
+            pm.installedPackagesCompat(pmFlags)
         } catch (_: Throwable) { emptyList() }
 
-        val bootReceivers = pm.queryBroadcastReceivers(Intent(Intent.ACTION_BOOT_COMPLETED), PackageManager.ResolveInfoFlags.of(0))
+        val bootReceivers = pm.receiversCompat(Intent(Intent.ACTION_BOOT_COMPLETED), 0)
             .map { it.activityInfo.packageName }.toSet()
-        val launcherPkgs = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), PackageManager.ResolveInfoFlags.of(0))
+        val launcherPkgs = pm.activitiesCompat(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
             .map { it.activityInfo.packageName }.toSet()
         val power = ctx.getSystemService(PowerManager::class.java)
 
         val roles = HashMap<String, MutableList<String>>()
         fun addRole(pkg: String?, role: String) { if (pkg != null) roles.getOrPut(pkg) { mutableListOf() } += role }
-        pm.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))
+        pm.resolveCompat(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)
             ?.activityInfo?.packageName?.let { addRole(it, "default launcher") }
-        pm.queryIntentActivities(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com")), PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong()))
+        pm.activitiesCompat(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com")), PackageManager.MATCH_ALL)
             .forEach { addRole(it.activityInfo.packageName, "browser") }
-        pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong()))
+        pm.activitiesCompat(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_ALL)
             .forEach { addRole(it.activityInfo.packageName, "launcher") }
         try {
             ctx.getSystemService(android.view.inputmethod.InputMethodManager::class.java).inputMethodList.forEach { addRole(it.packageName, "keyboard") }
@@ -194,7 +192,7 @@ class Collector(private val ctx: Context) {
                 .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
                 .map { it.resolveInfo.serviceInfo.packageName }.distinct()
         } catch (_: Throwable) { emptyList() }
-        val launcher = pm.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))?.activityInfo?.packageName
+        val launcher = pm.resolveCompat(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
         val freqs = coreFreqs(cores).let { own -> if (own.all { it.maxKhz == null } && privileged != null && privileged.coreFreqs.isNotEmpty()) privileged.coreFreqs else own }
         var apps = collectApps(usageAccess)
         if (privileged != null) {
@@ -345,3 +343,16 @@ private object SectionBuilder {
     fun d1(v: Double?) = dev.a52s.perflab.util.Fmt.d1(v)
     fun d2(v: Double?) = dev.a52s.perflab.util.Fmt.d2(v)
 }
+
+// Int-flag PackageManager overloads: deprecated on API 33+ but the only ones available on Android 11/12 (minSdk 30).
+@Suppress("DEPRECATION")
+private fun PackageManager.installedPackagesCompat(flags: Int): List<PackageInfo> = getInstalledPackages(flags)
+
+@Suppress("DEPRECATION")
+private fun PackageManager.receiversCompat(i: Intent, flags: Int) = queryBroadcastReceivers(i, flags)
+
+@Suppress("DEPRECATION")
+private fun PackageManager.activitiesCompat(i: Intent, flags: Int) = queryIntentActivities(i, flags)
+
+@Suppress("DEPRECATION")
+private fun PackageManager.resolveCompat(i: Intent, flags: Int) = resolveActivity(i, flags)

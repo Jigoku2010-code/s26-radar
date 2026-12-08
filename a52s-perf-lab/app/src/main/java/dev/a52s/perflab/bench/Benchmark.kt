@@ -201,6 +201,7 @@ class Benchmark(private val ctx: Context, private val frameProbe: suspend (Long)
 
     private suspend fun storage(warnings: MutableList<String>): List<BenchMetric> = withContext(Dispatchers.IO) {
         val dir = File(ctx.filesDir, "bench").apply { mkdirs() }
+        @Suppress("UsableSpace") // a plain free-space guard before writing test files
         val free = dir.usableSpace
         if (free < 1L shl 30) {
             warnings += "Storage test skipped: less than 1 GB free."
@@ -242,7 +243,7 @@ class Benchmark(private val ctx: Context, private val frameProbe: suspend (Long)
 
             // Reads: try O_DIRECT to bypass the page cache. On f2fs with file-based encryption, older kernels
             // silently fall back to buffered I/O, so implausible speeds are marked invalid instead of reported.
-            out += readTests(seqFile, randFile, warnings)
+            out += readTests(seqFile, warnings)
         } catch (e: Throwable) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             warnings += "Storage test error: ${e.message}"
@@ -252,12 +253,12 @@ class Benchmark(private val ctx: Context, private val frameProbe: suspend (Long)
         out
     }
 
-    private suspend fun readTests(seqFile: File, randFile: File, warnings: MutableList<String>): List<BenchMetric> {
+    private fun readTests(seqFile: File, warnings: MutableList<String>): List<BenchMetric> {
         val od = oDirect()
         val flags = OsConstants.O_RDONLY or (od ?: 0)
         val out = ArrayList<BenchMetric>()
         val blk = 512 * 1024
-        val fd = try { Os.open(seqFile.path, flags, 0) } catch (_: ErrnoException) { Os.open(seqFile.path, OsConstants.O_RDONLY, 0) }
+        var fd = try { Os.open(seqFile.path, flags, 0) } catch (_: ErrnoException) { Os.open(seqFile.path, OsConstants.O_RDONLY, 0) }
         try {
             val buf = ByteBuffer.allocateDirect(blk + 4096)
             var align = 0
@@ -270,7 +271,12 @@ class Benchmark(private val ctx: Context, private val frameProbe: suspend (Long)
                 }
             }
             val direct = od != null && align >= 0
-            if (align < 0) align = 0
+            if (align < 0) {
+                // No aligned buffer accepted: fall back to buffered reads on a normal descriptor.
+                Os.close(fd)
+                fd = Os.open(seqFile.path, OsConstants.O_RDONLY, 0)
+                align = 0
+            }
             val size = seqFile.length()
             var pos = 0L
             val t0 = System.nanoTime()
