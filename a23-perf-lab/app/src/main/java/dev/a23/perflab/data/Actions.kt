@@ -1,0 +1,90 @@
+package dev.a23.perflab.data
+
+import android.content.Context
+import android.provider.Settings
+import dev.a23.perflab.engine.KnownPackages
+import dev.a23.perflab.privileged.Privileged
+import java.util.UUID
+
+/**
+ * Applies and rolls back system changes. Rules enforced here (not only in the UI):
+ *  - each change is written to the change log *before* it runs;
+ *  - only allow-listed global settings and allow-listed packages can be touched;
+ *  - nothing is ever deleted except regenerable caches, and only on explicit request.
+ */
+class Actions(private val ctx: Context, private val store: Store) {
+
+    private val allowedGlobalKeys = setOf(
+        Settings.Global.WINDOW_ANIMATION_SCALE,
+        Settings.Global.TRANSITION_ANIMATION_SCALE,
+        Settings.Global.ANIMATOR_DURATION_SCALE,
+    )
+
+    private suspend fun runSettingsCommand(cmd: String): Pair<Boolean, String> {
+        // "settings put global <key> <value>" or "settings delete global <key>"
+        val parts = cmd.split(' ')
+        if (Privileged.hasWriteSecureSettings(ctx) && parts.size >= 4 && parts[0] == "settings" && parts[2] == "global") {
+            return try {
+                val ok = when (parts[1]) {
+                    "put" -> Settings.Global.putString(ctx.contentResolver, parts[3], parts.getOrNull(4))
+                    "delete" -> Settings.Global.putString(ctx.contentResolver, parts[3], null)
+                    else -> false
+                }
+                ok to "via WRITE_SECURE_SETTINGS"
+            } catch (t: Throwable) { false to (t.message ?: "error") }
+        }
+        val r = Privileged.exec(ctx, cmd) ?: return false to "Shizuku not available and WRITE_SECURE_SETTINGS not granted"
+        return r.ok to r.out
+    }
+
+    suspend fun setGlobal(key: String, value: String, title: String): ChangeEntry {
+        require(key in allowedGlobalKeys) { "Setting $key is not on the allow-list" }
+        val old = Settings.Global.getString(ctx.contentResolver, key)
+        val apply = "settings put global $key $value"
+        val rollback = if (old == null) "settings delete global $key" else "settings put global $key $old"
+        var entry = ChangeEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), title, "global/$key", old ?: "(default)", value, apply, rollback, "pending")
+        store.upsertChange(entry)
+        val (ok, out) = runSettingsCommand(apply)
+        entry = entry.copy(status = if (ok) "applied" else "failed", output = out.take(500))
+        store.upsertChange(entry)
+        return entry
+    }
+
+    suspend fun disablePackage(pkg: String, title: String): ChangeEntry {
+        val known = KnownPackages.byPackage(pkg)
+        require(known != null && known.disableAllowed) { "$pkg is not on the reviewed allow-list" }
+        val apply = "pm disable-user --user 0 $pkg"
+        var entry = ChangeEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), title, "package/$pkg", "enabled", "disabled-user", apply, "pm enable --user 0 $pkg", "pending")
+        store.upsertChange(entry)
+        val r = Privileged.exec(ctx, apply)
+        entry = entry.copy(status = if (r?.ok == true && r.out.contains("disabled")) "applied" else "failed", output = r?.out?.take(500) ?: "Shizuku not available")
+        store.upsertChange(entry)
+        return entry
+    }
+
+    suspend fun runOneShot(title: String, cmd: String, timeoutSec: Long): ChangeEntry {
+        var entry = ChangeEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), title, "system", null, null, cmd, null, "pending")
+        store.upsertChange(entry)
+        val r = Privileged.exec(ctx, cmd, timeoutSec)
+        entry = entry.copy(status = if (r?.ok == true) "applied" else "failed", output = r?.out?.takeLast(800) ?: "Shizuku not available")
+        store.upsertChange(entry)
+        return entry
+    }
+
+    /** ART background optimisation – the same job Android runs when idle and charging. Not reversible, but harmless. */
+    suspend fun backgroundDexopt() = runOneShot("Run ART background optimisation (pm bg-dexopt-job)", "pm bg-dexopt-job", 3600)
+
+    /** Clears every app's cache. Caches are regenerated; nothing personal is removed. Not reversible. */
+    suspend fun trimCaches() = runOneShot("Clear all app caches (pm trim-caches)", "pm trim-caches 999G", 600)
+
+    suspend fun rollback(entry: ChangeEntry): ChangeEntry {
+        val cmd = entry.rollbackCommand ?: return entry
+        val (ok, out) = if (cmd.startsWith("settings ")) runSettingsCommand(cmd) else {
+            val r = Privileged.exec(ctx, cmd)
+            (r?.ok == true) to (r?.out ?: "Shizuku not available")
+        }
+        val updated = entry.copy(status = if (ok) "rolled_back" else entry.status, output = (entry.output + "\nrollback: " + out).take(1000))
+        store.upsertChange(updated)
+        return updated
+    }
+}

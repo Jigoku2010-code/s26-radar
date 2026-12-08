@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- gauge arc -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M32,66 A24,24 0 1,1 76,66" />
+    <!-- needle -->
+    <path android:strokeColor="#FFD54F" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M54,58 L68,40" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54,58 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- pulse line -->
+    <path android:strokeColor="#80FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M34,76 L44,76 L48,70 L53,82 L58,72 L62,76 L74,76" />
+</vector>
