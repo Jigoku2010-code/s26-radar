@@ -93,9 +93,15 @@ data class DeepData(
     val hwcDisabled: Boolean?,
     val ramPlusLines: List<String>,
     val zramBdStat: String? = null,
+    /** Apps set to "Restricted" battery use (AOSP background restriction: app-op RUN_ANY_IN_BACKGROUND = ignore). */
+    val bgRestricted: Set<String> = emptySet(),
 )
 
 object DeepParsers {
+    private val PKG = Regex("^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_]+)+$")
+    /** Output of `cmd appops query-op`: one package name per line (anything else ignored). */
+    fun packageList(text: String): Set<String> = text.lineSequence().map { it.trim() }.filter { PKG.matches(it) }.toSet()
+
     // ------------------------------------------------------------------ batterystats -c
     private fun splitCsv(line: String): List<String> {
         // Names can be quoted and contain commas only inside quotes.
@@ -278,6 +284,7 @@ object DeepProbe {
         val sf = sh("dumpsys SurfaceFlinger 2>/dev/null | grep -i 'composer state' | head -2")
         val ramPlus = sh("(settings list global; settings list system) 2>/dev/null | grep -iE 'ram_expand|nandswap|ramplus' | head -10")
         val bd = sh("cat /sys/block/zram0/bd_stat 2>/dev/null")
+        val restricted = sh("cmd appops query-op --user 0 RUN_ANY_IN_BACKGROUND ignore 2>/dev/null")
         return DeepData(
             battery = bs?.let { DeepParsers.batteryStats(it) },
             lastIdleMaintenance = mount?.let { DeepParsers.lastMaintenance(it) },
@@ -293,6 +300,7 @@ object DeepProbe {
             hwcDisabled = sf?.let { DeepParsers.hwcDisabled(it) },
             ramPlusLines = ramPlus?.lines()?.filter { it.isNotBlank() } ?: emptyList(),
             zramBdStat = bd?.trim()?.takeIf { it.isNotEmpty() },
+            bgRestricted = restricted?.let { DeepParsers.packageList(it) } ?: emptySet(),
         )
     }
 

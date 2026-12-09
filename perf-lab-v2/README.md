@@ -4,41 +4,37 @@ Version 2 of the two Perf Lab apps, built from one code base with one build flav
 
 | APK | Phone | App id | Signed with |
 |---|---|---|---|
-| `dist/A52sPerfLab-2.2.0-release.apk` | Galaxy A52s 5G (also A52 5G / A52) | `dev.a52s.perflab` | the v1 A52s key (installs as an update) |
-| `dist/A23PerfLab-2.2.0-release.apk` | Galaxy A23 5G (also A23 4G / Japanese A23) | `dev.a23.perflab` | the v1 A23 key (installs as an update) |
+| `dist/A52sPerfLab-3.0.0-release.apk` | Galaxy A52s 5G (also A52 5G / A52) | `dev.a52s.perflab` | the v1 A52s key (installs as an update) |
+| `dist/A23PerfLab-3.0.0-release.apk` | Galaxy A23 5G (also A23 4G / Japanese A23) | `dev.a23.perflab` | the v1 A23 key (installs as an update) |
 
 You can check the files against `dist/SHA256SUMS`.
 
-## What's new in 2.2
+## What's new in 3.0 – one screen, tests first, then fixes
 
-- **Steps are recognised.** Every Plan step has tick-boxes and an "I did this" button. Its status goes
-  To do → In progress → Done (waiting for proof) → **Fixed ✓ confirmed** once a later analysis no longer
-  measures the problem. Many steps are detected by themselves: a restart, an app you disabled or restricted,
-  maintenance that ran overnight. A progress bar and a "Done ✓" list show before → after for each fix. If
-  something comes back, the step reopens and says so. If you marked a step done more than 2 days ago and it
-  is still measured, the app tells you.
-- **Tests only exist to decide things.** Each Plan step that a test can prove has a "Prove it" block. Measure
-  "before", do the step, measure "after", and the app says *improved / no measurable change / worse* (with a
-  noise threshold). The Tests tab (formerly Benchmark) starts with "What your tests decided": every test, the
-  causes it settles, its conclusion, and which tests are still needed. The free-form runner sits below as
-  "Custom test run".
-- **Action first.** The Verdict screen opens with "Do this next" (the next step and its first sub-step) and
-  your progress. "Permanent", "Not a cause" and "Not determined" fold away.
-- **Background kills, split properly.** There's a new cause, "apps keep restarting in the background only to be
-  killed". It separates kills while you use an app, kills of apps you use (they reload), and background churn by
-  apps you barely open. It shows memory stalls per hour instead of a raw total. It offers Disable only for
-  reviewed packages (e.g. Android Switch, Meta App Manager) and Restrict for others. It never touches
-  emergency alerts, authenticators or security.
-- **Background tab** rows now have Restrict / Disable buttons and show "handled ✓" once done.
+The app is now **one screen** with three parts, top to bottom:
 
-## How to use (2.1)
+1. **Check your phone.** First, connect Shizuku once (guided, step by step). Then: *Full scan*, *Battery check*
+   (2 runs of 40 s: one above 60 %, one below 30 %) and *Heat check* (5 min). Only tests whose result changes
+   what you are told to do are kept.
+2. **Fix.** One step is open at a time. It says what is wrong on your phone and gives numbered instructions.
+   Each instruction has its own button that does the change (after a confirmation that says what you lose and
+   how to undo it) or opens the exact Settings page. Then tap **"I've done this – check"**: the app re-scans and
+   marks the step **Fixed ✓** only when the problem is no longer measured. There are no tick-boxes.
+3. **What cannot be fixed by software.** What is permanent on this phone (Android version growth, memory size,
+   battery wear, storage wear), in plain words.
 
-1. Install the APK for your phone and open it. The **Verdict** tab starts with a **"Start here"** card.
-2. Follow its steps. It shows only the step you're on and ticks the others off automatically:
-   install Shizuku → start Shizuku (USB or Wi-Fi, chosen by your security patch level; the command has a
-   copy button) → allow access → diagnosis runs by itself.
-3. Then open **Plan** and work from the top. **Background** shows what costs you speed while you're not using it.
-4. After each phone restart, Shizuku stops: start it again (step 2) and tap ⟳.
+Everything else (raw numbers, the old tabs, the background table, the test runner, reports) is under
+**⋮ ▸ Expert data**. **⋮ ▸ Undo changes** lists every change the app made, with one-tap undo.
+
+- **"Stop N apps that run without you using them"** merges the background audit and the restart churn into one
+  list of named apps. Each app has one button: **Disable** (only for reviewed, safe-to-disable system packages,
+  with what you lose) or **Restrict** (the same switch as Settings ▸ Apps ▸ the app ▸ Battery ▸ Restricted).
+  Emergency alerts, authenticators, Find My Mobile, Knox, phone and messaging are never offered.
+- **Buttons only open official screens.** Every "Open …" button uses a documented `android.provider.Settings`
+  action (Settings, Developer options, Storage, Battery saver, App info of that exact package). Samsung menu
+  paths in the text are from Samsung's own support pages (see `docs/RESEARCH.md` §6). The bug where a
+  Background row opened an unrelated app's info is fixed: App info opens only for a single, real app.
+- Steps no longer point to other pages; each step contains everything needed to do it.
 
 ## What changed from v1
 

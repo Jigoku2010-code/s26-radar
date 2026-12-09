@@ -89,8 +89,6 @@ fun VerdictScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: MainVi
                 PurchaseDate(vm, v)
             }
         }
-        if (f.privileged?.deep == null) item { ShizukuGuide(f, shizuku, loading, vm) }
-        item { DoNext(v, ui.progress, now, go) }
         val perm = v.permanent.filter { it.id != "security" }
         item { Fold("Permanent on your phone", perm.size, openPerm) { openPerm = !openPerm } }
         if (openPerm) {
@@ -113,33 +111,6 @@ fun VerdictScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: MainVi
 private fun Fold(title: String, count: Int, open: Boolean, toggle: () -> Unit) =
     Text("${if (open) "▾" else "▸"} $title ($count)", Modifier.fillMaxWidth().clickable(onClick = toggle).padding(start = 16.dp, top = 14.dp, bottom = 4.dp),
         style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-
-/** The one thing to do next, plus how far you are. */
-@Composable
-private fun DoNext(v: VerdictReport, progress: Map<String, dev.perflab.engine.StepProgress>, now: Long, go: (Int) -> Unit) {
-    val t = tally(v, progress, now)
-    val st = { x: Finding -> dev.perflab.engine.ProgressLogic.status(progress[x.id], now) }
-    val open = v.plan.withIndex().firstOrNull { st(it.value) == dev.perflab.engine.StepStatus.TODO || st(it.value) == dev.perflab.engine.StepStatus.STARTED }
-    SectionCard(if (open != null) "Do this next" else if (v.plan.isNotEmpty()) "Waiting for proof" else "All done") {
-        ProgressSummary(t)
-        if (open != null) {
-            val x = open.value
-            Text("Step ${open.index + 1}: ${x.title}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            val p = progress[x.id]
-            x.steps.withIndex().firstOrNull { p?.checked?.contains(it.index) != true }?.let { Text("→ ${it.value}", style = MaterialTheme.typography.bodyMedium) }
-            Text("≈${x.effortMin} min · impact ${x.impact.label.lowercase()}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else if (v.plan.isNotEmpty()) {
-            Text("Every step is done. Use the phone normally and tap ⟳ later: each step turns 'Fixed ✓' when the measurement confirms it.", style = MaterialTheme.typography.bodyMedium)
-        } else if (t.fixed.isNotEmpty()) {
-            Text("Everything fixable on your phone is fixed and confirmed. What is left is in 'Permanent' below.", style = MaterialTheme.typography.bodyMedium)
-        } else {
-            Text("No fixable cause found in this snapshot.", style = MaterialTheme.typography.bodyMedium)
-        }
-        if (t.fixed.isNotEmpty()) Text("Fixed so far: " + t.fixed.take(4).joinToString(" · ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Color(0xFF2E7D32))
-        Spacer(Modifier.size(6.dp))
-        androidx.compose.material3.Button(onClick = { go(dev.perflab.model.Tab.PLAN) }) { Text("Open the action plan (${v.plan.size})") }
-    }
-}
 
 private fun handle(a: OptAction, go: (Int) -> Unit) { if (a is OptAction.Navigate) go(a.tab) }
 
@@ -232,7 +203,9 @@ fun BackgroundScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: Mai
             }
             if (rows.isEmpty()) item { Text("Nothing in this filter.", Modifier.padding(14.dp)) }
             items(rows.take(60), key = { "${it.uid}_${it.pkg}" }) { r ->
-                AuditItem(r, f, shizuku, onInfo = { r.pkg?.let { Intents.appInfo(ctx, it) } }, onDisable = { a -> pending = a })
+                // Only rows that are exactly one installed app open App info; shared system uids (many packages) never do.
+                val single = r.pkg != null && r.uid % 100_000 >= 10_000 && !r.name.contains(" shared)") && f.apps.any { it.pkg == r.pkg }
+                AuditItem(r, f, shizuku, onInfo = { if (single) Intents.appInfo(ctx, r.pkg!!) }, onDisable = { a -> pending = a })
             }
         }
         item { Spacer(Modifier.size(24.dp)) }
@@ -269,8 +242,8 @@ private fun AuditItem(r: AuditRow, f: Facts, shizuku: ShizukuState, onInfo: () -
         else if (r.wasteful && r.pkg != null && r.feature?.keep != true && !dev.perflab.engine.Features.mustKeep(r.pkg)) {
             val known = dev.perflab.engine.KnownPackages.byPackage(r.pkg)?.takeIf { it.disableAllowed && f.apps.firstOrNull { a -> a.pkg == r.pkg }?.system == true }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                OutlinedButton(onClick = onInfo) { Text("Restrict (App info ▸ Battery)") }
                 if (known != null) androidx.compose.material3.Button(onClick = { onDisable(OptAction.DisablePackage(r.pkg, "Disable ${known.name}")) }, enabled = shizuku == ShizukuState.READY) { Text("Disable") }
+                else androidx.compose.material3.Button(onClick = { onDisable(OptAction.RestrictBackground(r.pkg, r.name)) }, enabled = shizuku == ShizukuState.READY) { Text("Restrict") }
             }
         }
     }

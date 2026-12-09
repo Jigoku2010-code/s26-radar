@@ -1,6 +1,6 @@
 # Testing – Perf Lab 2
 
-`./gradlew testA52sDebugUnitTest testA23DebugUnitTest` – 48 tests per flavor:
+`./gradlew testA52sDebugUnitTest testA23DebugUnitTest` – 51 tests per flavor:
 - DeepTest: batterystats checkin parsing (per-state CPU, wakelocks, alarms), mount / freezer / f2fs / flash /
   cooling / ps parsers, battery resistance math.
 - EngineTest: verdict grouping, headline without Shizuku, security finding by patch level, plus v1 rules.

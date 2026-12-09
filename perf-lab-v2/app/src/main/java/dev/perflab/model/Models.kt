@@ -70,6 +70,8 @@ sealed class OptAction {
     data object RunIdleMaintenance : OptAction()
     /** Developer option "Suspend execution for cached apps" (global cached_apps_freezer). Needs a restart. */
     data class SetFreezer(val enabled: Boolean) : OptAction()
+    /** Same as Settings ▸ Apps ▸ (app) ▸ Battery ▸ Restricted: AOSP background restriction (app-op RUN_ANY_IN_BACKGROUND). */
+    data class RestrictBackground(val pkg: String, val name: String) : OptAction()
     /** Resets an allow-listed debug.* system property to its default. */
     data class ResetDebugProp(val key: String) : OptAction()
 }

@@ -78,6 +78,23 @@ class Actions(private val ctx: Context, private val store: Store) {
     }
 
     /** vold idle maintenance: TRIM + f2fs GC, the job Android runs at night when idle and charging. Harmless, not reversible. */
+    /**
+     * Battery "Restricted" for one app: the app-op Android's own Battery page sets (RUN_ANY_IN_BACKGROUND = ignore).
+     * Jobs, alarms and background services stop while you are not using the app. Rollback sets it back to allow.
+     */
+    suspend fun restrictBackground(pkg: String, name: String): ChangeEntry {
+        require(!dev.perflab.engine.Features.mustKeep(pkg) && dev.perflab.engine.Features.of(pkg)?.keep != true) { "$pkg must not be restricted" }
+        require(Regex("^[a-zA-Z][a-zA-Z0-9_.]+$").matches(pkg)) { "bad package name" }
+        val apply = "cmd appops set $pkg RUN_ANY_IN_BACKGROUND ignore"
+        var entry = ChangeEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), "Restrict $name in the background", "appops/$pkg", "allow", "ignore", apply, "cmd appops set $pkg RUN_ANY_IN_BACKGROUND allow", "pending")
+        store.upsertChange(entry)
+        Privileged.exec(ctx, apply)
+        val check = Privileged.exec(ctx, "cmd appops get $pkg RUN_ANY_IN_BACKGROUND")?.out.orEmpty()
+        entry = entry.copy(status = if (check.contains("ignore")) "applied" else "failed", output = check.take(300))
+        store.upsertChange(entry)
+        return entry
+    }
+
     suspend fun idleMaintenance() = runOneShot("Run storage maintenance (sm idle-maint run: TRIM + f2fs GC)", "sm idle-maint run", 120)
 
     suspend fun setFreezer(enabled: Boolean) = setGlobal("cached_apps_freezer", if (enabled) "enabled" else "disabled", "Cached-app freezer ${if (enabled) "on" else "off"} (takes effect after restart)")

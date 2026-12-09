@@ -127,3 +127,27 @@ support.
   formats produce "not determined", not guesses.
 - The battery test's thresholds come from the mechanism, not from a calibration on these exact phones.
 - The DUMP-permission fallback without Shizuku is not implemented.
+
+## 6. Where each button goes (verified)
+
+Every button that opens a screen uses an action documented in the Android SDK reference
+([android.provider.Settings](https://developer.android.com/reference/android/provider/Settings)), checked against
+the API 34 sources:
+
+| Button | Action |
+|---|---|
+| Open Settings | `ACTION_SETTINGS` |
+| Open Developer options | `ACTION_APPLICATION_DEVELOPMENT_SETTINGS` |
+| Open Storage | `ACTION_INTERNAL_STORAGE_SETTINGS` |
+| Open Power saving | `ACTION_BATTERY_SAVER_SETTINGS` |
+| Open App info | `ACTION_APPLICATION_DETAILS_SETTINGS` with `package:<that app>` |
+
+Samsung menu paths written in the steps:
+- **Auto restart:** Settings ▸ Battery and device care ▸ ⋮ ▸ Automation ▸ Auto restart at set times. Some
+  One UI versions call it "Auto optimisation". [Samsung support](https://www.samsung.com/latin_en/support/mobile-devices/restart-your-galaxy-phone-regularly-to-prevent-it-from-slowing-down-or-freezing/)
+- **Disable an app:** Settings ▸ Apps ▸ the app ▸ Disable. [Samsung support](https://www.samsung.com/in/support/mobile-devices/how-to-remove-or-disable-embedded-apps/)
+- **Restrict an app:** Settings ▸ Apps ▸ the app ▸ Battery ▸ Restricted. This is the AOSP background restriction
+  (app-op `RUN_ANY_IN_BACKGROUND`, see
+  [ActivityManager.isBackgroundRestricted](https://developer.android.com/reference/android/app/ActivityManager#isBackgroundRestricted())).
+  The app's Restrict button sets the same app-op through Shizuku and verifies it; Undo sets it back to `allow`.
+  The Settings label is from the Samsung community, not an official page.

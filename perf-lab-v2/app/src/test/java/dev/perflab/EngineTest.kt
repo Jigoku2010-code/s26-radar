@@ -16,6 +16,7 @@ import dev.perflab.model.Severity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import dev.perflab.diag.DeepData
 import org.junit.Test
 
 class EngineTest {
@@ -120,6 +121,44 @@ class EngineTest {
 
     private fun exit(pkg: String, reason: Int, importance: Int = 400, ago: Long = day, status: Int = 0) =
         Parsers.ExitRecord(pkg, pkg, now - ago, reason, status, importance, 200_000, 300_000)
+
+    /** Home-screen rule: every step has concrete tasks, no button sends you to another page of this app,
+     *  and every Settings button uses an official android.provider.Settings action. */
+    @Test fun homeStepsAreSelfContainedAndUseOfficialScreens() {
+        val official = setOf("android.settings.SETTINGS", "android.settings.APPLICATION_DEVELOPMENT_SETTINGS", "android.settings.INTERNAL_STORAGE_SETTINGS",
+            "android.settings.BATTERY_SAVER_SETTINGS", "android.settings.APPLICATION_DETAILS_SETTINGS")
+        val f = healthy().copy(dataFree = 5 * GB, powerSave = true, alwaysFinishActivities = true, uptimeMs = 20 * day, shizuku = true,
+            privileged = priv(dex = mapOf("com.whatsapp" to "verify")).copy(deep = DeepData(null, 0L, false, null, null, null, emptyMap(), emptyList(), emptyList(), emptyMap(), emptyMap(), null, emptyList())),
+            apps = listOf(app("com.whatsapp", fg = 30 * 60 * 60_000L)))
+        val v = dev.perflab.engine.VerdictEngine.analyse(f)
+        assertTrue(v.plan.size >= 5)
+        v.plan.forEach { x ->
+            assertTrue("${x.id} has no tasks", x.tasks.isNotEmpty())
+            assertTrue("${x.id} has no summary", !x.summary.isNullOrBlank())
+            x.tasks.mapNotNull { it.action }.forEach { a ->
+                assertFalse("${x.id} points to another page", a is OptAction.Navigate)
+                if (a is OptAction.Open) assertTrue("${x.id}: ${a.target.action}", a.target.action in official)
+            }
+            x.tasks.forEach { t -> assertFalse("${x.id}: '${t.text}' refers to another tab", Regex("tab|Expert|Background audit|Benchmark", RegexOption.IGNORE_CASE).containsMatchIn(t.text)) }
+        }
+    }
+
+    @Test fun appsStepRestrictsOrDisablesAndNeverTouchesKeepers() {
+        val exits = (1..18).map { exit("com.google.android.apps.restore", Parsers.REASON_LOW_MEMORY) } +
+            (1..21).map { exit("com.azure.authenticator", Parsers.REASON_LOW_MEMORY) } + (1..9).map { exit("com.bose.bosemusic", Parsers.REASON_LOW_MEMORY) }
+        val apps = listOf(app("com.google.android.apps.restore", system = true), app("com.azure.authenticator"), app("com.bose.bosemusic"))
+        val f = healthy().copy(apps = apps, privileged = priv(exits), shizuku = true)
+        val s = dev.perflab.engine.Guidance.appsStep(f, emptyList(), dev.perflab.engine.VerdictEngine.churnCandidates(f) { null }) { null }
+        assertEquals(2, s.tasks.size)
+        assertTrue(s.tasks.any { it.action is OptAction.DisablePackage })
+        assertTrue(s.tasks.any { (it.action as? OptAction.RestrictBackground)?.pkg == "com.bose.bosemusic" })
+        assertFalse(s.tasks.any { it.text.contains("authenticator", true) })
+        // after restricting Bose, its line shows done and only Android Switch is left
+        val done = f.copy(privileged = f.privileged!!.copy(deep = DeepData(null, null, null, null, null, null, emptyMap(), emptyList(), emptyList(), emptyMap(), emptyMap(), null, emptyList(), bgRestricted = setOf("com.bose.bosemusic"))))
+        val s2 = dev.perflab.engine.Guidance.appsStep(done, emptyList(), dev.perflab.engine.VerdictEngine.churnCandidates(done) { null }) { null }
+        assertTrue(s2.tasks.single { it.text.contains("bose", true) }.done)
+        assertTrue(s2.title.startsWith("Stop 1 app"))
+    }
 
     @Test fun churnSeparatesBackgroundRestartsFromYourApps() {
         val exits = (1..18).map { exit("com.google.android.apps.restore", Parsers.REASON_LOW_MEMORY) } +

@@ -3,6 +3,8 @@ package dev.perflab
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,26 +21,34 @@ import org.robolectric.annotation.GraphicsMode
 class SmokeTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
-    @Test fun launchesAndShowsAllTabs() {
-        rule.waitUntil(30_000) { rule.onAllNodesWithText("slower than when new", substring = true).fetchSemanticsNodes().isNotEmpty() }
+    @Test fun homeFirstThenExpertTabs() {
+        rule.waitUntil(30_000) { rule.onAllNodesWithText("1. Check your phone").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("Connect Shizuku (one-time setup)").assertExists()
+        // the tab row is gone from the home screen
+        assert(rule.onAllNodesWithText("Kills & crashes").fetchSemanticsNodes().isEmpty())
+        rule.onNodeWithContentDescription("More").performClick()
+        rule.onNodeWithText("Expert data").performClick()
+        rule.waitForIdle()
         val expected = linkedMapOf(
-            "Plan" to "Work from the top",
             "Background" to "What actually runs when you are not using it",
+            "Tests" to "What your tests decided",
             "Kills & crashes" to "Not accessible without Shizuku",
             "Diagnostics" to "Device & firmware",
             "CPU & RAM" to "Processor",
             "Storage" to "Physical capacity",
             "Apps" to "tap for App info",
-            "All findings" to "Each item is triggered by a measurement",
-            "Tests" to "What your tests decided",
+            "All findings (v1)" to "Each item is triggered by a measurement",
             "Reports" to "Change log & rollback",
             "Overview" to "Where the slowdown can come from",
-            "Verdict" to "Start here: unlock the full diagnosis",
+            "Findings" to "slower than when new",
         )
         expected.forEach { (tab, content) ->
             rule.onNodeWithText(tab).performSemanticsAction(SemanticsActions.OnClick) // tab may be scrolled out of view
             rule.waitForIdle()
             rule.onNodeWithText(content, substring = true).assertExists()
         }
+        rule.onNodeWithContentDescription("Back").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("1. Check your phone").assertExists()
     }
 }

@@ -27,7 +27,7 @@ import dev.perflab.privileged.ShizukuState
 fun TestsDecided(state: UiState, shizuku: ShizukuState, vm: MainViewModel) {
     val v = state.verdict ?: return
     SectionCard("What your tests decided") {
-        Text("Each test exists to settle one question about a cause on your phone. Run the ones marked 'needed'; the Plan uses the result automatically.",
+        Text("Each test exists to settle one question about a cause on your phone. The home screen uses these results automatically.",
             style = MaterialTheme.typography.bodySmall)
         TestKind.entries.forEach { k ->
             val linked = v.findings.filter { Proof.forFinding[it.id] == k }

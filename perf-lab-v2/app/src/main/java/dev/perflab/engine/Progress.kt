@@ -68,12 +68,6 @@ object ProgressLogic {
         else -> StepStatus.TODO
     }
 
-    fun toggle(p: StepProgress, index: Int, total: Int, now: Long): StepProgress {
-        val c = if (index in p.checked) p.checked - index else p.checked + index
-        val all = total > 0 && c.size >= total
-        return p.copy(checked = c, doneAt = if (all) p.doneAt ?: now else null, doneBy = if (all) p.doneBy ?: "you" else null)
-    }
-
     fun markDone(p: StepProgress, done: Boolean, by: String, now: Long): StepProgress =
         if (done) p.copy(doneAt = p.doneAt ?: now, doneBy = p.doneBy ?: by) else p.copy(doneAt = null, doneBy = null, checked = emptySet())
 }

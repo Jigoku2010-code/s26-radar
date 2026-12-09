@@ -20,8 +20,8 @@ android {
         // Galaxy A52s 5G launched on Android 11 (API 30), Galaxy A23 5G on Android 12 (API 31).
         minSdk = 30
         targetSdk = 34
-        versionCode = 4
-        versionName = "2.2.0"
+        versionCode = 5
+        versionName = "3.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -80,6 +80,7 @@ android {
             // Robolectric downloads its Android runtime jar; use the Google mirror of Maven Central.
             it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
             it.maxHeapSize = "3g"
+            System.getenv("PERFLAB_SHOTS")?.let { d -> it.systemProperty("shots", d) }
         }
     }
     lint {

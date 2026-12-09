@@ -39,7 +39,17 @@ data class Finding(
     val actions: List<OptAction> = emptyList(),
     val effortMin: Int = 5,
     val source: String? = null,
+    /** One plain sentence: why this matters on your phone. Shown on the home screen. */
+    val summary: String? = null,
+    /** Exact things to do, in order, each with the button that does it or opens the right screen. */
+    val tasks: List<Task> = emptyList(),
 )
+
+/**
+ * One instruction on the home screen. [text] says exactly what to tap; [action] is the button next to it:
+ * either the app does the change (after asking) or it opens the exact Settings screen the text talks about.
+ */
+data class Task(val text: String, val action: OptAction? = null, val done: Boolean = false)
 
 /** One row of the background audit: what an app/service did since the last full charge, per day. */
 data class AuditRow(
@@ -61,6 +71,9 @@ data class AuditRow(
     val wasteful get() = !handled && (bgCpuMinDay ?: 0.0) >= 2.0 && (fgMinDay ?: 0.0) < 5.0
 }
 
+/** Shown only in Expert data: their actionable part is the home-screen step "apps" (or they are symptoms). */
+val DETAIL_ONLY = setOf("background", "churn", "ram", "limiters")
+
 data class SysSample(val ts: Long, val uptimeMs: Long, val systemServerKb: Long)
 
 data class VerdictReport(
@@ -71,7 +84,7 @@ data class VerdictReport(
     val auditWindowH: Double?,
     val idleApps: Int,
 ) {
-    val plan get() = findings.filter { it.fix in setOf(Fix.FIXABLE, Fix.PARTLY, Fix.REPAIR) && it.impact != Impact.NONE }
+    val plan get() = findings.filter { it.fix in setOf(Fix.FIXABLE, Fix.PARTLY, Fix.REPAIR) && it.impact != Impact.NONE && it.id !in DETAIL_ONLY && it.tasks.isNotEmpty() }
         .sortedWith(compareBy<Finding> { it.impact.rank }.thenBy { if (it.fix == Fix.REPAIR) 1 else 0 }.thenBy { it.effortMin })
     val permanent get() = findings.filter { it.fix == Fix.PERMANENT || it.fix == Fix.REPAIR }
     val notCauses get() = findings.filter { it.fix == Fix.NOT_A_CAUSE }
@@ -256,26 +269,30 @@ object VerdictEngine {
 
         // ------------------------------------------------------------ forgotten developer options
         val dev = deep?.devLeftovers ?: emptyMap()
+        // (what it does, prop key the app can reset or null, exact name in Developer options)
         val bad = buildList {
-            if (dev["debug.egl.force_msaa"] == "true") add("Force 4x MSAA is ON (every OpenGL app renders with 4× anti-aliasing: GPU load and heat)" to "debug.egl.force_msaa")
-            if (deep?.hwcDisabled == true) add("Disable HW overlays is ON (GPU composes every frame instead of the display hardware)" to null)
-            if (dev["debug.hwui.profile"].let { it == "true" || it == "visual_bars" }) add("Profile HWUI rendering is ON (${dev["debug.hwui.profile"]})" to "debug.hwui.profile")
-            if (dev["debug.hwui.overdraw"].let { it == "show" || it == "count" }) add("Debug GPU overdraw is ON" to "debug.hwui.overdraw")
-            if (dev["debug.hwui.show_dirty_regions"] == "true") add("Show surface updates/dirty regions is ON" to "debug.hwui.show_dirty_regions")
-            if (dev["debug.layout"] == "true") add("Show layout bounds is ON" to "debug.layout")
-            if (dev["persist.sys.strictmode.visual"] == "1" || dev["persist.sys.strictmode.visual"] == "true") add("Strict mode flashing is ON" to null)
-            if (dev["system/pointer_location"] == "1") add("Pointer location overlay is ON" to null)
-            if (dev["global/debug_view_attributes"] == "1") add("View attribute inspection is ON" to null)
-            if (f.alwaysFinishActivities) add("Don't keep activities is ON (every app restarts when you leave it)" to null)
+            if (dev["debug.egl.force_msaa"] == "true") add(Triple("Force 4x MSAA is ON (every OpenGL app renders with 4× anti-aliasing: GPU load and heat)", "debug.egl.force_msaa", "Force 4x MSAA"))
+            if (deep?.hwcDisabled == true) add(Triple("Disable HW overlays is ON (GPU composes every frame instead of the display hardware)", null, "Disable HW overlays"))
+            if (dev["debug.hwui.profile"].let { it == "true" || it == "visual_bars" }) add(Triple("Profile HWUI rendering is ON", "debug.hwui.profile", "Profile HWUI rendering"))
+            if (dev["debug.hwui.overdraw"].let { it == "show" || it == "count" }) add(Triple("Debug GPU overdraw is ON", "debug.hwui.overdraw", "Debug GPU overdraw"))
+            if (dev["debug.hwui.show_dirty_regions"] == "true") add(Triple("Show surface updates is ON", "debug.hwui.show_dirty_regions", "Show surface updates"))
+            if (dev["debug.layout"] == "true") add(Triple("Show layout bounds is ON", "debug.layout", "Show layout bounds"))
+            if (dev["persist.sys.strictmode.visual"] == "1" || dev["persist.sys.strictmode.visual"] == "true") add(Triple("Strict mode is ON", null, "Strict mode enabled"))
+            if (dev["system/pointer_location"] == "1") add(Triple("Pointer location overlay is ON", null, "Pointer location"))
+            if (dev["global/debug_view_attributes"] == "1") add(Triple("View attribute inspection is ON", null, "Enable view attribute inspection"))
+            if (f.alwaysFinishActivities) add(Triple("Don't keep activities is ON (every app restarts when you leave it)", null, "Don't keep activities"))
         }
         if (deep != null) out += Finding(
-            "dev_options", "Settings", if (bad.isEmpty()) "No forgotten developer options" else "${bad.size} developer options left on", if (bad.isEmpty()) Fix.NOT_A_CAUSE else Fix.FIXABLE,
-            when { bad.isEmpty() -> Impact.NONE; f.alwaysFinishActivities || bad.any { it.first.startsWith("Force 4x") || it.first.startsWith("Disable HW") } -> Impact.HIGH; else -> Impact.MEDIUM },
-            "all off", if (bad.isEmpty()) "all off" else bad.joinToString("; ") { it.first },
+            "dev_options", "Settings", if (bad.isEmpty()) "No forgotten developer options" else if (bad.size == 1) "Switch off a developer setting that slows the phone" else "Switch off ${bad.size} developer settings that slow the phone", if (bad.isEmpty()) Fix.NOT_A_CAUSE else Fix.FIXABLE,
+            when { bad.isEmpty() -> Impact.NONE; f.alwaysFinishActivities || bad.any { it.third == "Force 4x MSAA" || it.third == "Disable HW overlays" } -> Impact.HIGH; else -> Impact.MEDIUM },
+            "all off", if (bad.isEmpty()) "all off" else bad.joinToString("; ") { it.third + " is on" },
             "Debug switches tried once (often from 'speed up your phone' guides) and forgotten keep costing GPU/CPU time on every frame.",
-            bad.map { it.first },
-            listOf("Tap 'Reset these to default' for the ones the app can change, or Developer options ▸ turn each off.", "Disable HW overlays resets itself on restart."),
-            "This finding disappears on the next diagnostic.", bad.mapNotNull { it.second }.map { OptAction.ResetDebugProp(it) }, 2,
+            bad.map { it.first }, emptyList(), "This finding disappears on the next diagnostic.", bad.mapNotNull { it.second }.map { OptAction.ResetDebugProp(it) }, 2,
+            summary = "These developer settings make every screen slower. They are usually left over from a 'speed up your phone' guide.",
+            tasks = bad.map { (_, key, name) ->
+                if (key != null) Task("“$name” is on. Tap Switch it off.", OptAction.ResetDebugProp(key))
+                else Task("“$name” is on. Tap Open Developer options, scroll down to “$name” and switch it off.", OptAction.Open(Guidance.devOptions))
+            },
         )
 
         // ------------------------------------------------------------ memory: kills + RAM ceiling
@@ -286,7 +303,7 @@ object VerdictEngine {
             val perDay = week.size / 7.0
             val impact = when { visible >= 3 || perDay >= 20 -> Impact.HIGH; perDay >= 5 -> Impact.MEDIUM; week.isNotEmpty() -> Impact.LOW; else -> Impact.NONE }
             out += Finding(
-                "ram", "Memory", if (impact == Impact.NONE) "RAM is enough for how you use the phone" else "Apps are killed for lack of RAM", if (impact == Impact.NONE) Fix.NOT_A_CAUSE else Fix.PARTLY, impact,
+                "ram", "Memory", if (impact == Impact.NONE) "RAM is enough for how you use the phone" else "Apps are killed for lack of RAM", if (impact == Impact.NONE) Fix.NOT_A_CAUSE else Fix.PERMANENT, impact,
                 "$tier GB RAM, Android $launchVer", "${week.size} memory kills in 7 days ($visible while visible) · swap used ${f.swapTotalKb?.let { t -> Fmt.bytes((t - (f.swapFreeKb ?: t)) * 1024) } ?: "?"}",
                 "RAM cannot be upgraded (permanent), but how much is free depends on what stays resident. Each kill means a slow cold start next time. Lower the resident load: the background audit list, widgets, live wallpaper; keep RAM Plus on.",
                 listOf("Memory kills/day: ${Fmt.d1(perDay)}", "Available now: ${Fmt.bytes(f.availRam)} of ${Fmt.bytes(f.totalRam)}") + deep?.ramPlusLines.orEmpty().take(3).map { "RAM Plus setting: $it" },
@@ -332,11 +349,14 @@ object VerdictEngine {
         // ------------------------------------------------------------ security of the access method (not speed, but the user must know)
         out += securityFinding(f)
 
-        val plan = out.filter { it.fix in setOf(Fix.FIXABLE, Fix.PARTLY, Fix.REPAIR) && it.impact.rank <= Impact.MEDIUM.rank }
+        if (deep != null) out += Guidance.appsStep(f, audit, churnCandidates(f, label), label)
+        val guided = out.map { Guidance.apply(f, it) }
+        out.clear(); out += guided
+        val plan = out.filter { it.fix in setOf(Fix.FIXABLE, Fix.PARTLY, Fix.REPAIR) && it.impact.rank <= Impact.MEDIUM.rank && it.id !in DETAIL_ONLY && it.tasks.isNotEmpty() }
         val headline = when {
             deep == null -> "Deep analysis needs Shizuku: without it only what Settings shows is visible." + if (plan.isNotEmpty()) " Found so far: " + plan.joinToString("; ") { it.title.lowercase() } + "." else ""
-            plan.isEmpty() -> "No major fixable cause found. What remains is permanent (see below)."
-            else -> "${plan.size} fixable cause(s) found: " + plan.sortedBy { it.impact.rank }.take(3).joinToString("; ") { it.title.lowercase() } + "."
+            plan.isEmpty() -> "Nothing left that you can fix. What remains is permanent."
+            else -> "${plan.size} thing(s) you can fix."
         }
         return VerdictReport(headline, ageText, out, audit, windowH, idleApps)
     }
@@ -377,9 +397,17 @@ object VerdictEngine {
                 wakeupsDay = u.alarmWakeups * perDay,
                 jobsDay = u.jobCount * perDay,
                 fgMinDay = app?.foregroundMs30d?.let { it / 60_000.0 / 30 },
-                handled = app != null && (!app.enabled || app.standbyBucket == RESTRICTED_BUCKET),
+                handled = app != null && (!app.enabled || app.standbyBucket == RESTRICTED_BUCKET || app.pkg in (f.privileged?.deep?.bgRestricted ?: emptySet())),
             )
         }.sortedByDescending { (it.bgCpuMinDay ?: it.cpuMinDay) + it.wakelockBgMinDay * 0.2 + it.wakeupsDay * 0.02 }
+    }
+
+    /** Apps that keep restarting themselves only to be killed (including ones you already handled). */
+    fun churnCandidates(f: Facts, label: (String) -> String?): List<Pair<String, Int>> {
+        val p = f.privileged ?: return emptyList()
+        val useMinDay = { pkg: String -> f.apps.firstOrNull { it.pkg == pkg }?.foregroundMs30d?.let { it / 60_000.0 / 30 } }
+        return p.exits.filter { (it.timestamp ?: f.timestamp) > f.timestamp - 7 * DAY && it.memKill(f.lmkReportSupported) && !it.userVisible && (useMinDay(it.pkg) ?: 0.0) < 5.0 }
+            .groupingBy { it.pkg }.eachCount().filter { it.value >= 3 }.toList().sortedByDescending { it.second }
     }
 
     /** Apps whose kills you would not notice, because they restart themselves in the background. */
@@ -397,7 +425,7 @@ object VerdictEngine {
         val week = p.exits.filter { (it.timestamp ?: f.timestamp) > f.timestamp - 7 * DAY && it.memKill(f.lmkReportSupported) }
         val app = { pkg: String -> f.apps.firstOrNull { it.pkg == pkg } }
         val useMinDay = { pkg: String -> app(pkg)?.foregroundMs30d?.let { it / 60_000.0 / 30 } }
-        val handled = { pkg: String -> app(pkg)?.let { !it.enabled || it.standbyBucket == RESTRICTED_BUCKET } == true }
+        val handled = { pkg: String -> app(pkg)?.let { !it.enabled || it.standbyBucket == RESTRICTED_BUCKET || pkg in (p.deep?.bgRestricted ?: emptySet()) } == true }
         val visible = week.filter { it.userVisible }
         val yours = week.filter { !it.userVisible && (useMinDay(it.pkg) ?: 0.0) >= 5.0 }
         val churners = week.filter { !it.userVisible && (useMinDay(it.pkg) ?: 0.0) < 5.0 && !handled(it.pkg) }

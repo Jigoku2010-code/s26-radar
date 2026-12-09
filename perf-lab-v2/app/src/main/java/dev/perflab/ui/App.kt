@@ -15,6 +15,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,7 +62,15 @@ import dev.perflab.privileged.Privileged
 import dev.perflab.privileged.ShizukuState
 import dev.perflab.util.Fmt
 
-val TABS = listOf("Verdict", "Plan", "Background", "Tests", "Kills & crashes", "Overview", "Diagnostics", "CPU & RAM", "Storage", "Apps", "All findings", "Reports")
+/** Expert data (⋮ menu): raw measurements and the detailed analysis. The home screen never sends you here. */
+val EXPERT_TABS = listOf(
+    Tab.VERDICT to "Findings", Tab.BACKGROUND to "Background", Tab.BENCHMARK to "Tests", Tab.STABILITY to "Kills & crashes",
+    Tab.OVERVIEW to "Overview", Tab.DIAGNOSTICS to "Diagnostics", Tab.CPU_RAM to "CPU & RAM", Tab.STORAGE to "Storage",
+    Tab.APPS to "Apps", Tab.OPTIMISE to "All findings (v1)", Tab.REPORTS to "Reports",
+)
+private const val HOME = 0
+private const val EXPERT = 1
+private const val UNDO = 2
 
 @Composable
 fun PerfTheme(content: @Composable () -> Unit) {
@@ -78,48 +91,65 @@ fun App(vm: MainViewModel, onExport: (String, String) -> Unit, keepScreenOn: (Bo
     PerfTheme {
         val state by vm.ui.collectAsState()
         val shizuku by vm.shizuku.collectAsState()
-        var tab by rememberSaveable { mutableIntStateOf(0) }
+        var screen by rememberSaveable { mutableIntStateOf(HOME) }
+        var tab by rememberSaveable { mutableIntStateOf(Tab.VERDICT) }
+        var menu by remember { mutableStateOf(false) }
         val snack = remember { SnackbarHostState() }
         LaunchedEffect(state.message) { state.message?.let { snack.showSnackbar(it); vm.consumeMessage() } }
         LaunchedEffect(state.benchProgress != null) { keepScreenOn(state.benchProgress != null) }
+        androidx.activity.compose.BackHandler(enabled = screen != HOME) { screen = HOME }
 
         Scaffold(
             topBar = {
                 Column {
                     TopAppBar(
-                        title = { Text(androidx.compose.ui.res.stringResource(dev.perflab.R.string.app_name) + " 2") },
+                        navigationIcon = {
+                            if (screen != HOME) IconButton(onClick = { screen = HOME }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                        },
+                        title = { Text(when (screen) { EXPERT -> "Expert data"; UNDO -> "Undo changes"; else -> androidx.compose.ui.res.stringResource(dev.perflab.R.string.app_name) }) },
                         actions = {
                             if (state.loading) CircularProgressIndicator(Modifier.size(24.dp).padding(end = 4.dp), strokeWidth = 2.dp)
-                            IconButton(onClick = { vm.refresh() }, enabled = !state.loading) { Icon(Icons.Default.Refresh, contentDescription = "Run diagnostics again") }
+                            IconButton(onClick = { vm.refresh() }, enabled = !state.loading) { Icon(Icons.Default.Refresh, contentDescription = "Scan again") }
+                            Box {
+                                IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, contentDescription = "More") }
+                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                    DropdownMenuItem(text = { Text("Undo changes") }, onClick = { menu = false; screen = UNDO })
+                                    DropdownMenuItem(text = { Text("Expert data") }, onClick = { menu = false; screen = EXPERT })
+                                }
+                            }
                         },
                     )
-                    ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp) {
-                        TABS.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
+                    if (screen == EXPERT) ScrollableTabRow(selectedTabIndex = EXPERT_TABS.indexOfFirst { it.first == tab }.coerceAtLeast(0), edgePadding = 8.dp) {
+                        EXPERT_TABS.forEach { (t, label) -> Tab(selected = tab == t, onClick = { tab = t }, text = { Text(label) }) }
                     }
-                    state.busyAction?.let { Column(Modifier.padding(8.dp)) { Text(it, style = MaterialTheme.typography.bodySmall); LinearProgressIndicator(Modifier.fillMaxWidth()) } }
+                    state.busyAction?.let { Column(Modifier.padding(8.dp)) { Text(it, style = MaterialTheme.typography.bodyMedium); LinearProgressIndicator(Modifier.fillMaxWidth()) } }
                 }
             },
             snackbarHost = { SnackbarHost(snack) },
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
                 val f = state.facts
+                val go: (Int) -> Unit = { t -> tab = if (t == Tab.PLAN) Tab.VERDICT else t; screen = EXPERT }
                 if (f == null) {
                     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                        CircularProgressIndicator(); Spacer(Modifier.size(12.dp)); Text("Running first diagnostic…")
+                        CircularProgressIndicator(); Spacer(Modifier.size(12.dp)); Text("Checking your phone…")
                     }
-                } else when (tab) {
-                    Tab.VERDICT -> VerdictScreen(f, state.verdict, shizuku, vm) { tab = it }
-                    Tab.PLAN -> PlanScreen(state.verdict, shizuku, vm) { tab = it }
-                    Tab.BACKGROUND -> BackgroundScreen(f, state.verdict, shizuku, vm)
-                    Tab.OVERVIEW -> Overview(f, state, shizuku, vm) { tab = it }
-                    Tab.STABILITY -> StabilityScreen(f, shizuku)
-                    Tab.DIAGNOSTICS -> DiagnosticsScreen(state)
-                    Tab.CPU_RAM -> CpuRamScreen(f, state)
-                    Tab.STORAGE -> StorageScreen(f, state, shizuku, vm)
-                    Tab.APPS -> AppsScreen(f)
-                    Tab.OPTIMISE -> OptimiseScreen(state, shizuku, vm) { tab = it }
-                    Tab.BENCHMARK -> BenchmarkScreen(state, shizuku, vm)
-                    Tab.REPORTS -> ReportsScreen(state, vm, onExport)
+                } else when (screen) {
+                    HOME -> HomeScreen(f, shizuku, vm)
+                    UNDO -> ReportsScreen(state, vm, onExport)
+                    else -> when (tab) {
+                        Tab.BACKGROUND -> BackgroundScreen(f, state.verdict, shizuku, vm)
+                        Tab.OVERVIEW -> Overview(f, state, shizuku, vm, go)
+                        Tab.STABILITY -> StabilityScreen(f, shizuku)
+                        Tab.DIAGNOSTICS -> DiagnosticsScreen(state)
+                        Tab.CPU_RAM -> CpuRamScreen(f, state)
+                        Tab.STORAGE -> StorageScreen(f, state, shizuku, vm)
+                        Tab.APPS -> AppsScreen(f)
+                        Tab.OPTIMISE -> OptimiseScreen(state, shizuku, vm, go)
+                        Tab.BENCHMARK -> BenchmarkScreen(state, shizuku, vm)
+                        Tab.REPORTS -> ReportsScreen(state, vm, onExport)
+                        else -> VerdictScreen(f, state.verdict, shizuku, vm, go)
+                    }
                 }
             }
         }

@@ -17,7 +17,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProgressTest {
-    private fun fnd(id: String, fix: Fix, now: String = "x") = Finding(id, "A", "Title $id", fix, if (fix == Fix.NOT_A_CAUSE) Impact.NONE else Impact.MEDIUM, null, now, "why", steps = listOf("a", "b"))
+    private fun fnd(id: String, fix: Fix, now: String = "x") = Finding(id, "A", "Title $id", fix, if (fix == Fix.NOT_A_CAUSE) Impact.NONE else Impact.MEDIUM, null, now, "why", steps = listOf("a", "b"), tasks = listOf(dev.perflab.engine.Task("a")))
     private fun rep(vararg f: Finding) = VerdictReport("h", null, f.toList(), emptyList(), null, 0)
     private val h = 3_600_000L
 
@@ -25,10 +25,8 @@ class ProgressTest {
         var (m, fixed) = ProgressLogic.update(emptyMap(), rep(fnd("maintenance", Fix.FIXABLE, "never")), true, 0)
         assertEquals(StepStatus.TODO, ProgressLogic.status(m["maintenance"], 0))
         assertTrue(fixed.isEmpty())
-        // tick one of two sub-steps -> started; both -> done
-        var p = ProgressLogic.toggle(m.getValue("maintenance"), 0, 2, 10)
-        assertEquals(StepStatus.STARTED, ProgressLogic.status(p, 10))
-        p = ProgressLogic.toggle(p, 1, 2, 20)
+        // "I've done this" -> waiting for proof
+        val p = ProgressLogic.markDone(m.getValue("maintenance"), true, "you", 20)
         assertEquals(StepStatus.DONE_WAITING, ProgressLogic.status(p, 20))
         // still measured after the proof window -> flagged
         assertEquals(StepStatus.STILL_THERE, ProgressLogic.status(p, 20 + 49 * h))
@@ -42,14 +40,14 @@ class ProgressTest {
     }
 
     @Test fun notDeterminedNeverCountsAsFixed() {
-        val (m, _) = ProgressLogic.update(emptyMap(), rep(fnd("background", Fix.FIXABLE)), true, 0)
+        val (m, _) = ProgressLogic.update(emptyMap(), rep(fnd("apps", Fix.FIXABLE)), true, 0)
         // Shizuku disconnected: the finding becomes "not determined" -> must stay open
-        val (m2, fixed) = ProgressLogic.update(m, rep(fnd("background", Fix.UNKNOWN)), false, 10)
-        assertNull(m2.getValue("background").resolvedAt)
+        val (m2, fixed) = ProgressLogic.update(m, rep(fnd("apps", Fix.UNKNOWN)), false, 10)
+        assertNull(m2.getValue("apps").resolvedAt)
         assertTrue(fixed.isEmpty())
         // finding missing entirely without deep data -> also stays open
         val (m3, _) = ProgressLogic.update(m, rep(), false, 10)
-        assertNull(m3.getValue("background").resolvedAt)
+        assertNull(m3.getValue("apps").resolvedAt)
     }
 
     @Test fun regressionReopensStep() {

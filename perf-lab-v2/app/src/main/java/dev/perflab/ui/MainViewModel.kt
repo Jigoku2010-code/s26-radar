@@ -92,10 +92,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.update { it.copy(progress = m) }
     }
 
-    fun toggleSubstep(id: String, index: Int, total: Int) = editProgress(id) { dev.perflab.engine.ProgressLogic.toggle(it, index, total, System.currentTimeMillis()) }
     fun markDone(id: String, done: Boolean) {
         editProgress(id) { dev.perflab.engine.ProgressLogic.markDone(it, done, "you", System.currentTimeMillis()) }
-        if (done) _ui.update { it.copy(message = "Marked done. The app checks it at every analysis and confirms it when the measurement changes.") }
     }
 
     /** Run the test that proves a plan step, labelled so before/after is obvious in the history. */
@@ -106,6 +104,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.update { it.copy(testingFor = findingId) }
         runBenchmark(dev.perflab.engine.Proof.options(kind, top, "${kind.title} – ${if (done) "after" else "before"}"))
     }
+
+    /** Test hook: show a prepared state (screenshots of the home screen with realistic data). */
+    @androidx.annotation.VisibleForTesting
+    internal fun showForTest(s: UiState) { _ui.value = s }
 
     fun setPurchaseTime(t: Long?) { store.purchaseTime = t; reanalyse() }
 
@@ -186,6 +188,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     OptAction.RunIdleMaintenance -> actions.idleMaintenance()
                     is OptAction.SetFreezer -> actions.setFreezer(action.enabled)
                     is OptAction.ResetDebugProp -> actions.resetDebugProp(action.key)
+                    is OptAction.RestrictBackground -> actions.restrictBackground(action.pkg, action.name)
                     else -> null
                 }
             } catch (t: Throwable) {

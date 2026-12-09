@@ -65,29 +65,29 @@ fun ShizukuGuide(f: Facts, shizuku: ShizukuState, loading: Boolean, vm: MainView
     var showSafety by rememberSaveable { mutableStateOf(false) }
     var wifi by rememberSaveable { mutableStateOf(false) }
 
-    SectionCard("Start here: unlock the full diagnosis") {
-        Text("The causes that matter (background activity, storage maintenance, uncompiled apps, battery limiting) are hidden from normal apps. A free helper app, Shizuku, lets this app read them. One-time setup ≈ 10 minutes; after each phone restart only step 2 again.",
-            style = MaterialTheme.typography.bodySmall)
+    SectionCard("Connect Shizuku (one-time setup)") {
+        Text("Android hides most causes of slowness from normal apps. A free helper app, Shizuku, lets this app see them and fix them for you. Setup takes about 10 minutes, once. After each phone restart, only step 2 is needed again.",
+            style = MaterialTheme.typography.bodyMedium)
         if (!f.usageAccess) {
             Spacer(Modifier.size(4.dp))
-            Text("Also recommended (no Shizuku needed): Usage Access, so the app knows how much you use each app.", style = MaterialTheme.typography.bodySmall)
+            Text("Also recommended (no Shizuku needed): Usage Access, so the app knows how much you use each app.", style = MaterialTheme.typography.bodyMedium)
             OutlinedButton(onClick = { Intents.open(ctx, Engine.T.usageAccess) }) { Text("Grant Usage Access") }
         }
         Spacer(Modifier.size(8.dp))
 
         GuideStep(1, "Install Shizuku", step) {
-            Text("Free and open source, from Google Play (developer: RikkaApps).", style = MaterialTheme.typography.bodySmall)
+            Text("Free and open source, from Google Play (developer: RikkaApps).", style = MaterialTheme.typography.bodyMedium)
             Button(onClick = { open(ctx, "market://details?id=$SHIZUKU_PKG", "https://play.google.com/store/apps/details?id=$SHIZUKU_PKG") }) { Text("Get Shizuku on Google Play") }
         }
 
         GuideStep(2, "Start Shizuku", step) {
-            Text("a) Turn on Developer options: About phone ▸ Software information ▸ tap 'Build number' 7 times.", style = MaterialTheme.typography.bodySmall)
+            Text("a) Turn on Developer options: About phone ▸ Software information ▸ tap 'Build number' 7 times.", style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedButton(onClick = { settings(ctx, Settings.ACTION_DEVICE_INFO_SETTINGS) }) { Text("Open About phone") }
                 OutlinedButton(onClick = { settings(ctx, Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) }) { Text("Open Developer options") }
             }
             if (usbOnly) Text("⚠ Your security patch (${f.securityPatch.ifBlank { "unknown" }}) has a Wireless-debugging flaw (CVE-2026-0073). Use the USB way below and keep Wireless debugging OFF.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             if (!usbOnly) Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { wifi = false }) { Text(if (!wifi) "● With a computer (USB)" else "○ With a computer (USB)") }
                 TextButton(onClick = { wifi = true }) { Text(if (wifi) "● Without a computer (Wi-Fi)" else "○ Without a computer (Wi-Fi)") }
@@ -97,30 +97,30 @@ fun ShizukuGuide(f: Facts, shizuku: ShizukuState, loading: Boolean, vm: MainView
                     "c) On a computer, download Google's 'SDK Platform-Tools' (developer.android.com/tools/releases/platform-tools) and unzip it.\n" +
                     "d) Connect the phone by cable; on the phone tap 'Allow USB debugging'.\n" +
                     "e) Open a terminal in the platform-tools folder (Windows: type cmd in the folder's address bar) and run:",
-                    style = MaterialTheme.typography.bodySmall)
-                Text(SHIZUKU_START_CMD, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(vertical = 4.dp))
-                Text("(Mac/Linux: ./adb instead of adb.) If it says 'No such file', open Shizuku once and run it again.", style = MaterialTheme.typography.bodySmall)
+                    style = MaterialTheme.typography.bodyMedium)
+                Text(SHIZUKU_START_CMD, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(vertical = 4.dp))
+                Text("(Mac/Linux: ./adb instead of adb.) If it says 'No such file', open Shizuku once and run it again.", style = MaterialTheme.typography.bodyMedium)
                 OutlinedButton(onClick = { clip.setText(AnnotatedString(SHIZUKU_START_CMD)) }) { Text("Copy command") }
-                Text("f) When Shizuku says 'Shizuku is running', unplug the cable and come back here.", style = MaterialTheme.typography.bodySmall)
+                Text("f) When Shizuku says 'Shizuku is running', unplug the cable and come back here.", style = MaterialTheme.typography.bodyMedium)
             } else {
                 Text("b) Connect to Wi-Fi.\n" +
                     "c) In Shizuku tap 'Start via Wireless debugging' ▸ 'Pairing' and allow its notification.\n" +
                     "d) Developer options ▸ Wireless debugging ▸ ON ▸ 'Pair device with pairing code'.\n" +
                     "e) Type the 6-digit code into Shizuku's notification, then tap 'Start' in Shizuku.\n" +
                     "f) Come back here. Afterwards you may turn Wireless debugging off.",
-                    style = MaterialTheme.typography.bodySmall)
+                    style = MaterialTheme.typography.bodyMedium)
             }
             OutlinedButton(onClick = { Intents.open(ctx, Engine.T.shizukuApp) }) { Text("Open Shizuku") }
         }
 
         GuideStep(3, "Allow this app", step) {
-            Text("Shizuku asks once whether this app may use it. Tap 'Allow'.", style = MaterialTheme.typography.bodySmall)
+            Text("Shizuku asks once whether this app may use it. Tap 'Allow'.", style = MaterialTheme.typography.bodyMedium)
             Button(onClick = { Privileged.requestPermission() }) { Text("Allow access") }
         }
 
-        GuideStep(4, "Run the diagnosis", step) {
-            Text(if (loading) "Analysing… (10–30 s)" else "Reads the hidden diagnostics and rebuilds the verdict and your plan.", style = MaterialTheme.typography.bodySmall)
-            Button(onClick = { vm.refresh() }, enabled = !loading) { Text("Run full diagnosis") }
+        GuideStep(4, "Scan your phone", step) {
+            Text(if (loading) "Scanning… (10–30 s)" else "Scans your phone (10–30 seconds). What to fix then appears below.", style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = { vm.refresh() }, enabled = !loading) { Text("Scan my phone") }
         }
 
         Spacer(Modifier.size(4.dp))
@@ -131,7 +131,7 @@ fun ShizukuGuide(f: Facts, shizuku: ShizukuState, loading: Boolean, vm: MainView
                 "• It can read system diagnostics, run Android's own maintenance jobs and change settings. It cannot read other apps' private data (messages, photos inside apps, passwords).\n" +
                 "• This app never changes anything without asking you, and every change can be undone (Reports ▸ change history).\n" +
                 "• Shizuku switches itself off at every restart.",
-            style = MaterialTheme.typography.bodySmall)
+            style = MaterialTheme.typography.bodyMedium)
     }
 }
 
