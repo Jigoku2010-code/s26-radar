@@ -206,7 +206,7 @@ private fun Overview(f: Facts, state: UiState, shizuku: ShizukuState, vm: MainVi
                 KeyValue("Shizuku (ADB level)", shizuku.label + (Privileged.identity()?.takeIf { shizuku == ShizukuState.READY }?.let { " · $it" } ?: ""))
                 when (shizuku) {
                     ShizukuState.NO_PERMISSION -> OutlinedButton(onClick = { Privileged.requestPermission() }) { Text("Grant Shizuku permission") }
-                    ShizukuState.NOT_RUNNING -> OutlinedButton(onClick = { Intents.open(ctx, Engine.T.shizukuApp) }) { Text("Open Shizuku") }
+                    ShizukuState.NOT_RUNNING -> OutlinedButton(onClick = { go(Tab.VERDICT) }) { Text("Set up Shizuku (step by step)") }
                     ShizukuState.READY -> if (!f.shizuku) OutlinedButton(onClick = { vm.refresh() }) { Text("Re-run with Shizuku data") }
                 }
                 KeyValue("WRITE_SECURE_SETTINGS", if (Privileged.hasWriteSecureSettings(ctx)) "granted" else "not granted (optional)")

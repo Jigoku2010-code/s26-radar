@@ -4,10 +4,19 @@ Version 2 of the two Perf Lab apps, built from one code base with one build flav
 
 | APK | Phone | App id | Signed with |
 |---|---|---|---|
-| `dist/A52sPerfLab-2.0.0-release.apk` | Galaxy A52s 5G (also A52 5G / A52) | `dev.a52s.perflab` | the v1 A52s key (installs as an update) |
-| `dist/A23PerfLab-2.0.0-release.apk` | Galaxy A23 5G (also A23 4G / Japanese A23) | `dev.a23.perflab` | the v1 A23 key (installs as an update) |
+| `dist/A52sPerfLab-2.1.0-release.apk` | Galaxy A52s 5G (also A52 5G / A52) | `dev.a52s.perflab` | the v1 A52s key (installs as an update) |
+| `dist/A23PerfLab-2.1.0-release.apk` | Galaxy A23 5G (also A23 4G / Japanese A23) | `dev.a23.perflab` | the v1 A23 key (installs as an update) |
 
 You can check the files against `dist/SHA256SUMS`.
+
+## How to use (2.1)
+
+1. Install the APK for your phone and open it. The **Verdict** tab starts with a **"Start here"** card.
+2. Follow its steps. It shows only the step you're on and ticks the others off automatically:
+   install Shizuku → start Shizuku (USB or Wi-Fi, chosen by your security patch level; the command has a
+   copy button) → allow access → diagnosis runs by itself.
+3. Then open **Plan** and work from the top. **Background** shows what costs you speed while you're not using it.
+4. After each phone restart, Shizuku stops: start it again (step 2) and tap ⟳.
 
 ## What changed from v1
 

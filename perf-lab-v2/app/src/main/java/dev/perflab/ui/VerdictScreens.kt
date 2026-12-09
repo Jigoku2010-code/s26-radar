@@ -71,6 +71,12 @@ fun impactColor(i: Impact): Color = when (i) {
 @Composable
 fun VerdictScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: MainViewModel, go: (Int) -> Unit) {
     if (v == null) { Text("Analysing…", Modifier.padding(16.dp)); return }
+    val ui by vm.ui.collectAsState()
+    val loading = ui.loading
+    // As soon as Shizuku is ready, run the full diagnosis automatically (once per state change).
+    androidx.compose.runtime.LaunchedEffect(shizuku) {
+        if (shizuku == ShizukuState.READY && f.privileged?.deep == null) vm.refresh()
+    }
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             SectionCard("Why is my ${f.variant?.marketingName ?: "phone"} slower than when new?") {
@@ -83,7 +89,8 @@ fun VerdictScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: MainVi
                 PurchaseDate(vm, v)
             }
         }
-        if (f.privileged?.deep == null) item { AccessCard(f, shizuku, vm) }
+        if (f.privileged?.deep == null) item { ShizukuGuide(f, shizuku, loading, vm) }
+        else item { NextSteps(v, go) }
         val ranked = v.findings.filter { it.id != "security" && (it.impact.rank <= Impact.LOW.rank) && it.fix != Fix.NOT_A_CAUSE }.sortedBy { it.impact.rank }
         if (ranked.isNotEmpty()) {
             item { Header("What changed since it was new – ranked by impact") }
@@ -126,23 +133,15 @@ private fun PurchaseDate(vm: MainViewModel, v: VerdictReport) {
 }
 
 @Composable
-private fun AccessCard(f: Facts, shizuku: ShizukuState, vm: MainViewModel) {
-    val ctx = LocalContext.current
-    val sec = dev.perflab.engine.VerdictEngine.securityFinding(f)
-    SectionCard("Unlock the deep analysis (Shizuku)") {
-        Text("Most causes are hidden from normal apps: what runs in the background, when storage maintenance last ran, flash wear, the app freezer, which apps are uncompiled, kill history. Android lets the ADB 'shell' user read them. Shizuku is an open-source app that gives this app that shell access – nothing more.", style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.size(4.dp))
-        Text("What Shizuku can and cannot do", fontWeight = FontWeight.Medium)
-        Text("• Can: read system diagnostics, run Android's own maintenance jobs, change settings, disable/uninstall apps – for apps you grant it to.\n• Cannot: read other apps' private data (photos inside WhatsApp, passwords) – Android's sandbox and SELinux still apply.\n• Grant it only to apps you trust; it stops at every restart.", style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.size(4.dp))
-        Text(if (sec.fix == Fix.PERMANENT) "⚠ ${sec.why}" else sec.why, style = MaterialTheme.typography.bodySmall, color = if (sec.fix == Fix.PERMANENT) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
-        sec.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodySmall) }
-        Spacer(Modifier.size(4.dp))
-        KeyValue("Shizuku", shizuku.label)
-        when (shizuku) {
-            ShizukuState.NO_PERMISSION -> OutlinedButton(onClick = { Privileged.requestPermission() }) { Text("Grant Shizuku permission") }
-            ShizukuState.NOT_RUNNING -> OutlinedButton(onClick = { Intents.open(ctx, dev.perflab.engine.Engine.T.shizukuApp) }) { Text("Open Shizuku") }
-            ShizukuState.READY -> OutlinedButton(onClick = { vm.refresh() }) { Text("Run deep analysis") }
+private fun NextSteps(v: VerdictReport, go: (Int) -> Unit) {
+    SectionCard("What to do now") {
+        Text("1. Open the Plan and do the steps from the top – each says how long it takes and how to check it worked.\n" +
+            "2. Look at Background to see which apps and features cost you speed while you don't use them.\n" +
+            "3. Come back after a day of normal use (start Shizuku again if the phone restarted) and tap ⟳: fixed items move to 'NOT a cause'.",
+            style = MaterialTheme.typography.bodySmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            androidx.compose.material3.Button(onClick = { go(dev.perflab.model.Tab.PLAN) }) { Text("Plan (${v.plan.size})") }
+            OutlinedButton(onClick = { go(dev.perflab.model.Tab.BACKGROUND) }) { Text("Background") }
         }
     }
 }

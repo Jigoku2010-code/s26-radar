@@ -33,7 +33,7 @@ class SmokeTest {
             "Benchmark" to "Run benchmark",
             "Reports" to "Change log & rollback",
             "Overview" to "Where the slowdown can come from",
-            "Verdict" to "Open the action plan",
+            "Verdict" to "Start here: unlock the full diagnosis",
         )
         expected.forEach { (tab, content) ->
             rule.onNodeWithText(tab).performSemanticsAction(SemanticsActions.OnClick) // tab may be scrolled out of view
