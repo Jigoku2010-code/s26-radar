@@ -19,6 +19,8 @@ data class KnownPackage(
 
 object KnownPackages {
     val all = listOf(
+        KnownPackage("com.google.android.apps.restore", "Android Switch", "Google's tool to copy data from an old phone during setup.", true,
+            "You cannot copy data from another phone with it until you enable it again (App info ▸ Enable)."),
         KnownPackage("com.facebook.appmanager", "Facebook App Manager", "Partner updater for preinstalled Facebook apps.", true,
             "Preinstalled Facebook apps are no longer updated outside the Play Store. Facebook from Play keeps working."),
         KnownPackage("com.facebook.services", "Facebook Services", "Partner background service for preinstalled Facebook apps.", true,

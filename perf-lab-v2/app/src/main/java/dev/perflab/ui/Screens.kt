@@ -138,7 +138,7 @@ fun StorageScreen(f: Facts, state: UiState, shizuku: ShizukuState, vm: MainViewM
         }
         item {
             SectionCard("What cannot be measured") {
-                Text("Android exposes no public API for flash wear or UFS health. The app tries known Qualcomm UFS health files through Shizuku; if they are blocked (usual on Samsung), flash health is reported as not accessible rather than guessed. Real storage speed is measured in the Benchmark tab (sync-write latency is the number that matters most for app responsiveness).",
+                Text("Android exposes no public API for flash wear or UFS health. The app tries known Qualcomm UFS health files through Shizuku; if they are blocked (usual on Samsung), flash health is reported as not accessible rather than guessed. Real storage speed is measured in the Tests tab (sync-write latency is the number that matters most for app responsiveness).",
                     style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -310,8 +310,9 @@ fun BenchmarkScreen(state: UiState, shizuku: ShizukuState, vm: MainViewModel) {
     var label by rememberSaveable { mutableStateOf("") }
     val running = state.benchProgress != null
     LazyColumn(Modifier.fillMaxSize()) {
+        item { TestsDecided(state, shizuku, vm) }
         item {
-            SectionCard("Run benchmark") {
+            SectionCard("Custom test run (advanced)") {
                 Text("For comparable results: unplugged, battery below 35 °C, power saving off, same screen brightness, close other apps.", style = MaterialTheme.typography.bodySmall)
                 Check("CPU (single + all cores, 3 repetitions)", cpu) { cpu = it }
                 Check("Memory bandwidth & latency", mem) { mem = it }

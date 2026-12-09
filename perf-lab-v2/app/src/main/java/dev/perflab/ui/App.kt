@@ -57,7 +57,7 @@ import dev.perflab.privileged.Privileged
 import dev.perflab.privileged.ShizukuState
 import dev.perflab.util.Fmt
 
-val TABS = listOf("Verdict", "Plan", "Background", "Kills & crashes", "Overview", "Diagnostics", "CPU & RAM", "Storage", "Apps", "All findings", "Benchmark", "Reports")
+val TABS = listOf("Verdict", "Plan", "Background", "Tests", "Kills & crashes", "Overview", "Diagnostics", "CPU & RAM", "Storage", "Apps", "All findings", "Reports")
 
 @Composable
 fun PerfTheme(content: @Composable () -> Unit) {
@@ -110,7 +110,7 @@ fun App(vm: MainViewModel, onExport: (String, String) -> Unit, keepScreenOn: (Bo
                 } else when (tab) {
                     Tab.VERDICT -> VerdictScreen(f, state.verdict, shizuku, vm) { tab = it }
                     Tab.PLAN -> PlanScreen(state.verdict, shizuku, vm) { tab = it }
-                    Tab.BACKGROUND -> BackgroundScreen(f, state.verdict)
+                    Tab.BACKGROUND -> BackgroundScreen(f, state.verdict, shizuku, vm)
                     Tab.OVERVIEW -> Overview(f, state, shizuku, vm) { tab = it }
                     Tab.STABILITY -> StabilityScreen(f, shizuku)
                     Tab.DIAGNOSTICS -> DiagnosticsScreen(state)

@@ -20,8 +20,8 @@ android {
         // Galaxy A52s 5G launched on Android 11 (API 30), Galaxy A23 5G on Android 12 (API 31).
         minSdk = 30
         targetSdk = 34
-        versionCode = 3
-        versionName = "2.1.0"
+        versionCode = 4
+        versionName = "2.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

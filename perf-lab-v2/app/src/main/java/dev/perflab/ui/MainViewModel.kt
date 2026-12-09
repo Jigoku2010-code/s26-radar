@@ -53,6 +53,9 @@ data class UiState(
     val launcherTestRunning: Boolean = false,
     val verdict: dev.perflab.engine.VerdictReport? = null,
     val purchaseTime: Long? = null,
+    val progress: Map<String, dev.perflab.engine.StepProgress> = emptyMap(),
+    /** The plan step whose proof test is running (so the Plan can show progress there). */
+    val testingFor: String? = null,
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -69,7 +72,39 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun reanalyse() {
         val f = _ui.value.facts ?: return
         val b = store.benchmarks()
-        _ui.update { it.copy(recommendations = Engine.analyse(f, b), verdict = VerdictEngine.analyse(f, b, store.sysSamples(), store.purchaseTime), purchaseTime = store.purchaseTime) }
+        val v = VerdictEngine.analyse(f, b, store.sysSamples(), store.purchaseTime)
+        _ui.update { it.copy(recommendations = Engine.analyse(f, b), verdict = v, purchaseTime = store.purchaseTime) }
+        track(v, f)
+    }
+
+    /** Reconcile plan progress with the latest analysis and announce what was confirmed fixed. */
+    private fun track(v: VerdictReport, f: Facts) {
+        val (m, fixed) = dev.perflab.engine.ProgressLogic.update(store.progress(), v, f.privileged?.deep != null, System.currentTimeMillis())
+        store.saveProgress(m)
+        _ui.update { it.copy(progress = m, message = if (fixed.isNotEmpty()) "✓ Confirmed fixed: " + fixed.joinToString("; ") else it.message) }
+    }
+
+    private fun editProgress(id: String, change: (dev.perflab.engine.StepProgress) -> dev.perflab.engine.StepProgress) {
+        val m = store.progress().toMutableMap()
+        val cur = m[id] ?: _ui.value.verdict?.findings?.firstOrNull { it.id == id }?.let { dev.perflab.engine.StepProgress(id, it.title, System.currentTimeMillis(), it.now) } ?: return
+        m[id] = change(cur)
+        store.saveProgress(m)
+        _ui.update { it.copy(progress = m) }
+    }
+
+    fun toggleSubstep(id: String, index: Int, total: Int) = editProgress(id) { dev.perflab.engine.ProgressLogic.toggle(it, index, total, System.currentTimeMillis()) }
+    fun markDone(id: String, done: Boolean) {
+        editProgress(id) { dev.perflab.engine.ProgressLogic.markDone(it, done, "you", System.currentTimeMillis()) }
+        if (done) _ui.update { it.copy(message = "Marked done. The app checks it at every analysis and confirms it when the measurement changes.") }
+    }
+
+    /** Run the test that proves a plan step, labelled so before/after is obvious in the history. */
+    fun runProof(findingId: String, kind: dev.perflab.engine.TestKind) {
+        val f = _ui.value.facts ?: return
+        val done = store.progress()[findingId]?.doneAt != null
+        val top = Benchmark.topApps(f, ctx.packageName)
+        _ui.update { it.copy(testingFor = findingId) }
+        runBenchmark(dev.perflab.engine.Proof.options(kind, top, "${kind.title} – ${if (done) "after" else "before"}"))
     }
 
     fun setPurchaseTime(t: Long?) { store.purchaseTime = t; reanalyse() }
@@ -78,7 +113,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     @Volatile var frameProbe: (suspend (Long) -> FrameStats?)? = null
 
     init {
-        _ui.update { it.copy(benchmarks = store.benchmarks(), baselineId = store.baselineId, changes = store.changes(), history = store.diagnostics(), purchaseTime = store.purchaseTime) }
+        _ui.update { it.copy(benchmarks = store.benchmarks(), baselineId = store.baselineId, changes = store.changes(), history = store.diagnostics(), purchaseTime = store.purchaseTime, progress = store.progress()) }
         refresh()
     }
 
@@ -106,6 +141,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 Triple(facts, sections, recs)
             }
             _ui.update { it.copy(loading = false, facts = result.first, sections = result.second, recommendations = result.third, history = store.diagnostics(), verdict = verdictCache, purchaseTime = store.purchaseTime) }
+            verdictCache?.let { track(it, result.first) }
         }
     }
 
@@ -124,7 +160,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 _ui.update { it.copy(message = "Benchmark cancelled") }
             } finally {
-                _ui.update { it.copy(benchProgress = null) }
+                _ui.update { it.copy(benchProgress = null, testingFor = null) }
             }
         }
     }
@@ -138,7 +174,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.update { it.copy(benchmarks = store.benchmarks(), baselineId = store.baselineId) }
     }
 
-    fun perform(action: OptAction) {
+    fun perform(action: OptAction, forFinding: String? = null) {
         viewModelScope.launch {
             _ui.update { it.copy(busyAction = actionLabel(action)) }
             val entry: ChangeEntry? = try {
@@ -156,7 +192,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 _ui.update { it.copy(message = t.message) }; null
             }
             _ui.update { it.copy(busyAction = null, changes = store.changes(), message = entry?.let { e -> "${e.title}: ${e.status}" } ?: it.message) }
-            if (entry?.status == "applied") refresh()
+            if (entry?.status == "applied") {
+                forFinding?.let { id -> editProgress(id) { dev.perflab.engine.ProgressLogic.markDone(it, true, "app", System.currentTimeMillis()) } }
+                refresh()
+            }
         }
     }
 

@@ -4,10 +4,32 @@ Version 2 of the two Perf Lab apps, built from one code base with one build flav
 
 | APK | Phone | App id | Signed with |
 |---|---|---|---|
-| `dist/A52sPerfLab-2.1.0-release.apk` | Galaxy A52s 5G (also A52 5G / A52) | `dev.a52s.perflab` | the v1 A52s key (installs as an update) |
-| `dist/A23PerfLab-2.1.0-release.apk` | Galaxy A23 5G (also A23 4G / Japanese A23) | `dev.a23.perflab` | the v1 A23 key (installs as an update) |
+| `dist/A52sPerfLab-2.2.0-release.apk` | Galaxy A52s 5G (also A52 5G / A52) | `dev.a52s.perflab` | the v1 A52s key (installs as an update) |
+| `dist/A23PerfLab-2.2.0-release.apk` | Galaxy A23 5G (also A23 4G / Japanese A23) | `dev.a23.perflab` | the v1 A23 key (installs as an update) |
 
 You can check the files against `dist/SHA256SUMS`.
+
+## What's new in 2.2
+
+- **Steps are recognised.** Every Plan step has tick-boxes and an "I did this" button. Its status goes
+  To do → In progress → Done (waiting for proof) → **Fixed ✓ confirmed** once a later analysis no longer
+  measures the problem. Many steps are detected by themselves: a restart, an app you disabled or restricted,
+  maintenance that ran overnight. A progress bar and a "Done ✓" list show before → after for each fix. If
+  something comes back, the step reopens and says so. If you marked a step done more than 2 days ago and it
+  is still measured, the app tells you.
+- **Tests only exist to decide things.** Each Plan step that a test can prove has a "Prove it" block. Measure
+  "before", do the step, measure "after", and the app says *improved / no measurable change / worse* (with a
+  noise threshold). The Tests tab (formerly Benchmark) starts with "What your tests decided": every test, the
+  causes it settles, its conclusion, and which tests are still needed. The free-form runner sits below as
+  "Custom test run".
+- **Action first.** The Verdict screen opens with "Do this next" (the next step and its first sub-step) and
+  your progress. "Permanent", "Not a cause" and "Not determined" fold away.
+- **Background kills, split properly.** There's a new cause, "apps keep restarting in the background only to be
+  killed". It separates kills while you use an app, kills of apps you use (they reload), and background churn by
+  apps you barely open. It shows memory stalls per hour instead of a raw total. It offers Disable only for
+  reviewed packages (e.g. Android Switch, Meta App Manager) and Restrict for others. It never touches
+  emergency alerts, authenticators or security.
+- **Background tab** rows now have Restrict / Disable buttons and show "handled ✓" once done.
 
 ## How to use (2.1)
 
@@ -101,7 +123,7 @@ undervolting, root or factory reset.
 
 ## Honesty about testing
 
-Unit tests (43 per flavor), Robolectric smoke tests and lint pass for both flavors. **Neither app has been
+Unit tests (48 per flavor), Robolectric smoke tests and lint pass for both flavors. **Neither app has been
 run on a real A52s or A23.** The dumpsys formats come from AOSP 14 source. Samsung firmware can differ, and
 when a format doesn't match, the finding falls back to "not determined" rather than guessing.
 **Not implemented:** a no-Shizuku fallback using `pm grant … android.permission.DUMP`. It is unverified on Samsung.

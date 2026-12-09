@@ -54,9 +54,11 @@ data class AuditRow(
     val wakeupsDay: Double,
     val jobsDay: Double,
     val fgMinDay: Double?,      // your own use (UsageStats 30-day average)
+    /** You already disabled it or set its battery use to Restricted: counted as done. */
+    val handled: Boolean = false,
 ) {
     /** Costs more than it is used: real background CPU while you barely open it. */
-    val wasteful get() = (bgCpuMinDay ?: 0.0) >= 2.0 && (fgMinDay ?: 0.0) < 5.0
+    val wasteful get() = !handled && (bgCpuMinDay ?: 0.0) >= 2.0 && (fgMinDay ?: 0.0) < 5.0
 }
 
 data class SysSample(val ts: Long, val uptimeMs: Long, val systemServerKb: Long)
@@ -78,6 +80,8 @@ data class VerdictReport(
 
 object VerdictEngine {
     private const val DAY = 86_400_000L
+    /** UsageStatsManager.STANDBY_BUCKET_RESTRICTED: what "Battery ▸ Restricted" / deep sleeping sets. */
+    const val RESTRICTED_BUCKET = 45
     private val ANDROID = mapOf(29 to "10", 30 to "11", 31 to "12", 32 to "12L", 33 to "13", 34 to "14", 35 to "15", 36 to "16")
 
     fun analyse(f: Facts, benchmarks: List<BenchRun> = emptyList(), samples: List<SysSample> = emptyList(), purchaseTime: Long? = null): VerdictReport {
@@ -182,7 +186,7 @@ object VerdictEngine {
         if (bs == null || windowH == null) {
             out += Finding("background", "Apps", "What runs in the background", Fix.UNKNOWN, Impact.UNKNOWN, null, "not readable", noShell)
         } else {
-            val fixable = audit.filter { it.feature?.keep != true && it.uid % 100_000 >= 10_000 || (it.feature != null && it.feature.offIsSafe) }
+            val fixable = audit.filter { !it.handled && (it.feature?.keep != true && it.uid % 100_000 >= 10_000 || (it.feature != null && it.feature.offIsSafe)) }
             val bgTotal = fixable.sumOf { it.bgCpuMinDay ?: 0.0 }
             val wasteful = audit.filter { it.wasteful && it.feature?.keep != true }
             val short = windowH < 4
@@ -202,6 +206,8 @@ object VerdictEngine {
                 listOf(OptAction.Navigate(Tab.BACKGROUND, "Open background audit")), 20, "AOSP BatteryStats (dumpsys batterystats -c), per-state CPU tables",
             )
         }
+
+        out += churnFinding(f, label)
 
         // ------------------------------------------------------------ software aging since boot
         val ss = mem.firstOrNull { it.name == "system" || it.name == "system_server" }?.pssKb
@@ -284,7 +290,7 @@ object VerdictEngine {
                 "$tier GB RAM, Android $launchVer", "${week.size} memory kills in 7 days ($visible while visible) · swap used ${f.swapTotalKb?.let { t -> Fmt.bytes((t - (f.swapFreeKb ?: t)) * 1024) } ?: "?"}",
                 "RAM cannot be upgraded (permanent), but how much is free depends on what stays resident. Each kill means a slow cold start next time. Lower the resident load: the background audit list, widgets, live wallpaper; keep RAM Plus on.",
                 listOf("Memory kills/day: ${Fmt.d1(perDay)}", "Available now: ${Fmt.bytes(f.availRam)} of ${Fmt.bytes(f.totalRam)}") + deep?.ramPlusLines.orEmpty().take(3).map { "RAM Plus setting: $it" },
-                listOf("Apply the background-audit items first (they free resident memory).", "Benchmark ▸ Multitasking retention before/after."),
+                listOf("Apply the background-audit items first (they free resident memory).", "Tests ▸ Multitasking retention before/after."),
                 "Kills & crashes tab: kills/day should fall.", listOf(OptAction.Navigate(Tab.STABILITY, "Kill history")), 15,
             )
         }
@@ -296,7 +302,7 @@ object VerdictEngine {
         val sus = benchmarks.lastOrNull { r -> r.metrics.any { it.key == "sustained_ratio" } }
         val ratio = sus?.metrics?.first { it.key == "sustained_ratio" }?.value
         out += if (ratio == null) Finding("thermal", "Heat", "Thermal throttling under load", Fix.UNKNOWN, Impact.UNKNOWN, null, "not measured",
-            "Run Benchmark with Sustained = 10 min to see whether heat limits performance.", listOf(), listOf("Benchmark ▸ Sustained 10 min."), effortMin = 15, actions = listOf(OptAction.Navigate(Tab.BENCHMARK, "Benchmark")))
+            "Run Benchmark with Sustained = 10 min to see whether heat limits performance.", listOf(), listOf("Tests ▸ Sustained 10 min."), effortMin = 15, actions = listOf(OptAction.Navigate(Tab.BENCHMARK, "Benchmark")))
         else Finding(
             "thermal", "Heat", "Thermal throttling under load", if (ratio >= 75) Fix.NOT_A_CAUSE else Fix.PARTLY, if (ratio >= 75) Impact.NONE else if (ratio >= 55) Impact.MEDIUM else Impact.HIGH,
             null, "keeps ${ratio.toInt()} % of its initial speed after minutes of load",
@@ -371,8 +377,72 @@ object VerdictEngine {
                 wakeupsDay = u.alarmWakeups * perDay,
                 jobsDay = u.jobCount * perDay,
                 fgMinDay = app?.foregroundMs30d?.let { it / 60_000.0 / 30 },
+                handled = app != null && (!app.enabled || app.standbyBucket == RESTRICTED_BUCKET),
             )
         }.sortedByDescending { (it.bgCpuMinDay ?: it.cpuMinDay) + it.wakelockBgMinDay * 0.2 + it.wakeupsDay * 0.02 }
+    }
+
+    /** Apps whose kills you would not notice, because they restart themselves in the background. */
+    data class Churner(val pkg: String, val name: String, val kills: Int, val fgMinDay: Double?, val feature: Feature?, val keep: Boolean)
+
+    /**
+     * Memory kills split into what you notice (an app you use reloads) and background churn
+     * (apps that keep restarting themselves only to be killed again – CPU and memory pressure for nothing).
+     * Apps you already disabled or restricted no longer count, so the step is recognised as soon as you act.
+     */
+    fun churnFinding(f: Facts, label: (String) -> String?): Finding {
+        val p = f.privileged
+        if (p == null) return Finding("churn", "Memory", "Apps restarting and being killed in the background", Fix.UNKNOWN, Impact.UNKNOWN, null, "not readable",
+            "Needs Shizuku (or a PC with ADB) – Android hides the kill history from normal apps.")
+        val week = p.exits.filter { (it.timestamp ?: f.timestamp) > f.timestamp - 7 * DAY && it.memKill(f.lmkReportSupported) }
+        val app = { pkg: String -> f.apps.firstOrNull { it.pkg == pkg } }
+        val useMinDay = { pkg: String -> app(pkg)?.foregroundMs30d?.let { it / 60_000.0 / 30 } }
+        val handled = { pkg: String -> app(pkg)?.let { !it.enabled || it.standbyBucket == RESTRICTED_BUCKET } == true }
+        val visible = week.filter { it.userVisible }
+        val yours = week.filter { !it.userVisible && (useMinDay(it.pkg) ?: 0.0) >= 5.0 }
+        val churners = week.filter { !it.userVisible && (useMinDay(it.pkg) ?: 0.0) < 5.0 && !handled(it.pkg) }
+            .groupingBy { it.pkg }.eachCount().filter { it.value >= 3 }
+            .map { (pkg, n) ->
+                val ft = Features.of(pkg)
+                Churner(pkg, ft?.name ?: label(pkg) ?: pkg, n, useMinDay(pkg), ft, ft?.keep == true || Features.mustKeep(pkg))
+            }.sortedByDescending { it.kills }
+        val actionable = churners.filter { !it.keep }
+        val stalls = Parsers.allocStalls(p.vmstat)
+        val upH = f.uptimeMs / 3_600_000.0
+        val stallRate = if (stalls > 0 && upH > 0.5) stalls / upH else null
+        val impact = when {
+            visible.size >= 3 -> Impact.HIGH
+            visible.isNotEmpty() || yours.size >= 14 || actionable.sumOf { it.kills } >= 35 -> Impact.MEDIUM
+            actionable.isNotEmpty() || yours.isNotEmpty() -> Impact.LOW
+            else -> Impact.NONE
+        }
+        val fix = when { impact == Impact.NONE -> Fix.NOT_A_CAUSE; actionable.isNotEmpty() -> Fix.FIXABLE; else -> Fix.PARTLY }
+        val steps = ArrayList<String>()
+        val actions = ArrayList<OptAction>()
+        actionable.take(6).forEach { c ->
+            val known = KnownPackages.byPackage(c.pkg)?.takeIf { it.disableAllowed && app(c.pkg)?.system == true }
+            val safe = known != null
+            steps += if (known != null) "${c.name}: disable it (button below). You lose: ${known.sideEffects}"
+            else "${c.name}: App info ▸ Battery ▸ Restricted (or uninstall it if you never use it)."
+            actions += if (safe) OptAction.DisablePackage(c.pkg, "Disable ${c.name}") else OptAction.Open(dev.perflab.model.SettingsTarget("App info: ${c.name}", "android.settings.APPLICATION_DETAILS_SETTINGS", "package:${c.pkg}"))
+        }
+        if (f.devOptions) steps += "Developer options ▸ 'Background process limit' must say 'Standard limit' (anything else kills apps on purpose)."
+        steps += "Restart the phone so the counters start from zero, then use it normally for 2–3 days."
+        return Finding(
+            "churn", "Memory",
+            if (actionable.isNotEmpty()) "${actionable.size} apps keep restarting in the background only to be killed" else if (visible.isNotEmpty()) "Apps are killed while you use them" else "Background app kills",
+            fix, impact, null,
+            "last 7 days: ${visible.size} kills while you were using an app · ${yours.size} of apps you use (reload when reopened) · ${churners.sumOf { it.kills }} of background apps you barely use" +
+                (stallRate?.let { " · ${Fmt.d1(it)} memory stalls/hour" } ?: ""),
+            "Android closes cached apps when it needs memory – that alone is normal and costs nothing. Two patterns are not: apps you use being killed (they reload when you return), and apps you never open that keep waking themselves up (alarms, jobs, push), get killed, and wake up again. Each restart costs CPU and pushes the apps you DO use out of memory. Restricting or disabling the churners stops the cycle; uninstalling apps that never run does not change anything." +
+                (stallRate?.let { " Memory stalls (an app had to wait while memory was freed) are what you feel as stutter: ${Fmt.d1(it)} per hour since the last restart." } ?: ""),
+            churners.take(8).map { "${it.name}: killed ${it.kills}× in 7 days, you use it ${it.fgMinDay?.let { m -> Fmt.d1(m) } ?: "?"} min/day" + if (it.keep) " – keep (needed for security/alerts; these kills are harmless)" else "" } +
+                visible.groupingBy { it.pkg }.eachCount().entries.take(4).map { "Killed while visible: ${label(it.key) ?: it.key} (${it.value}×)" } +
+                listOfNotNull(stallRate?.let { "Direct-reclaim stalls: $stalls in ${Fmt.d1(upH)} h of uptime" }),
+            steps,
+            "Each app you disable or restrict disappears from this list immediately; after 2–3 days the kill counts and the stalls per hour should drop. Measure it: the multitasking test keeps more of your apps alive.",
+            actions, 10, "Android ApplicationExitInfo (dumpsys activity exit-info); /proc/vmstat allocstall",
+        )
     }
 
     private fun batteryOrThermalLimiter(type: String) = Regex("vbat|ibat|bcl|vph|batt|socd|lmh|cpu-isolate", RegexOption.IGNORE_CASE).containsMatchIn(type)
@@ -405,7 +475,7 @@ object VerdictEngine {
         when {
             throttles -> { fix = Fix.REPAIR; impact = Impact.HIGH; why = "Measured: the phone is slower at low charge than at high charge (or a battery current/voltage limiter engaged during the test). An aged battery sags under load and the Qualcomm battery limiter cuts CPU speed. A new battery removes this – it is the one hardware repair that restores speed." }
             drop != null -> { fix = Fix.NOT_A_CAUSE; impact = Impact.NONE; why = "Measured: performance at low charge equals performance at high charge, so the battery does not limit speed. Its capacity only affects how long a charge lasts." + (capPct?.let { if (it < 80) " Replace it for battery life, not for speed." else "" } ?: "") }
-            else -> { fix = Fix.UNKNOWN; impact = Impact.UNKNOWN; why = "Not decided yet. Run Benchmark ▸ 'Battery limiter test' once above 60 % charge and once below 30 %. If the phone is slower at low charge, the battery is costing speed and a replacement is the fix; if not, the battery is not why it is slow." }
+            else -> { fix = Fix.UNKNOWN; impact = Impact.UNKNOWN; why = "Not decided yet. Run Tests ▸ 'Battery limiter test' once above 60 % charge and once below 30 %. If the phone is slower at low charge, the battery is costing speed and a replacement is the fix; if not, the battery is not why it is slow." }
         }
         return Finding(
             "battery", "Battery", "Does the aged battery slow the phone?", fix, impact, design?.let { "$it mAh design capacity" },
@@ -418,7 +488,7 @@ object VerdictEngine {
                 if (limiterSeen) "A battery/current limiter was active during a test" else null,
                 rMohm?.let { "Estimated internal resistance (voltage sag ÷ current step): ${it.toInt()} mΩ – tracked over time, not judged alone" },
             ),
-            if (fix == Fix.UNKNOWN) listOf("Benchmark ▸ Battery limiter test at > 60 %.", "Same test again when below 30 %.") else if (fix == Fix.REPAIR) listOf("Replace the battery at a Samsung service centre or a reputable repair shop (genuine part).", "Until then: keep charge above ~40 % when you need speed.") else emptyList(),
+            if (fix == Fix.UNKNOWN) listOf("Tests ▸ Battery limiter test at > 60 %.", "Same test again when below 30 %.") else if (fix == Fix.REPAIR) listOf("Replace the battery at a Samsung service centre or a reputable repair shop (genuine part).", "Until then: keep charge above ~40 % when you need speed.") else emptyList(),
             actions = listOf(OptAction.Navigate(Tab.BENCHMARK, "Battery test")), effortMin = if (fix == Fix.REPAIR) 120 else 10,
             source = "Qualcomm BCL kernel documentation; Li-ion resistance rises with cycling (Battery University; Cannelli et al. 2023)",
         )

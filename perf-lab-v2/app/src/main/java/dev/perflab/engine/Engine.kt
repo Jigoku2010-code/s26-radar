@@ -85,7 +85,7 @@ object Engine {
                 "Check free space first; then run the storage benchmark twice (idle, unplugged). Persistently high sync-write latency with plenty of free space can indicate flash ageing, which no app can repair.",
                 "Identifies whether storage is a real bottleneck before you spend effort elsewhere.",
                 BenefitType.DIAGNOSTIC, "None.", "N/A – measurement only.",
-                listOf("Benchmark tab ▸ run with Storage enabled.", "Compare sync-write p99 with later runs."), Requirement.SHIZUKU,
+                listOf("Tests tab ▸ run with Storage enabled.", "Compare sync-write p99 with later runs."), Requirement.SHIZUKU,
                 listOf(OptAction.Navigate(Tab.BENCHMARK, "Open Benchmark")),
             )
         }
@@ -132,7 +132,7 @@ object Engine {
                 else if (tier <= 6) "On ${tier} GB, RAM Plus usually helps keep apps in memory; turning it off mainly helps if storage is slow or nearly full."
                 else "On $tier GB, RAM Plus rarely helps; turning it off can reduce flash writes.",
                 BenefitType.MEASURABLE, "A reboot is required after each change.", "Yes – toggle back in Device care ▸ Memory ▸ RAM Plus.",
-                listOf("Benchmark tab ▸ run full benchmark ▸ mark as baseline.", "Device care ▸ Memory ▸ RAM Plus ▸ Off (or 2 GB) ▸ Restart.",
+                listOf("Tests tab ▸ run full benchmark ▸ mark as baseline.", "Device care ▸ Memory ▸ RAM Plus ▸ Off (or 2 GB) ▸ Restart.",
                     "After a day of normal use, run the benchmark again and compare.", "Also note how often apps reload when you switch back to them."),
                 Requirement.MANUAL, listOf(OptAction.Open(T.deviceCare)), "Mixed public evidence – decided by your own measurements",
             )
@@ -179,7 +179,7 @@ object Engine {
                     "Test conditions: ${latest.conditions}"),
                 "Expected on a passively-cooled phone, but a big drop at moderate temperature suggests background load or poor heat dissipation (case). Re-test unplugged, without case, at room temperature.",
                 "Knowing whether heat (not age) is your limit tells you where to focus.", BenefitType.DIAGNOSTIC,
-                "None.", "N/A", listOf("Benchmark ▸ Sustained 10 min, unplugged, case off.", "Compare with the previous run."), Requirement.NONE,
+                "None.", "N/A", listOf("Tests ▸ Sustained 10 min, unplugged, case off.", "Compare with the previous run."), Requirement.NONE,
                 listOf(OptAction.Navigate(Tab.BENCHMARK, "Open Benchmark")),
             )
         }
@@ -318,7 +318,7 @@ object Engine {
                 listOf("90th percentile frame: ${launcherGfx.p90} ms, 99th: ${launcherGfx.p99} ms", "Default launcher: ${f.defaultLauncher}"),
                 "Reduce widgets (especially ones that refresh often), use a static wallpaper, clear One UI Home's cache (not data), then re-measure with the launcher test.",
                 "Smoother home screen and app drawer.", BenefitType.MEASURABLE, "Clearing cache is safe; clearing DATA would reset your layout – do not.", "Yes",
-                listOf("Benchmark ▸ Launcher smoothness test to get a clean number.", "App info ▸ One UI Home ▸ Storage ▸ Clear cache."),
+                listOf("Tests ▸ Launcher smoothness test to get a clean number.", "App info ▸ One UI Home ▸ Storage ▸ Clear cache."),
                 Requirement.SHIZUKU, listOf(OptAction.Open(T.appDetails(f.defaultLauncher ?: "com.sec.android.app.launcher"))),
             )
         }
@@ -445,7 +445,7 @@ object Engine {
             "Run `pm bg-dexopt-job` – the same job Android schedules itself – once. Takes 5–30 minutes; keep the phone plugged in and cool.",
             "Faster app starts for apps that were not yet optimised (measure with the app-launch benchmark before/after).",
             BenefitType.MEASURABLE, "Phone gets warm while it runs.", "Not reversible, but it only does what Android would do anyway.",
-            listOf("Benchmark ▸ enable 'App cold-start (Shizuku)' ▸ run baseline.", "Tap 'Run optimisation job'.", "Benchmark again and compare."),
+            listOf("Tests ▸ enable 'App cold-start (Shizuku)' ▸ run baseline.", "Tap 'Run optimisation job'.", "Benchmark again and compare."),
             Requirement.SHIZUKU, listOf(OptAction.RunBackgroundDexopt), "Mechanism documented by AOSP (ART Service)",
         )
         r += Recommendation(
@@ -508,7 +508,7 @@ object Engine {
             r += Recommendation(
                 "lmk_kills", "Apps are being killed for lack of memory", sev, Category.GUIDED,
                 "Android's low-memory killer closed apps ${memKills.size} times in the recorded history" +
-                    (if (visible.isNotEmpty()) ", ${visible.size} of them while you were using or looking at them – this is what feels like an app 'crashing'." else ". Each kill means the next open is a slow cold start."),
+                    (if (visible.isNotEmpty()) ", ${visible.size} of them while you were using or looking at them – this is what feels like an app 'crashing'." else ". Most were background apps – normal, unless they are apps you use (they reload) or apps that keep restarting themselves. The Plan tab ('apps keep restarting') lists which ones to restrict."),
                 byApp.map { "${label(it.key)}: killed ${it.value}×" } +
                     visible.take(4).map { "Visible/foreground kill: ${label(it.pkg)}" + (it.pssKb?.let { k -> " using ${Fmt.bytes(k * 1024)}" } ?: "") } +
                     listOfNotNull(
@@ -522,7 +522,7 @@ object Engine {
                 listOf("CPU & RAM ▸ 'Top memory users': note apps you do not need running.", "Device care ▸ Battery ▸ Background usage limits ▸ put rarely used apps in Deep sleeping.",
                     "Remove widgets you do not look at; use a static wallpaper.") +
                     (if (f.devOptions) listOf("Developer options are on: check that 'Background process limit' is 'Standard limit' (any other value kills apps on purpose).") else emptyList()) +
-                    listOf("Benchmark ▸ Multitasking retention test before and after."),
+                    listOf("Tests ▸ Multitasking retention test before and after."),
                 Requirement.SHIZUKU, listOf(OptAction.Navigate(Tab.STABILITY, "Show kill history"), OptAction.Navigate(Tab.CPU_RAM, "Top memory users"), OptAction.Open(T.deviceCare)),
             )
         }
@@ -589,7 +589,7 @@ object Engine {
                 "Run Android's optimisation job now (Shizuku). It compiles apps using their usage profiles – the same job Android runs when idle and charging.",
                 "Faster cold starts for the listed apps. Measure with the app-launch benchmark before/after.", BenefitType.MEASURABLE,
                 "Phone gets warm for 5–30 minutes.", "Not reversible, but harmless – Android would do the same.",
-                listOf("Benchmark ▸ App cold-start ▸ baseline.", "Tap 'Run optimisation job', keep the phone charging.", "Benchmark again.",
+                listOf("Tests ▸ App cold-start ▸ baseline.", "Tap 'Run optimisation job', keep the phone charging.", "Benchmark again.",
                     "Long-term: leave the phone idle on the charger overnight sometimes so Android can do this itself."),
                 Requirement.SHIZUKU, listOf(OptAction.RunBackgroundDexopt), "Compiler state read from dumpsys package dexopt",
             )
@@ -605,7 +605,7 @@ object Engine {
                 listOfNotNull("${alive.label}: ${alive.value.toInt()} %", relaunch?.let { "${it.label}: ${it.value.toInt()} ms (${it.note})" }, "RAM ≈${DeviceCatalog.ramTierGb(f.totalRam)} GB"),
                 "Expected on 4 GB models with heavy apps. Keep RAM Plus on (try a larger size and re-test), reduce resident/background apps, and avoid live wallpapers and many widgets. Re-run the test to compare.",
                 "More apps survive switching; fewer reloads.", BenefitType.MEASURABLE, "None.", "Yes",
-                listOf("Optimise ▸ apply memory findings.", "Settings ▸ Battery and device care ▸ Memory ▸ RAM Plus ▸ try a larger size, restart.", "Benchmark ▸ Multitasking retention again."),
+                listOf("Optimise ▸ apply memory findings.", "Settings ▸ Battery and device care ▸ Memory ▸ RAM Plus ▸ try a larger size, restart.", "Tests ▸ Multitasking retention again."),
                 Requirement.SHIZUKU, listOf(OptAction.Navigate(Tab.BENCHMARK, "Open Benchmark")),
             )
         }

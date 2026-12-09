@@ -77,37 +77,67 @@ fun VerdictScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: MainVi
     androidx.compose.runtime.LaunchedEffect(shizuku) {
         if (shizuku == ShizukuState.READY && f.privileged?.deep == null) vm.refresh()
     }
+    val now = System.currentTimeMillis()
+    var openPerm by rememberSaveable { mutableStateOf(true) }
+    var openNot by rememberSaveable { mutableStateOf(false) }
+    var openUnknown by rememberSaveable { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             SectionCard("Why is my ${f.variant?.marketingName ?: "phone"} slower than when new?") {
                 Text(v.headline, style = MaterialTheme.typography.titleMedium)
                 v.ageText?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                Spacer(Modifier.size(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedButton(onClick = { go(dev.perflab.model.Tab.PLAN) }) { Text("Open the action plan (${v.plan.size})") }
-                }
                 PurchaseDate(vm, v)
             }
         }
         if (f.privileged?.deep == null) item { ShizukuGuide(f, shizuku, loading, vm) }
-        else item { NextSteps(v, go) }
-        val ranked = v.findings.filter { it.id != "security" && (it.impact.rank <= Impact.LOW.rank) && it.fix != Fix.NOT_A_CAUSE }.sortedBy { it.impact.rank }
-        if (ranked.isNotEmpty()) {
-            item { Header("What changed since it was new – ranked by impact") }
-            items(ranked, key = { "r_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
-        }
+        item { DoNext(v, ui.progress, now, go) }
         val perm = v.permanent.filter { it.id != "security" }
-        item { Header("Permanent on your phone") }
-        if (perm.isEmpty()) item { Text("Nothing measured so far is permanent.", Modifier.padding(horizontal = 16.dp)) }
-        items(perm, key = { "p_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
-        item { Header("Checked and NOT a cause on your phone") }
-        items(v.notCauses.filter { it.id != "security" }, key = { "n_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
-        if (v.unknown.isNotEmpty()) {
-            item { Header("Not determined yet – how to find out") }
-            items(v.unknown, key = { "u_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
+        item { Fold("Permanent on your phone", perm.size, openPerm) { openPerm = !openPerm } }
+        if (openPerm) {
+            if (perm.isEmpty()) item { Text("Nothing measured so far is permanent.", Modifier.padding(horizontal = 16.dp)) }
+            items(perm, key = { "p_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
         }
-        v.findings.firstOrNull { it.id == "security" }?.let { s -> item { Header("Safety of the access method"); FindingCard(s, compact = false) { a -> handle(a, go) } } }
+        val not = v.notCauses.filter { it.id != "security" }
+        item { Fold("Checked and NOT a cause on your phone", not.size, openNot) { openNot = !openNot } }
+        if (openNot) items(not, key = { "n_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
+        if (v.unknown.isNotEmpty()) {
+            item { Fold("Not determined yet – how to find out", v.unknown.size, openUnknown) { openUnknown = !openUnknown } }
+            if (openUnknown) items(v.unknown, key = { "u_" + it.id }) { FindingCard(it, compact = true) { a -> handle(a, go) } }
+        }
+        v.findings.firstOrNull { it.id == "security" }?.let { s -> item { Header("Safety of the access method"); FindingCard(s, compact = true) { a -> handle(a, go) } } }
         item { Spacer(Modifier.size(24.dp)) }
+    }
+}
+
+@Composable
+private fun Fold(title: String, count: Int, open: Boolean, toggle: () -> Unit) =
+    Text("${if (open) "▾" else "▸"} $title ($count)", Modifier.fillMaxWidth().clickable(onClick = toggle).padding(start = 16.dp, top = 14.dp, bottom = 4.dp),
+        style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+
+/** The one thing to do next, plus how far you are. */
+@Composable
+private fun DoNext(v: VerdictReport, progress: Map<String, dev.perflab.engine.StepProgress>, now: Long, go: (Int) -> Unit) {
+    val t = tally(v, progress, now)
+    val st = { x: Finding -> dev.perflab.engine.ProgressLogic.status(progress[x.id], now) }
+    val open = v.plan.withIndex().firstOrNull { st(it.value) == dev.perflab.engine.StepStatus.TODO || st(it.value) == dev.perflab.engine.StepStatus.STARTED }
+    SectionCard(if (open != null) "Do this next" else if (v.plan.isNotEmpty()) "Waiting for proof" else "All done") {
+        ProgressSummary(t)
+        if (open != null) {
+            val x = open.value
+            Text("Step ${open.index + 1}: ${x.title}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            val p = progress[x.id]
+            x.steps.withIndex().firstOrNull { p?.checked?.contains(it.index) != true }?.let { Text("→ ${it.value}", style = MaterialTheme.typography.bodyMedium) }
+            Text("≈${x.effortMin} min · impact ${x.impact.label.lowercase()}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (v.plan.isNotEmpty()) {
+            Text("Every step is done. Use the phone normally and tap ⟳ later: each step turns 'Fixed ✓' when the measurement confirms it.", style = MaterialTheme.typography.bodyMedium)
+        } else if (t.fixed.isNotEmpty()) {
+            Text("Everything fixable on your phone is fixed and confirmed. What is left is in 'Permanent' below.", style = MaterialTheme.typography.bodyMedium)
+        } else {
+            Text("No fixable cause found in this snapshot.", style = MaterialTheme.typography.bodyMedium)
+        }
+        if (t.fixed.isNotEmpty()) Text("Fixed so far: " + t.fixed.take(4).joinToString(" · ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Color(0xFF2E7D32))
+        Spacer(Modifier.size(6.dp))
+        androidx.compose.material3.Button(onClick = { go(dev.perflab.model.Tab.PLAN) }) { Text("Open the action plan (${v.plan.size})") }
     }
 }
 
@@ -129,20 +159,6 @@ private fun PurchaseDate(vm: MainViewModel, v: VerdictReport) {
             val t = runCatching { SimpleDateFormat("yyyy-MM", Locale.US).parse(text.trim())?.time }.getOrNull()
             vm.setPurchaseTime(t); editing = false
         }) { Text("Save") }
-    }
-}
-
-@Composable
-private fun NextSteps(v: VerdictReport, go: (Int) -> Unit) {
-    SectionCard("What to do now") {
-        Text("1. Open the Plan and do the steps from the top – each says how long it takes and how to check it worked.\n" +
-            "2. Look at Background to see which apps and features cost you speed while you don't use them.\n" +
-            "3. Come back after a day of normal use (start Shizuku again if the phone restarted) and tap ⟳: fixed items move to 'NOT a cause'.",
-            style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            androidx.compose.material3.Button(onClick = { go(dev.perflab.model.Tab.PLAN) }) { Text("Plan (${v.plan.size})") }
-            OutlinedButton(onClick = { go(dev.perflab.model.Tab.BACKGROUND) }) { Text("Background") }
-        }
     }
 }
 
@@ -177,45 +193,13 @@ fun FindingCard(x: Finding, compact: Boolean, showActions: Boolean = false, shiz
 @Composable
 private fun Lbl(t: String) = Text(t, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
 
-// ------------------------------------------------------------------ Plan
-
-@Composable
-fun PlanScreen(v: VerdictReport?, shizuku: ShizukuState, vm: MainViewModel, go: (Int) -> Unit) {
-    val ctx = LocalContext.current
-    var pending by remember { mutableStateOf<OptAction?>(null) }
-    if (v == null) { Text("Analysing…", Modifier.padding(16.dp)); return }
-    LazyColumn(Modifier.fillMaxSize()) {
-        item {
-            Text("Ordered by measured impact, then effort. Each step says why it applies to YOUR phone, what to do, and how to check it worked. Generic advice (\"delete files\") only appears when a measurement triggers it.",
-                Modifier.padding(14.dp), style = MaterialTheme.typography.bodySmall)
-        }
-        if (v.plan.isEmpty()) item { Text("No fixable cause with measurable impact found in this snapshot. See Verdict for what is permanent and what was ruled out.", Modifier.padding(14.dp)) }
-        items(v.plan.withIndex().toList(), key = { it.value.id }) { (i, x) ->
-            Column {
-                Text("Step ${i + 1}", Modifier.padding(start = 16.dp, top = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                FindingCard(x, compact = false, showActions = true, shizuku = shizuku) { a ->
-                    when (a) {
-                        is OptAction.Navigate -> go(a.tab)
-                        is OptAction.Open -> Intents.open(ctx, a.target)
-                        else -> pending = a
-                    }
-                }
-            }
-        }
-        item { Spacer(Modifier.size(24.dp)) }
-    }
-    pending?.let { a ->
-        val (t, b) = ActionUi.confirm(a) ?: ("Confirm" to "")
-        ConfirmDialog(t, b, onConfirm = { pending = null; vm.perform(a) }, onDismiss = { pending = null })
-    }
-}
-
 // ------------------------------------------------------------------ Background audit
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun BackgroundScreen(f: Facts, v: VerdictReport?) {
+fun BackgroundScreen(f: Facts, v: VerdictReport?, shizuku: ShizukuState, vm: MainViewModel) {
     val ctx = LocalContext.current
+    var pending by remember { mutableStateOf<OptAction?>(null) }
     var filter by rememberSaveable { mutableIntStateOf(0) }
     val filters = listOf("Costs > use", "All", "Samsung/Google features", "Your apps")
     val rows = remember(v, filter) {
@@ -247,19 +231,26 @@ fun BackgroundScreen(f: Facts, v: VerdictReport?) {
                 }
             }
             if (rows.isEmpty()) item { Text("Nothing in this filter.", Modifier.padding(14.dp)) }
-            items(rows.take(60), key = { "${it.uid}_${it.pkg}" }) { r -> AuditItem(r) { r.pkg?.let { Intents.appInfo(ctx, it) } } }
+            items(rows.take(60), key = { "${it.uid}_${it.pkg}" }) { r ->
+                AuditItem(r, f, shizuku, onInfo = { r.pkg?.let { Intents.appInfo(ctx, it) } }, onDisable = { a -> pending = a })
+            }
         }
         item { Spacer(Modifier.size(24.dp)) }
+    }
+    pending?.let { a ->
+        val (t, b) = ActionUi.confirm(a) ?: ("Confirm" to "")
+        ConfirmDialog(t, b, onConfirm = { pending = null; vm.perform(a, "background") }, onDismiss = { pending = null })
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AuditItem(r: AuditRow, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp)) {
+private fun AuditItem(r: AuditRow, f: Facts, shizuku: ShizukuState, onInfo: () -> Unit, onDisable: (OptAction) -> Unit) {
+    Column(Modifier.fillMaxWidth().clickable(onClick = onInfo).padding(horizontal = 14.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(r.name, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-            if (r.wasteful) Pill("costs more than you use it", Color(0xFFD32F2F))
+            if (r.handled) Pill("handled ✓", Color(0xFF2E7D32))
+            else if (r.wasteful) Pill("costs more than you use it", Color(0xFFD32F2F))
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Pill("bg CPU ${r.bgCpuMinDay?.let { Fmt.d1(it) } ?: "?"} min/day", Color(0xFFF57C00))
@@ -274,6 +265,14 @@ private fun AuditItem(r: AuditRow, onClick: () -> Unit) {
             Text(if (ft.keep) "Keep: ${ft.howToTurnOff}" else "Turn off: ${ft.howToTurnOff}", style = MaterialTheme.typography.bodySmall, color = if (ft.keep) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary)
             if (!ft.keep) Text("Side effect: ${ft.sideEffects}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } ?: r.pkg?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        if (r.handled) Text("You restricted or disabled it. Its numbers above are from before (since the last full charge) and will drop after the next one.", style = MaterialTheme.typography.bodySmall, color = Color(0xFF2E7D32))
+        else if (r.wasteful && r.pkg != null && r.feature?.keep != true && !dev.perflab.engine.Features.mustKeep(r.pkg)) {
+            val known = dev.perflab.engine.KnownPackages.byPackage(r.pkg)?.takeIf { it.disableAllowed && f.apps.firstOrNull { a -> a.pkg == r.pkg }?.system == true }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                OutlinedButton(onClick = onInfo) { Text("Restrict (App info ▸ Battery)") }
+                if (known != null) androidx.compose.material3.Button(onClick = { onDisable(OptAction.DisablePackage(r.pkg, "Disable ${known.name}")) }, enabled = shizuku == ShizukuState.READY) { Text("Disable") }
+            }
+        }
     }
     HorizontalDivider(thickness = 0.5.dp)
 }

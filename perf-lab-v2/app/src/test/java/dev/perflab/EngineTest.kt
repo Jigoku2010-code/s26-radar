@@ -121,6 +121,24 @@ class EngineTest {
     private fun exit(pkg: String, reason: Int, importance: Int = 400, ago: Long = day, status: Int = 0) =
         Parsers.ExitRecord(pkg, pkg, now - ago, reason, status, importance, 200_000, 300_000)
 
+    @Test fun churnSeparatesBackgroundRestartsFromYourApps() {
+        val exits = (1..18).map { exit("com.google.android.apps.restore", Parsers.REASON_LOW_MEMORY) } +
+            (1..21).map { exit("com.azure.authenticator", Parsers.REASON_LOW_MEMORY) } +
+            (1..5).map { exit("com.whatsapp", Parsers.REASON_LOW_MEMORY) }
+        val apps = listOf(app("com.google.android.apps.restore", system = true), app("com.azure.authenticator"), app("com.whatsapp", fg = 30 * 60 * 60_000L))
+        val f = healthy().copy(apps = apps, privileged = priv(exits, vm = mapOf("allocstall_normal" to 1_700_000L)), shizuku = true)
+        val c = dev.perflab.engine.VerdictEngine.churnFinding(f) { null }
+        assertEquals(dev.perflab.engine.Fix.FIXABLE, c.fix)
+        assertTrue(c.title.startsWith("1 apps keep restarting"))                         // Android Switch only; Authenticator is kept
+        assertTrue(c.actions.any { it is OptAction.DisablePackage && it.pkg == "com.google.android.apps.restore" })
+        assertTrue(c.evidence.any { it.contains("keep") })
+        assertTrue(c.now.contains("5 of apps you use"))
+        assertTrue(c.now.contains("stalls/hour"))
+        // once you disable it, the step is recognised immediately
+        val done = f.copy(apps = apps.map { if (it.pkg == "com.google.android.apps.restore") it.copy(enabled = false) else it })
+        assertFalse(dev.perflab.engine.VerdictEngine.churnFinding(done) { null }.title.contains("keep restarting"))
+    }
+
     @Test fun memoryKillsOfVisibleAppsAreCritical() {
         val exits = (1..3).map { exit("com.whatsapp", Parsers.REASON_LOW_MEMORY, importance = 100) } + exit("com.spotify.music", Parsers.REASON_SIGNALED, status = 9)
         val r = Engine.analyse(healthy().copy(privileged = priv(exits), shizuku = true)).first { it.id == "lmk_kills" }

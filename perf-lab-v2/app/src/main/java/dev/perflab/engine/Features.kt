@@ -88,7 +88,19 @@ object Features {
         "com.microsoft.appmanager" to Feature("Link to Windows", "Keeps a connection to your PC.", "Settings ▸ Connected devices ▸ Link to Windows ▸ off when not used.", "Phone not visible on your PC."),
     )
 
-    fun of(pkg: String): Feature? = map[pkg]
+    fun of(pkg: String): Feature? = map[pkg] ?: extra[pkg]
+
+    private val extra: Map<String, Feature> = mapOf(
+        "com.google.android.apps.restore" to Feature("Android Switch", "Google's tool to copy data from an old phone. Not needed once the phone is set up.", "App info ▸ Disable.", "You cannot transfer data with it until you enable it again."),
+        "com.samsung.android.smartswitchassistant" to Feature("Smart Switch agent", "Samsung's phone-to-phone transfer helper.", "App info ▸ Disable (if offered).", "No Smart Switch transfer until re-enabled."),
+        "com.bose.bosemusic" to Feature("Bose Music", "Companion app for Bose headphones/speakers; keeps a background connection.", "App info ▸ Battery ▸ Restricted if you rarely use Bose devices.", "No automatic product features/updates while restricted; audio over Bluetooth still works.", offIsSafe = false),
+        "com.microsoft.teams" to Feature("Microsoft Teams", "Chat/call push and sync.", "App info ▸ Battery ▸ Restricted if you do not need instant Teams notifications.", "Teams messages arrive when you open it.", offIsSafe = false),
+    )
+
+    private val keepPkgs = Regex("cellbroadcast|emergency|authenticator|azure\\.authenticator|\\.fmm|knox|securitylogagent|\\.lool|ims|telephony|phone", RegexOption.IGNORE_CASE)
+
+    /** Never suggest restricting these: alerts, 2-factor login, security and the phone itself. */
+    fun mustKeep(pkg: String) = keepPkgs.containsMatchIn(pkg)
 
     private val sharedUids = mapOf(
         0 to "Kernel / root daemons", 1000 to "Android system (system_server and core services)", 1001 to "Phone / radio",

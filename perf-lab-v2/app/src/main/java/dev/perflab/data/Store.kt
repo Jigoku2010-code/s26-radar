@@ -59,6 +59,16 @@ class Store(ctx: Context) {
         val p = prefs(); p.put("sys", JSONArray(list.map { JSONObject().put("ts", it.ts).put("up", it.uptimeMs).put("kb", it.systemServerKb) })); write(prefsFile, p.toString())
     }
 
+    // ---- plan progress (what you did, what was confirmed fixed)
+    private val progressFile = File(dir, "progress.json")
+    @Synchronized fun progress(): Map<String, dev.perflab.engine.StepProgress> {
+        val o = try { if (progressFile.exists()) JSONObject(progressFile.readText()) else JSONObject() } catch (_: Throwable) { JSONObject() }
+        return o.keys().asSequence().mapNotNull { k -> runCatching { progressFromJson(o.getJSONObject(k)) }.getOrNull() }.associateBy { it.id }
+    }
+    @Synchronized fun saveProgress(m: Map<String, dev.perflab.engine.StepProgress>) {
+        val o = JSONObject(); m.values.forEach { o.put(it.id, progressToJson(it)) }; write(progressFile, o.toString())
+    }
+
     private fun prefs(): JSONObject = try { if (prefsFile.exists()) JSONObject(prefsFile.readText()) else JSONObject() } catch (_: Throwable) { JSONObject() }
 
     // ---- change log
@@ -86,6 +96,18 @@ class Store(ctx: Context) {
     }
 
     companion object {
+        private fun JSONObject.optLongOrNull(k: String) = if (has(k) && !isNull(k)) getLong(k) else null
+        fun progressToJson(p: dev.perflab.engine.StepProgress): JSONObject = JSONObject().put("id", p.id).put("title", p.title).put("first", p.firstSeen)
+            .put("before", p.beforeNow).put("last", p.lastNow).put("checked", JSONArray(p.checked.toList()))
+            .put("done", p.doneAt ?: JSONObject.NULL).put("by", p.doneBy ?: JSONObject.NULL)
+            .put("resolved", p.resolvedAt ?: JSONObject.NULL).put("after", p.afterNow ?: JSONObject.NULL).put("reg", p.regressions)
+        fun progressFromJson(o: JSONObject): dev.perflab.engine.StepProgress {
+            val c = o.optJSONArray("checked") ?: JSONArray()
+            return dev.perflab.engine.StepProgress(o.getString("id"), o.getString("title"), o.getLong("first"), o.getString("before"), o.optString("last", o.getString("before")),
+                (0 until c.length()).map { c.getInt(it) }.toSet(), o.optLongOrNull("done"), if (o.isNull("by")) null else o.optString("by"),
+                o.optLongOrNull("resolved"), if (o.isNull("after")) null else o.optString("after"), o.optInt("reg", 0))
+        }
+
         fun benchToJson(r: BenchRun): JSONObject = JSONObject()
             .put("id", r.id).put("ts", r.timestamp).put("label", r.label)
             .put("conditions", JSONObject(r.conditions as Map<*, *>))

@@ -1,10 +1,11 @@
 # Testing – Perf Lab 2
 
-`./gradlew testA52sDebugUnitTest testA23DebugUnitTest` – 43 tests per flavor:
+`./gradlew testA52sDebugUnitTest testA23DebugUnitTest` – 48 tests per flavor:
 - DeepTest: batterystats checkin parsing (per-state CPU, wakelocks, alarms), mount / freezer / f2fs / flash /
   cooling / ps parsers, battery resistance math.
 - EngineTest: verdict grouping, headline without Shizuku, security finding by patch level, plus v1 rules.
 - ParsersTest, BenchTest: v1 parsers and benchmark helpers; device catalogue for both phones.
+- ProgressTest: step lifecycle (to do → done → confirmed), no false "fixed" without Shizuku, regressions, before/after proof with noise threshold.
 - SmokeTest (Robolectric): every tab renders.
 
 `./gradlew lintA52sRelease lintA23Release` – 0 errors.
