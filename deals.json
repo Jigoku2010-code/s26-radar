@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-11T13:00:00+01:00",
+  "lastChecked": "2026-12-12T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -603,6 +603,11 @@
       "date": "2026-12-11",
       "best512": 1039.9,
       "where": "Heise price comparison (DE)"
+    },
+    {
+      "date": "2026-12-12",
+      "best512": 1039.9,
+      "where": "Heise price comparison (DE)"
     }
   ],
   "dates": [
@@ -632,7 +637,8 @@
     },
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ],
   "checkTimes": [
     "07:30",
