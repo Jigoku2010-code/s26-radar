@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-12T13:00:00+01:00",
+  "lastChecked": "2026-12-13T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -174,6 +174,19 @@
   ],
   "promos": [
     {
+      "title": "Samsung CH: S26 Ultra 512GB CHF 829 with voucher",
+      "country": "CH",
+      "site": "samsung.com/ch",
+      "kind": "code",
+      "code": "see preispirat.ch (Gutschein anzeigen)",
+      "detail": "Black or Cobalt Violet 512GB, CHF 989 → CHF 829 (~€885) with a public voucher entered at login. Delivery to Swiss addresses only.",
+      "ends": "2026-12-24",
+      "status": "active",
+      "channel": "public",
+      "who": "Anyone with a Swiss delivery address",
+      "url": "https://www.preispirat.ch/samsung-galaxy-s26-ultra-512-gb-in-diversen-farben-zum-toppreis/"
+    },
+    {
       "title": "Free 55-inch Samsung TV with an S26 Ultra",
       "country": "DE",
       "site": "samsung.com/de",
@@ -335,6 +348,12 @@
     }
   ],
   "alerts": [
+    {
+      "at": "2026-12-13T07:30:00+01:00",
+      "level": "new-low",
+      "text": "Samsung CH: S26 Ultra 512GB CHF 829 (~€885) with public voucher, until 24 Dec — Swiss delivery only",
+      "url": "https://www.preispirat.ch/samsung-galaxy-s26-ultra-512-gb-in-diversen-farben-zum-toppreis/"
+    },
     {
       "at": "2026-12-07T07:30:00+01:00",
       "level": "new-low",
@@ -608,6 +627,11 @@
       "date": "2026-12-12",
       "best512": 1039.9,
       "where": "Heise price comparison (DE)"
+    },
+    {
+      "date": "2026-12-13",
+      "best512": 885,
+      "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
     }
   ],
   "dates": [
@@ -638,7 +662,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
   ],
   "checkTimes": [
     "07:30",
