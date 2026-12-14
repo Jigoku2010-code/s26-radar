@@ -1,13 +1,103 @@
 {
   "codes": [
     {
+      "code": "BF20",
+      "country": "NL",
+      "firstSeen": "2026-12-14T10:53:42+00:00",
+      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "…ons portaal bij onze partner Trade-In hoeveel je voor jouw huidige telefoon krijgt. Gebruik de code BF20 voor € 20 extra inruilwaarde.",
+      "sources": [
+        {
+          "name": "Galaxyclub",
+          "title": "Samsung Galaxy A57-aanbiedingen: korting met kerst",
+          "url": "https://www.galaxyclub.nl/dealtips/galaxy-a57-aanbiedingen-kerst-2026/",
+          "published": "2026-12-09T14:04:27+00:00"
+        }
+      ],
+      "type": "checkout",
+      "discount": "€20",
+      "expires": null,
+      "expired": false
+    },
+    {
+      "code": "XMAS",
+      "country": "NL",
+      "firstSeen": "2026-12-14T10:23:00+00:00",
+      "sources": [
+        {
+          "name": "Tested by you",
+          "title": "Dutch corporate benefits store",
+          "url": "",
+          "published": null
+        }
+      ],
+      "prices": [],
+      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "manual": true,
+      "type": "benefits",
+      "discount": "15%",
+      "expires": null,
+      "verified": true,
+      "s26Ultra": true,
+      "context": "Checkout code inside the Dutch corporate benefits store. 15% off that store's normal price.",
+      "expired": false
+    },
+    {
+      "code": "GALAXY4U",
+      "country": "IT",
+      "firstSeen": "2026-12-14T10:23:00+00:00",
+      "sources": [
+        {
+          "name": "Tom's Hardware Italia",
+          "title": "Samsung, sconti di Natale su Galaxy, TV ed elettrodomestici",
+          "url": "https://www.tomshw.it/offerte/samsung-sconti-di-natale-su-galaxy-tv-ed-elettrodomestici-fino-al-30-extra-con-i-codici",
+          "published": null
+        }
+      ],
+      "prices": [],
+      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "manual": true,
+      "type": "checkout",
+      "discount": "10%",
+      "expires": "2026-12-29",
+      "verified": false,
+      "s26Ultra": true,
+      "context": "Extra 10% on the Galaxy S26 family (Ultra included) on samsung.com/it. Christmas campaign ends 29 Dec at 09:00. Use this or TUTTOANDROID4U, not both.",
+      "expired": false
+    },
+    {
+      "code": "TUTTOANDROID4U",
+      "country": "IT",
+      "firstSeen": "2026-12-14T10:23:00+00:00",
+      "sources": [
+        {
+          "name": "TuttoAndroid",
+          "title": "Feste da ricordare sul Samsung Shop Online",
+          "url": "https://www.tuttoandroid.net/news/2026/12/12/samsung-shop-online-offerte-dicembre-2026-1187810/",
+          "published": null
+        }
+      ],
+      "prices": [],
+      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "manual": true,
+      "type": "checkout",
+      "discount": "10%",
+      "expires": "2026-12-29",
+      "verified": false,
+      "s26Ultra": true,
+      "context": "Partner version of GALAXY4U: extra 10% on Galaxy S26, S26+ and S26 Ultra on samsung.com/it, until 29 Dec 09:00.",
+      "expired": false
+    },
+    {
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-14T09:48:04+00:00",
+      "lastSeen": "2026-12-14T10:53:42+00:00",
       "s26Ultra": false,
       "prices": [],
-      "context": "5% voordeel met code: TVHOLIDAYS op je eerste aankoop",
+      "context": "TV and audio only, first purchase only. Doesn't work on phones.",
       "sources": [
         {
           "name": "Samsung.com NL offers",
@@ -15,11 +105,17 @@
           "url": "https://www.samsung.com/nl/offer/",
           "published": null
         }
-      ]
+      ],
+      "manual": true,
+      "type": "checkout",
+      "discount": "5%",
+      "expires": "2026-12-31",
+      "verified": false,
+      "expired": false
     }
   ],
   "tips": [],
-  "lastRun": "2026-12-14T09:48:04+00:00",
+  "lastRun": "2026-12-14T10:53:42+00:00",
   "countries": [
     "NL",
     "IT"
@@ -40,18 +136,11 @@
       "items": 50
     },
     {
-      "id": "gnews-it",
-      "name": "Google News IT",
-      "country": "IT",
-      "status": "blocked-robots",
-      "items": 0
-    },
-    {
-      "id": "gnews-nl",
-      "name": "Google News NL",
+      "id": "galaxyclub",
+      "name": "Galaxyclub",
       "country": "NL",
-      "status": "blocked-robots",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "hdblog",
@@ -59,6 +148,13 @@
       "country": "IT",
       "status": "ok",
       "items": 20
+    },
+    {
+      "id": "mondomobileweb",
+      "name": "MondoMobileWeb",
+      "country": "IT",
+      "status": "robots-unavailable",
+      "items": 0
     },
     {
       "id": "pepper-nl-hot",
@@ -71,43 +167,44 @@
       "id": "pepper-nl-all",
       "name": "Pepper NL (new)",
       "country": "NL",
-      "status": "http-404",
-      "items": 0
-    },
-    {
-      "id": "sammobile",
-      "name": "SamMobile",
-      "country": "NL/IT",
-      "status": "http-403 (pausing this site for 24 h)",
-      "items": 0
+      "status": "ok",
+      "items": 30
     },
     {
       "id": "samsung-it-newsroom",
       "name": "Samsung Newsroom Italia",
       "country": "IT",
-      "status": "robots-unavailable",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "robots-unavailable",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "samsung-it-offers",
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 1
+      "items": 13,
+      "crawled": "12 of 13 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
       "name": "Samsung.com NL offers",
       "country": "NL",
+      "status": "unchanged",
+      "items": 0
+    },
+    {
+      "id": "smartphonology",
+      "name": "Smartphonology",
+      "country": "IT",
       "status": "ok",
-      "items": 1
+      "items": 10
     },
     {
       "id": "smartworld",
@@ -124,11 +221,25 @@
       "items": 20
     },
     {
+      "id": "tomshw",
+      "name": "Tom's Hardware Italia",
+      "country": "IT",
+      "status": "ok",
+      "items": 20
+    },
+    {
       "id": "tuttoandroid",
       "name": "TuttoAndroid",
       "country": "IT",
       "status": "ok",
       "items": 12
+    },
+    {
+      "id": "xiaomitoday",
+      "name": "XiaomiToday",
+      "country": "IT",
+      "status": "ok",
+      "items": 15
     }
   ]
 }
