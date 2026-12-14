@@ -1,0 +1,47 @@
+name: Code hunter
+
+# Every 3 hours, at times that avoid the deals.json updates (07:30 and 13:00 Amsterdam).
+on:
+  schedule:
+    - cron: "47 1-22/3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # to commit codes.json
+  issues: write     # to open an issue (= a GitHub notification) when a new code shows up
+
+concurrency:
+  group: code-hunter
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the code detector
+        run: python -m unittest scripts/test_code_hunter.py
+
+      - name: Look for codes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/code_hunter.py
+
+      - name: Save results
+        run: |
+          git config user.name "s26-radar code hunter"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add codes.json .radar-state.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Code hunter $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 20
+          done
+          exit 1

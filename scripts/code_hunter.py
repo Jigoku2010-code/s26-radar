@@ -1,0 +1,538 @@
+#!/usr/bin/env python3
+"""S26 Radar code hunter.
+
+Looks for Samsung promo codes (like GALAXYAPRIL, NEWGALAXY10, B2S2026) posted
+publicly on Dutch and Italian sites, and writes them to codes.json.
+
+Ground rules, so nobody gets blocked or in trouble:
+  * only public RSS feeds and public pages; never logs in, never touches a
+    checkout, never tries a code
+  * checks robots.txt for every host and skips what it disallows
+  * says who it is in the User-Agent
+  * one request per source per run, with a pause between requests
+  * a host that answers 403/429/503 is left alone for 24 hours
+  * remembers ETag / Last-Modified so unchanged feeds cost almost nothing
+
+Standard library only. Run:  python3 scripts/code_hunter.py [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import email.utils
+import html
+import json
+import os
+import random
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CODES_FILE = ROOT / "codes.json"
+STATE_FILE = ROOT / ".radar-state.json"
+REPO_URL = "https://github.com/Jigoku2010-code/s26-radar"
+USER_AGENT = f"S26RadarBot/1.0 (+{REPO_URL}; personal deal alert, about 8 requests per site per day)"
+
+MAX_ITEM_AGE_DAYS = 30      # ignore feed items older than this
+KEEP_CODE_DAYS = 45         # drop a code this long after it was last seen
+HOST_COOLDOWN_HOURS = 24    # after a 403/429/503
+DELAY_RANGE = (5.0, 9.0)    # seconds between requests to the same host
+TIMEOUT = 20
+MAX_BYTES = 3_000_000
+
+GN = "https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
+
+def gnews(query: str, country: str) -> str:
+    hl = {"NL": "nl", "IT": "it"}[country]
+    return GN.format(q=urllib.parse.quote_plus(query), hl=hl, gl=country)
+
+# country=None means "work it out from the text" (international sites).
+SOURCES = [
+    # Samsung itself
+    {"id": "samsung-nl-newsroom", "name": "Samsung Newsroom NL", "country": "NL", "kind": "rss", "url": "https://news.samsung.com/nl/feed"},
+    {"id": "samsung-it-newsroom", "name": "Samsung Newsroom Italia", "country": "IT", "kind": "rss", "url": "https://news.samsung.com/it/feed"},
+    {"id": "samsung-nl-offers", "name": "Samsung.com NL offers", "country": "NL", "kind": "html", "url": "https://www.samsung.com/nl/offer/"},
+    {"id": "samsung-it-offers", "name": "Samsung.com IT offerte", "country": "IT", "kind": "html", "url": "https://www.samsung.com/it/offer/"},
+    # Dutch deal community and tech sites
+    {"id": "pepper-nl-hot", "name": "Pepper NL (hot)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/hot"},
+    {"id": "pepper-nl-all", "name": "Pepper NL (new)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/alle"},
+    {"id": "androidplanet", "name": "Android Planet", "country": "NL", "kind": "rss", "url": "https://www.androidplanet.nl/feed/"},
+    {"id": "androidworld", "name": "Androidworld", "country": "NL", "kind": "rss", "url": "https://androidworld.nl/feed/"},
+    # Italian tech sites (they often get their own Samsung Shop codes)
+    {"id": "tuttoandroid", "name": "TuttoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tuttoandroid.net/feed/"},
+    {"id": "smartworld", "name": "Smartworld", "country": "IT", "kind": "rss", "url": "https://www.smartworld.it/feed"},
+    {"id": "tecnoandroid", "name": "TecnoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tecnoandroid.it/feed/"},
+    {"id": "hdblog", "name": "HDblog", "country": "IT", "kind": "rss", "url": "https://www.hdblog.it/feed/"},
+    # International, kept only when the post is about NL or IT
+    {"id": "sammobile", "name": "SamMobile", "country": None, "kind": "rss", "url": "https://www.sammobile.com/feed/"},
+    # Google News searches
+    {"id": "gnews-nl", "name": "Google News NL", "country": "NL", "kind": "rss", "url": gnews('Samsung Galaxy kortingscode OR actiecode', "NL")},
+    {"id": "gnews-it", "name": "Google News IT", "country": "IT", "kind": "rss", "url": gnews('Samsung Galaxy "codice sconto" OR coupon', "IT")},
+]
+
+# --------------------------------------------------------------------------
+# Text helpers
+
+BLOCK_TAGS = {"p", "div", "li", "br", "tr", "td", "h1", "h2", "h3", "h4", "h5", "h6",
+              "section", "article", "blockquote", "ul", "ol", "table", "figure", "header", "footer"}
+
+
+class TextExtractor(HTMLParser):
+    """HTML to text, one line per block, script/style skipped."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript", "svg"):
+            self.skip += 1
+        elif tag in BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript", "svg"):
+            self.skip = max(0, self.skip - 1)
+        elif tag in BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def html_to_text(s: str) -> str:
+    p = TextExtractor()
+    try:
+        p.feed(s)
+        p.close()
+    except Exception:
+        return re.sub(r"<[^>]+>", " ", s)
+    text = "".join(p.parts)
+    text = re.sub(r"[ \t\r\f\v\u00a0]+", " ", text)
+    return re.sub(r"\n\s*\n+", "\n", text).strip()
+
+
+def paragraphs(text: str) -> list[str]:
+    out = []
+    for line in text.split("\n"):
+        line = line.strip()
+        if len(line) > 600:  # very long blocks: split into sentences-ish chunks
+            out.extend(c.strip() for c in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", line) if c.strip())
+        elif line:
+            out.append(line)
+    return out
+
+
+# --------------------------------------------------------------------------
+# Code detection
+
+KEYWORDS = (r"kortingscode|actiecode|promocode|promotiecode|couponcode|vouchercode|cadeaucode|giftcode|"
+            r"codice\s+(?:sconto|promozionale|promo|coupon|voucher)|codice|coupon\s+code|coupon|voucher|"
+            r"promo\s+code|gift\s+code|discount\s+code|code")
+FILLER = (r"(?:(?:de|het|een|met|van|deze|nieuwe|exclusieve|speciale|onze|il|lo|la|un|uno|una|con|del|della|"
+          r"nostro|nuovo|esclusivo|speciale|seguente|promozionale|sconto|the|a|our|new|exclusive|special|"
+          r"inserendo|usa|use|apply|applying)\s+){0,3}")
+CODE_RE = re.compile(
+    r"(?i:\b(?:" + KEYWORDS + r"))\b[\s:\"'“”‘’«»(\[–-]*" + r"(?i:" + FILLER + r")" + r"[\s:\"'“”‘’«»(\[]*"
+    r"(?P<code>[A-Z0-9][A-Z0-9_]{3,19})\b(?![-./%€$])"
+)
+# Codes hidden in page data, e.g. "couponCode":"XMAS26"
+JSON_CODE_RE = re.compile(r"""["'](?:coupon|promo|voucher|discount)_?code["']\s*:\s*["'](?P<code>[A-Z0-9][A-Z0-9_]{3,19})["']""", re.I)
+
+STOPWORDS = {
+    "SAMSUNG", "GALAXY", "ULTRA", "PLUS", "EDGE", "FLIP", "FOLD", "WATCH", "BUDS", "TAB", "BOOK", "PRO",
+    "IVA", "BTW", "EUR", "EURO", "EUROS", "GRATIS", "FREE", "SALE", "SCONTO", "KORTING", "OFFERTA",
+    "HTTP", "HTTPS", "HTML", "NULL", "TRUE", "FALSE", "NONE", "QR", "QRCODE", "PIN", "PUK", "IMEI",
+    "OLED", "AMOLED", "LTE", "NFC", "USB", "WIFI", "ONE", "UI", "ANDROID", "APPLE", "IPHONE",
+    "AMAZON", "COOLBLUE", "MEDIAMARKT", "UNIEURO", "BOL", "PAY", "SAMSUNGPAY", "OFF", "CODE", "CODICE",
+    "COUPON", "VOUCHER", "PROMO", "ADV", "LEES", "VEDI", "QUI", "HIER", "KLIK", "SPECIALE",
+}
+NOT_CODE_RE = re.compile(r"^(?:\d+|\d+(?:GB|TB|MP|MAH|HZ|W|GHZ)|S\d{2}[A-Z]?|SM[A-Z0-9]*|[A-Z]\d{1,2}|\d{4}[A-Z]?|EAN\d*|20\d\d)$")
+
+PERSONAL_RE = re.compile(r"(?i)(persoonlijke\s+(?:korting(?:s)?code|code|korting)|codice\s+(?:sconto\s+)?personal(?:e|izzato)|"
+                         r"personal\s+(?:discount\s+)?code|kortingscode\s+(?:vrij)?spel|nieuwsbrief.{0,40}korting|newsletter.{0,40}sconto)")
+SAMSUNG_RE = re.compile(r"(?i)\b(samsung|galaxy)\b")
+S26U_RE = re.compile(r"(?i)\bS\s?26\s*ultra\b")
+OTHER_BRAND_RE = re.compile(r"(?i)\b(honor|xiaomi|redmi|poco|oneplus|apple|iphone|pixel|google\s+pixel|motorola|oppo|realme|vivo|huawei|nothing\s+phone|sony|nokia|tcl)\b")
+SWISS_RE = re.compile(r"(?i)\b(CHF|Schweiz|Svizzera|Suisse|Zwitserland|Switzerland|Zürich|Zurigo|Polarzauber)\b|samsung\.com/ch\b")
+NL_RE = re.compile(r"(?i)\b(netherlands|nederland|dutch|samsung\.com/nl)\b")
+IT_RE = re.compile(r"(?i)\b(italy|italia|italian|samsung\.com/it)\b")
+PRICE_RE = re.compile(r"(?:€\s?(\d{1,2}[.\s]?\d{3}|\d{3})(?:[.,]\d{2})?|(\d{1,2}[.\s]?\d{3}|\d{3})(?:[.,]\d{2})?\s?(?:€|euro\b))", re.I)
+
+
+def looks_like_code(tok: str) -> bool:
+    if tok in STOPWORDS or NOT_CODE_RE.match(tok):
+        return False
+    if not re.search(r"[A-Z]", tok):
+        return False
+    letters = sum(c.isalpha() for c in tok)
+    return letters >= 2
+
+
+def prices_in(text: str) -> list[int]:
+    out = []
+    for m in PRICE_RE.finditer(text):
+        raw = (m.group(1) or m.group(2) or "").replace(".", "").replace(" ", "")
+        if raw.isdigit():
+            v = int(raw)
+            if 150 <= v <= 3000:
+                out.append(v)
+    return out
+
+
+def snippet(par: str, code: str, width: int = 200) -> str:
+    i = par.find(code)
+    if i < 0 or len(par) <= width:
+        return par[:width]
+    start = max(0, i - width // 2)
+    s = par[start:start + width]
+    return ("…" if start else "") + s + ("…" if start + width < len(par) else "")
+
+
+def find_codes(title: str, text: str) -> list[dict]:
+    """Return [{code, context, s26, prices}] for Samsung-looking codes in one article."""
+    title_samsung = bool(SAMSUNG_RE.search(title))
+    found: dict[str, dict] = {}
+    for par in [title] + paragraphs(text):
+        if SWISS_RE.search(par):
+            continue
+        for m in CODE_RE.finditer(par):
+            code = m.group("code")
+            if not looks_like_code(code):
+                continue
+            about_samsung = bool(SAMSUNG_RE.search(par)) or bool(re.search(r"(?i)\bS\s?26\b", par))
+            if OTHER_BRAND_RE.search(par) and not about_samsung:
+                continue  # e.g. an Honor ad in the middle of a Samsung article
+            if not (about_samsung or title_samsung):
+                continue
+            hit = found.setdefault(code, {"code": code, "context": snippet(par, code), "s26": False, "prices": []})
+            hit["s26"] = hit["s26"] or bool(S26U_RE.search(par) or S26U_RE.search(title))
+            hit["prices"] = sorted(set(hit["prices"] + prices_in(par)))[:6]
+    return list(found.values())
+
+
+def find_json_codes(raw_html: str) -> list[dict]:
+    out = {}
+    for m in JSON_CODE_RE.finditer(raw_html):
+        code = m.group("code").upper()
+        if looks_like_code(code):
+            out[code] = {"code": code, "context": "Found in the page's offer data", "s26": False, "prices": []}
+    return list(out.values())
+
+
+# --------------------------------------------------------------------------
+# Feeds
+
+def _text(el, *names) -> str:
+    for n in names:
+        found = el.find(n)
+        if found is not None:
+            if found.text:
+                return found.text
+            if found.get("href"):
+                return found.get("href")
+    return ""
+
+
+def parse_feed(data: bytes) -> list[dict]:
+    """RSS 2.0 or Atom -> [{title, link, date, html}]. Lenient: falls back to regex."""
+    ns = {"content": "http://purl.org/rss/1.0/modules/content/", "atom": "http://www.w3.org/2005/Atom"}
+    items = []
+    try:
+        root = ET.fromstring(data)
+        nodes = root.findall(".//item") or root.findall(".//atom:entry", ns)
+        for it in nodes:
+            title = _text(it, "title", "atom:title".replace("atom:", "{%s}" % ns["atom"]))
+            link = _text(it, "link", "{%s}link" % ns["atom"])
+            date = _text(it, "pubDate", "{%s}updated" % ns["atom"], "{%s}published" % ns["atom"])
+            body = _text(it, "{%s}encoded" % ns["content"], "description", "{%s}content" % ns["atom"], "{%s}summary" % ns["atom"])
+            items.append({"title": html.unescape(title or "").strip(), "link": (link or "").strip(), "date": date, "html": body or ""})
+        return items
+    except ET.ParseError:
+        pass
+    s = data.decode("utf-8", "replace")
+    for block in re.findall(r"<item\b.*?</item>", s, re.S | re.I):
+        def tag(t):
+            m = re.search(r"<%s\b[^>]*>(.*?)</%s>" % (t, t), block, re.S | re.I)
+            v = m.group(1) if m else ""
+            return re.sub(r"^<!\[CDATA\[(.*)\]\]>$", r"\1", v.strip(), flags=re.S)
+        items.append({"title": html.unescape(tag("title")), "link": tag("link"), "date": tag("pubDate"),
+                      "html": tag("content:encoded") or html.unescape(tag("description"))})
+    return items
+
+
+def parse_date(s: str) -> datetime | None:
+    if not s:
+        return None
+    try:
+        d = email.utils.parsedate_to_datetime(s)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def country_of(src: dict, text: str) -> str | None:
+    if src["country"]:
+        return src["country"]
+    nl, it = bool(NL_RE.search(text)), bool(IT_RE.search(text))
+    if nl and not it:
+        return "NL"
+    if it and not nl:
+        return "IT"
+    return None
+
+
+# --------------------------------------------------------------------------
+# Polite HTTP
+
+class Fetcher:
+    def __init__(self, state: dict, log):
+        self.state = state
+        self.log = log
+        self.robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self.last_hit: dict[str, float] = {}
+
+    def _wait(self, host: str) -> None:
+        last = self.last_hit.get(host)
+        if last is not None:
+            gap = random.uniform(*DELAY_RANGE) - (time.monotonic() - last)
+            if gap > 0:
+                time.sleep(gap)
+        self.last_hit[host] = time.monotonic()
+
+    def _open(self, url: str, headers: dict) -> tuple[int, dict, bytes]:
+        host = urllib.parse.urlsplit(url).netloc
+        self._wait(host)
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "nl,it;q=0.8,en;q=0.5", **headers})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.status, dict(r.headers), r.read(MAX_BYTES)
+        except urllib.error.HTTPError as e:
+            return e.code, dict(e.headers or {}), b""
+
+    def cooling(self, host: str) -> bool:
+        until = self.state.setdefault("cooldown", {}).get(host)
+        return bool(until) and datetime.fromisoformat(until) > now()
+
+    def allowed(self, url: str) -> bool:
+        parts = urllib.parse.urlsplit(url)
+        host = parts.netloc
+        if host not in self.robots:
+            rp = urllib.robotparser.RobotFileParser()
+            try:
+                status, _, body = self._open(f"{parts.scheme}://{host}/robots.txt", {})
+            except Exception as e:  # network trouble: be conservative, skip this host this run
+                self.log(f"  robots.txt for {host} unreachable ({e.__class__.__name__}); skipping host")
+                self.robots[host] = None
+                return False
+            if status >= 500:
+                self.robots[host] = None
+            elif status >= 400:
+                rp.parse([])  # no robots.txt = everything allowed
+                self.robots[host] = rp
+            else:
+                rp.parse(body.decode("utf-8", "replace").splitlines())
+                self.robots[host] = rp
+        rp = self.robots[host]
+        return bool(rp) and rp.can_fetch(USER_AGENT, url)
+
+    def get(self, url: str) -> tuple[str, bytes | None]:
+        """Returns (status_word, body). status_word: ok / unchanged / blocked-robots / cooldown / http-NNN / error."""
+        host = urllib.parse.urlsplit(url).netloc
+        if self.cooling(host):
+            return "cooldown", None
+        if not self.allowed(url):
+            return ("blocked-robots" if self.robots.get(host) else "robots-unavailable"), None
+        cache = self.state.setdefault("http", {}).get(url, {})
+        headers = {}
+        if cache.get("etag"):
+            headers["If-None-Match"] = cache["etag"]
+        if cache.get("modified"):
+            headers["If-Modified-Since"] = cache["modified"]
+        try:
+            status, h, body = self._open(url, headers)
+        except Exception as e:
+            return f"error: {e.__class__.__name__}", None
+        if status == 304:
+            return "unchanged", None
+        if status in (403, 429, 503):
+            self.state["cooldown"][host] = (now() + timedelta(hours=HOST_COOLDOWN_HOURS)).isoformat()
+            return f"http-{status} (pausing this site for {HOST_COOLDOWN_HOURS} h)", None
+        if status >= 400:
+            return f"http-{status}", None
+        h = {k.lower(): v for k, v in h.items()}
+        self.state["http"][url] = {k: v for k, v in (("etag", h.get("etag")), ("modified", h.get("last-modified"))) if v}
+        return "ok", body
+
+
+# --------------------------------------------------------------------------
+# Main
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text("utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def scan_source(src: dict, fetcher: Fetcher, log) -> tuple[dict, list[dict], list[dict]]:
+    """Returns (source_status, hits, tips)."""
+    status, body = fetcher.get(src["url"])
+    report = {"id": src["id"], "name": src["name"], "country": src["country"] or "NL/IT", "status": status, "items": 0}
+    hits, tips = [], []
+    if body is None:
+        return report, hits, tips
+    cutoff = now() - timedelta(days=MAX_ITEM_AGE_DAYS)
+    if src["kind"] == "rss":
+        items = parse_feed(body)
+        if not items:
+            report["status"] = "ok, but no items (feed address may have changed)"
+    else:
+        raw = body.decode("utf-8", "replace")
+        m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
+        items = [{"title": html.unescape(m.group(1)).strip() if m else src["name"], "link": src["url"], "date": None, "html": raw}]
+    report["items"] = len(items)
+    for it in items:
+        d = parse_date(it["date"] or "")
+        if d and d < cutoff:
+            continue
+        text = html_to_text(it["html"])
+        whole = it["title"] + "\n" + text
+        if SWISS_RE.search(it["title"]):
+            continue
+        if not SAMSUNG_RE.search(whole):
+            continue
+        country = country_of(src, whole)
+        if country not in ("NL", "IT"):
+            continue
+        link = it["link"] if it["link"].startswith("http") else src["url"]
+        found = find_codes(it["title"], text)
+        if src["kind"] == "html":
+            found += [j for j in find_json_codes(it["html"]) if j["code"] not in {f["code"] for f in found}]
+        for f in found:
+            hits.append({**f, "country": country, "source": src["name"], "title": it["title"][:160], "url": link,
+                         "published": d.isoformat() if d else None})
+        if PERSONAL_RE.search(whole) and S26U_RE.search(whole) or (PERSONAL_RE.search(whole) and src["id"].startswith("samsung")):
+            tips.append({"country": country, "source": src["name"], "title": it["title"][:160], "url": link,
+                         "context": snippet(next((p for p in paragraphs(whole) if PERSONAL_RE.search(p)), ""), "", 200)})
+    return report, hits, tips
+
+
+def merge(codes_doc: dict, hits: list[dict], tips: list[dict], run_at: str) -> list[dict]:
+    """Merge hits into the stored list; return the newly discovered codes."""
+    by_key = {(c["code"], c["country"]): c for c in codes_doc.get("codes", [])}
+    new = []
+    for h in hits:
+        key = (h["code"], h["country"])
+        src = {"name": h["source"], "title": h["title"], "url": h["url"], "published": h["published"]}
+        c = by_key.get(key)
+        if c is None:
+            c = {"code": h["code"], "country": h["country"], "firstSeen": run_at, "lastSeen": run_at,
+                 "s26Ultra": h["s26"], "prices": h["prices"], "context": h["context"], "sources": [src]}
+            by_key[key] = c
+            new.append(c)
+        else:
+            c["lastSeen"] = run_at
+            c["s26Ultra"] = c.get("s26Ultra") or h["s26"]
+            c["prices"] = sorted(set(c.get("prices", []) + h["prices"]))[:6]
+            if all(s["url"] != src["url"] for s in c["sources"]):
+                c["sources"] = ([src] + c["sources"])[:5]
+    cutoff = (now() - timedelta(days=KEEP_CODE_DAYS)).isoformat()
+    codes = [c for c in by_key.values() if c["lastSeen"] >= cutoff]
+    codes.sort(key=lambda c: (c["firstSeen"], c["s26Ultra"]), reverse=True)
+    codes_doc["codes"] = codes[:150]
+
+    old_tips = {t["url"]: t for t in codes_doc.get("tips", [])}
+    for t in tips:
+        old_tips.setdefault(t["url"], {**t, "firstSeen": run_at})
+    codes_doc["tips"] = sorted(old_tips.values(), key=lambda t: t["firstSeen"], reverse=True)[:20]
+    return new
+
+
+def open_issue(new: list[dict], log) -> None:
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (token and repo and new):
+        return
+    flag = {"NL": "🇳🇱", "IT": "🇮🇹"}
+    lines = ["New Samsung codes spotted on public sites. They are not tested: try them in the basket yourself.", ""]
+    for c in new:
+        s = c["sources"][0]
+        extra = " · mentions S26 Ultra" if c["s26Ultra"] else ""
+        lines.append(f"- {flag.get(c['country'], '')} **`{c['code']}`**{extra} — [{s['name']}: {s['title']}]({s['url']})")
+        lines.append(f"  > {c['context']}")
+    lines += ["", f"Full list: https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[1]}/#promos"]
+    title = "New code" + ("s" if len(new) > 1 else "") + ": " + ", ".join(c["code"] for c in new[:5]) + ("…" if len(new) > 5 else "")
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/issues", method="POST",
+        data=json.dumps({"title": title, "body": "\n".join(lines)}).encode(),
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": USER_AGENT})
+    try:
+        urllib.request.urlopen(req, timeout=TIMEOUT).read()
+        log(f"Opened an issue for {len(new)} new code(s)")
+    except Exception as e:
+        log(f"Could not open the issue: {e}")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dry-run", action="store_true", help="don't write files or open issues")
+    ap.add_argument("--only", help="comma-separated source ids to run")
+    args = ap.parse_args(argv)
+    log = lambda m: print(m, flush=True)
+
+    state = load_json(STATE_FILE, {})
+    codes_doc = load_json(CODES_FILE, {"codes": [], "tips": []})
+    fetcher = Fetcher(state, log)
+    run_at = now().replace(microsecond=0).isoformat()
+
+    sources = SOURCES
+    if args.only:
+        wanted = set(args.only.split(","))
+        sources = [s for s in SOURCES if s["id"] in wanted]
+    # Interleave hosts so the per-host pause rarely makes us wait.
+    random.shuffle(sources)
+
+    reports, hits, tips = [], [], []
+    for src in sources:
+        try:
+            rep, h, t = scan_source(src, fetcher, log)
+        except Exception as e:  # one broken source must never stop the rest
+            rep, h, t = {"id": src["id"], "name": src["name"], "country": src["country"] or "NL/IT", "status": f"error: {e.__class__.__name__}", "items": 0}, [], []
+        log(f"{src['name']:<26} {rep['status']:<40} items={rep['items']:<4} codes={len(h)}")
+        reports.append(rep)
+        hits += h
+        tips += t
+
+    new = merge(codes_doc, hits, tips, run_at)
+    codes_doc["lastRun"] = run_at
+    codes_doc["countries"] = ["NL", "IT"]
+    codes_doc["sources"] = sorted(reports, key=lambda r: r["name"])
+    log(f"\n{len(hits)} code mentions, {len(new)} new code(s): {', '.join(c['code'] for c in new) or '-'}")
+
+    if args.dry_run:
+        return 0
+    CODES_FILE.write_text(json.dumps(codes_doc, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", "utf-8")
+    open_issue(new, log)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

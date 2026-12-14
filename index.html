@@ -116,6 +116,13 @@ button { font-family: inherit; }
 .status.expired { color: var(--muted); }
 .card.dim { opacity: .55; }
 .emp { position: absolute; top: 10px; right: 10px; background: var(--bar); color: #fff; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 4px 8px; border-radius: 6px; }
+.codes-sub { margin: -4px 4px 12px; color: var(--muted); font-size: 13px; font-weight: 600; max-width: 70ch; }
+button.code { cursor: pointer; font: inherit; }
+.tile button.code { font-family: ui-monospace, Menlo, monospace; font-weight: 800; font-size: 20px; word-break: break-all; }
+.tile .copied { font-size: 12px; font-weight: 800; color: var(--good); min-height: 16px; }
+.pill.new { background: var(--good); color: #fff; }
+.ctx { font-size: 13px; font-weight: 500; margin: 2px 0 0; font-style: italic; color: var(--ink); }
+.tips { display: grid; gap: 8px; margin: 10px 0 6px; }
 .who { font-size: 13px; font-weight: 700; color: var(--bar); margin: 2px 0 0; }
 @media (max-width: 520px) { .grid:not(.list) .emp { position: static; order: 9; margin-top: 4px; } }
 .empty { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 12px; padding: 22px; text-align: center; color: var(--muted); font-weight: 700; }
@@ -268,6 +275,10 @@ button { font-family: inherit; }
 
   <!-- PROMOS -->
   <div class="view" id="view-promos" hidden>
+    <div class="count" id="codes-count">Codes spotted</div>
+    <p class="codes-sub" id="codes-sub">Looking for codes…</p>
+    <div class="grid" id="code-grid"></div>
+    <div class="tips" id="tips"></div>
     <div class="count" id="promo-count"></div>
     <div class="filters"><div class="chips" id="channel-chips" role="group" aria-label="Who can use it"></div></div>
     <div class="grid" id="promo-grid"></div>
@@ -508,6 +519,58 @@ function boot(D) {
     });
   }
   drawPromos(); setInterval(tickTimers, 60000);
+
+  /* codes found by the code hunter (codes.json, updated by GitHub Actions every 3 hours) */
+  function drawCodes(C) {
+    var grid = document.getElementById("code-grid"), sub = document.getElementById("codes-sub"), tipBox = document.getElementById("tips");
+    grid.textContent = ""; tipBox.textContent = "";
+    var list = (C.codes || []).filter(function (c) { return c.country === "NL" || c.country === "IT"; })
+      .sort(function (a, b) { return (b.s26Ultra - a.s26Ultra) || (new Date(b.firstSeen) - new Date(a.firstSeen)); });
+    var okSrc = (C.sources || []).filter(function (s) { return /^ok|unchanged/.test(s.status); }).length;
+    document.getElementById("codes-count").textContent = list.length ? "Codes spotted · " + list.length : "Codes spotted";
+    sub.textContent = "Found on public Dutch and Italian sites" + (C.lastRun ? ", last look " + ago(C.lastRun) : "") + " (" + okSrc + " of " + (C.sources || []).length + " sources reachable). Not tested: try them in the Samsung basket yourself. Tap a code to copy it.";
+    if (!list.length) { grid.appendChild(el("div", "empty", "No codes spotted yet. New ones show up here and as a GitHub notification.")); }
+    list.forEach(function (cd) {
+      var fresh = Date.now() - new Date(cd.firstSeen).getTime() < 2 * 864e5;
+      var c = el("article", "card");
+      var tile = el("div", "tile");
+      tile.appendChild(el("span", "pill" + (fresh ? " new" : ""), fresh ? "New" : "Seen " + ago(cd.lastSeen)));
+      var b = el("button", "code", cd.code); b.type = "button"; b.setAttribute("aria-label", "Copy code " + cd.code);
+      var done = el("div", "copied", "");
+      b.addEventListener("click", function () {
+        var ok = function () { done.textContent = "Copied"; setTimeout(function () { done.textContent = ""; }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(cd.code).then(ok, function () { done.textContent = "Copy failed"; });
+      });
+      tile.appendChild(b); tile.appendChild(done);
+      tile.appendChild(el("div", "country", (FLAG[cd.country] || "") + " " + (COUNTRY[cd.country] || cd.country)));
+      c.appendChild(tile);
+      var body = el("div", "body");
+      body.appendChild(el("div", "status " + (cd.s26Ultra ? "active" : "check"), cd.s26Ultra ? "Mentions S26 Ultra" : "Samsung code"));
+      var src = (cd.sources || [])[0] || {};
+      body.appendChild(el("h3", "title", src.title || src.name || ""));
+      if (cd.context) body.appendChild(el("p", "ctx", "“" + cd.context + "”"));
+      var extra = [src.name, "first seen " + ago(cd.firstSeen)];
+      if (cd.prices && cd.prices.length) extra.push("prices mentioned: " + cd.prices.map(function (n) { return eur(n); }).join(", "));
+      body.appendChild(el("p", "note", extra.filter(Boolean).join(" · ")));
+      var row = el("div", "price-row"); row.appendChild(el("span")); row.appendChild(goBtn(src.url, "Open the article on " + (src.name || "the site"))); body.appendChild(row);
+      c.appendChild(body); grid.appendChild(c);
+    });
+    (C.tips || []).slice(0, 4).forEach(function (t) {
+      var r = el("div", "alert");
+      var top = el("div", "alert-top"); top.appendChild(el("span", "tag info", (FLAG[t.country] || "") + " Personal code")); top.appendChild(el("time", null, ago(t.firstSeen))); r.appendChild(top);
+      var p = el("p", null, (t.title || "") + (t.context ? ": " + t.context : "") + " "); var u = safeUrl(t.url); if (u) { var a = el("a", null, "View"); a.href = u; a.rel = "noopener"; p.appendChild(a); }
+      r.appendChild(p); tipBox.appendChild(r);
+    });
+    var bad = (C.sources || []).filter(function (s) { return !/^ok|unchanged/.test(s.status); });
+    var infoLine = "Code hunter: checks " + (C.sources || []).length + " public Dutch and Italian sources every 3 hours, following each site's rules (robots.txt), never logging in or trying codes. Last run " + fmtWhen(C.lastRun) + "." + (bad.length ? " Not reachable last time: " + bad.map(function (s) { return s.name; }).join(", ") + "." : "");
+    var ci = document.getElementById("code-info"); if (!ci) { ci = el("span"); ci.id = "code-info"; document.getElementById("info").appendChild(ci); } ci.textContent = infoLine;
+  }
+  if (location.protocol !== "file:") {
+    fetch("codes.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(drawCodes)
+      .catch(function () { document.getElementById("codes-sub").textContent = "The code hunter hasn't run yet. Codes will show up here after its first run."; });
+  } else { document.getElementById("codes-sub").textContent = "Open the online page to see codes."; }
 
   /* alerts */
   var tagTxt = { "new-low": "New low", flash: "Flash deal", ending: "Ends soon", gift: "Free gift", info: "Update", expired: "Missed" };
