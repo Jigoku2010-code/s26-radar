@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import email.utils
 import html
+import io
 import json
 import os
 import random
@@ -38,6 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CODES_FILE = ROOT / "codes.json"
 STATE_FILE = ROOT / ".radar-state.json"
+KNOWN_FILE = ROOT / "known-codes.json"   # codes added by hand (tested by you, or confirmed elsewhere)
 REPO_URL = "https://github.com/Jigoku2010-code/s26-radar"
 USER_AGENT = f"S26RadarBot/1.0 (+{REPO_URL}; personal deal alert, about 8 requests per site per day)"
 
@@ -47,6 +49,8 @@ HOST_COOLDOWN_HOURS = 24    # after a 403/429/503
 DELAY_RANGE = (5.0, 9.0)    # seconds between requests to the same host
 TIMEOUT = 30
 MAX_BYTES = 3_000_000
+CRAWL_PAGES_PER_RUN = 12   # Samsung offer subpages + T&C PDFs per country per run (rotates through all of them)
+DROP_EXPIRED_AFTER_DAYS = 7
 
 GN = "https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
 
@@ -59,19 +63,24 @@ SOURCES = [
     # Samsung itself
     {"id": "samsung-nl-newsroom", "name": "Samsung Newsroom NL", "country": "NL", "kind": "rss", "url": "https://news.samsung.com/nl/feed"},
     {"id": "samsung-it-newsroom", "name": "Samsung Newsroom Italia", "country": "IT", "kind": "rss", "url": "https://news.samsung.com/it/feed"},
-    {"id": "samsung-nl-offers", "name": "Samsung.com NL offers", "country": "NL", "kind": "html", "url": "https://www.samsung.com/nl/offer/"},
-    {"id": "samsung-it-offers", "name": "Samsung.com IT offerte", "country": "IT", "kind": "html", "url": "https://www.samsung.com/it/offer/"},
+    # The offer pages are crawled: every /offer/ subpage and every terms-and-conditions PDF they link to.
+    {"id": "samsung-nl-offers", "name": "Samsung.com NL offers", "country": "NL", "kind": "html", "crawl": "/nl/offer/", "url": "https://www.samsung.com/nl/offer/"},
+    {"id": "samsung-it-offers", "name": "Samsung.com IT offerte", "country": "IT", "kind": "html", "crawl": "/it/offer/", "url": "https://www.samsung.com/it/offer/"},
     # Dutch deal community and tech sites
     {"id": "pepper-nl-hot", "name": "Pepper NL (hot)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/hot"},
     {"id": "pepper-nl-all", "name": "Pepper NL (new)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/nieuw"},
     {"id": "androidplanet", "name": "Android Planet", "country": "NL", "kind": "rss", "url": "https://www.androidplanet.nl/feed/"},
     {"id": "androidworld", "name": "Androidworld", "country": "NL", "kind": "rss", "url": "https://androidworld.nl/feed/"},
+    {"id": "galaxyclub", "name": "Galaxyclub", "country": "NL", "kind": "rss", "url": "https://www.galaxyclub.nl/feed/"},
     # Italian tech sites (they often get their own Samsung Shop codes)
     {"id": "tuttoandroid", "name": "TuttoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tuttoandroid.net/feed/"},
     {"id": "smartworld", "name": "Smartworld", "country": "IT", "kind": "rss", "url": "https://www.smartworld.it/feed"},
     {"id": "tecnoandroid", "name": "TecnoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tecnoandroid.it/feed/"},
     {"id": "tomshw", "name": "Tom's Hardware Italia", "country": "IT", "kind": "rss", "url": "https://www.tomshw.it/feed"},
     {"id": "hdblog", "name": "HDblog", "country": "IT", "kind": "rss", "url": "https://www.hdblog.it/feed/"},
+    {"id": "xiaomitoday", "name": "XiaomiToday", "country": "IT", "kind": "rss", "url": "https://www.xiaomitoday.it/feed/"},
+    {"id": "mondomobileweb", "name": "MondoMobileWeb", "country": "IT", "kind": "rss", "url": "https://www.mondomobileweb.it/feed/"},
+    {"id": "smartphonology", "name": "Smartphonology", "country": "IT", "kind": "rss", "url": "https://www.smartphonology.it/feed/"},
 ]
 
 # --------------------------------------------------------------------------
@@ -195,11 +204,78 @@ def snippet(par: str, code: str, width: int = 200) -> str:
     return ("…" if start else "") + s + ("…" if start + width < len(par) else "")
 
 
-def find_codes(title: str, text: str) -> list[dict]:
-    """Return [{code, context, s26, prices}] for Samsung-looking codes in one article."""
+MONTHS = {
+    "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
+    "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12,
+    "januari": 1, "februari": 2, "maart": 3, "april": 4, "mei": 5, "juni": 6, "juli": 7, "augustus": 8,
+    "oktober": 10, "december": 12,
+    "january": 1, "february": 2, "march": 3, "may": 5, "june": 6, "july": 7, "august": 8, "september": 9,
+    "october": 10, "november": 11,
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10,
+    "okt": 10, "nov": 11, "dec": 12, "dic": 12, "gen": 1, "giu": 6, "lug": 7, "ago": 8, "set": 9, "ott": 10,
+}
+_MON = "|".join(sorted(MONTHS, key=len, reverse=True))
+DATE_RES = [
+    (re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b"), "dmy"),
+    (re.compile(r"(?i)\b(\d{1,2})(?:°|º)?\s+(" + _MON + r")\.?(?:\s+(\d{4}))?\b"), "d_mon_y"),
+    (re.compile(r"(?i)\b(" + _MON + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b"), "mon_d_y"),
+]
+END_WORDS = re.compile(r"(?i)(fino\s+a(?:l|lle|llo)?|entro|non\s+oltre|scad\w*|\bal|\balle|t/m|t\.e\.m\.?|tot\s+en\s+met|"
+                       r"geldig\s+(?:tot|t/m)|loopt\s+(?:af\s+op|tot)|verloopt|until|through|thru|expires?|ends?|valid\s+till|tot)"
+                       r"(?:\W+(?:ore\s+)?\d{1,2}[:.]\d{2}(?::\d{2})?)?(?:\W+(?:del|dell|di|il|op|on|the))?\W*$")
+BENEFITS_RE = re.compile(r"(?i)partners?[\s-]*reward|partner\s*(?:portal|programma|shop|store)|enhanced\s+partner|corporate|"
+                         r"personeel|medewerker|dipendent|convenzion|rentepunten|ING[\s-]*(?:portaal|punten|winkel)|multistore|\bEPP\b")
+STUDENT_RE = re.compile(r"(?i)samsung\s+student|education\s+(?:store|offer)|studenti|studentenkorting|unidays|universitybox")
+PCT_RE = re.compile(r"(\d{1,2})\s?%")
+EUR_RE = re.compile(r"(?:€\s?(\d{2,4})(?![.,]?\d)|(\d{2,4})\s?(?:€|euro)\b)", re.I)
+
+
+def find_expiry(text: str, today: datetime | None = None) -> str | None:
+    """Latest end date in text that follows words like 'fino al', 't/m', 'until'. ISO date or None."""
+    today = today or now()
+    best = None
+    for rx, kind in DATE_RES:
+        for m in rx.finditer(text):
+            if not END_WORDS.search(text[max(0, m.start() - 45):m.start()]):
+                continue
+            try:
+                if kind == "dmy":
+                    d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                    y = y + 2000 if y < 100 else y
+                elif kind == "d_mon_y":
+                    d, mo, y = int(m.group(1)), MONTHS[m.group(2).lower()], int(m.group(3) or today.year)
+                else:
+                    mo, d, y = MONTHS[m.group(1).lower()], int(m.group(2)), int(m.group(3) or today.year)
+                iso = datetime(y, mo, d).date().isoformat()
+            except (ValueError, KeyError):
+                continue
+            best = max(best, iso) if best else iso
+    return best
+
+
+def find_discount(par: str, code: str) -> str | None:
+    """The percentage or euro amount closest to the code in the paragraph."""
+    i = max(par.find(code), 0)
+    cands = [(abs(m.start() - i), m.group(1) + "%") for m in PCT_RE.finditer(par) if 0 < int(m.group(1)) <= 60]
+    cands += [(abs(m.start() - i) + 5, "€" + (m.group(1) or m.group(2))) for m in EUR_RE.finditer(par)
+              if 10 <= int(m.group(1) or m.group(2)) <= 600]
+    return min(cands)[1] if cands else None
+
+
+def code_type(text: str) -> str:
+    if STUDENT_RE.search(text):
+        return "student"
+    if BENEFITS_RE.search(text):
+        return "benefits"
+    return "checkout"
+
+
+def find_codes(title: str, text: str, today: datetime | None = None) -> list[dict]:
+    """Return [{code, context, s26, prices, type, discount, expires}] for Samsung-looking codes in one article."""
     title_samsung = bool(SAMSUNG_RE.search(title))
     found: dict[str, dict] = {}
-    for par in [title] + paragraphs(text):
+    pars = [title] + paragraphs(text)
+    for idx, par in enumerate(pars):
         if SWISS_RE.search(par):
             continue
         for m in CODE_RE.finditer(par):
@@ -211,9 +287,14 @@ def find_codes(title: str, text: str) -> list[dict]:
                 continue  # e.g. an Honor ad in the middle of a Samsung article
             if not (about_samsung or title_samsung):
                 continue
-            hit = found.setdefault(code, {"code": code, "context": snippet(par, code), "s26": False, "prices": []})
+            hit = found.setdefault(code, {"code": code, "context": snippet(par, code), "s26": False, "prices": [],
+                                          "type": None, "discount": None, "expires": None})
             hit["s26"] = hit["s26"] or bool(S26U_RE.search(par) or S26U_RE.search(title))
             hit["prices"] = sorted(set(hit["prices"] + prices_in(par)))[:6]
+            near = " \n".join(pars[max(0, idx - 1):idx + 4])   # terms often sit in the next lines
+            hit["type"] = hit["type"] if hit["type"] not in (None, "checkout") else code_type(par + " " + title)
+            hit["discount"] = hit["discount"] or find_discount(par, code)
+            hit["expires"] = hit["expires"] or find_expiry(par, today) or find_expiry(near, today)
     return list(found.values())
 
 
@@ -222,7 +303,8 @@ def find_json_codes(raw_html: str) -> list[dict]:
     for m in JSON_CODE_RE.finditer(raw_html):
         code = m.group("code").upper()
         if looks_like_code(code):
-            out[code] = {"code": code, "context": "Found in the page's offer data", "s26": False, "prices": []}
+            out[code] = {"code": code, "context": "Found in the page's offer data", "s26": False, "prices": [],
+                         "type": "checkout", "discount": None, "expires": None}
     return list(out.values())
 
 
@@ -388,6 +470,47 @@ def load_json(path: Path, default):
         return default
 
 
+def pdf_text(body: bytes) -> str:
+    try:
+        from pypdf import PdfReader  # optional; installed in the GitHub workflow
+    except ImportError:
+        return ""
+    try:
+        reader = PdfReader(io.BytesIO(body))
+        return "\n".join((pg.extract_text() or "") for pg in reader.pages[:15])
+    except Exception:
+        return ""
+
+
+def crawl_links(src: dict, raw: str) -> list[str]:
+    """Offer subpages and T&C PDFs linked from a Samsung offer page."""
+    prefix = src["crawl"]
+    links = set()
+    for m in re.finditer(r"""href=["']([^"'#]+)["']""", raw, re.I):
+        u = html.unescape(m.group(1)).split("?")[0]
+        if u.startswith("//"):
+            u = "https:" + u
+        elif u.startswith("/"):
+            u = "https://www.samsung.com" + u
+        if not u.startswith("https://"):
+            continue
+        host = urllib.parse.urlsplit(u).netloc
+        if u.lower().endswith(".pdf") and host.endswith("samsung.com"):
+            links.add(u)
+        elif host == "www.samsung.com" and urllib.parse.urlsplit(u).path.startswith(prefix) and u.rstrip("/") != src["url"].rstrip("/"):
+            links.add(u if u.endswith("/") else u + "/")
+    return sorted(links)
+
+
+def extract_items(src: dict, url: str, body: bytes, title_fallback: str) -> list[dict]:
+    if url.lower().endswith(".pdf"):
+        name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+        return [{"title": "Terms: " + name, "link": url, "date": None, "text": pdf_text(body), "html": ""}]
+    raw = body.decode("utf-8", "replace")
+    m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
+    return [{"title": html.unescape(m.group(1)).strip() if m else title_fallback, "link": url, "date": None, "html": raw}]
+
+
 def scan_source(src: dict, fetcher: Fetcher, log) -> tuple[dict, list[dict], list[dict]]:
     """Returns (source_status, hits, tips)."""
     status, body = fetcher.get(src["url"])
@@ -401,15 +524,26 @@ def scan_source(src: dict, fetcher: Fetcher, log) -> tuple[dict, list[dict], lis
         if not items:
             report["status"] = "ok, but no items (feed address may have changed)"
     else:
-        raw = body.decode("utf-8", "replace")
-        m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
-        items = [{"title": html.unescape(m.group(1)).strip() if m else src["name"], "link": src["url"], "date": None, "html": raw}]
+        items = extract_items(src, src["url"], body, src["name"])
+        if src.get("crawl"):
+            links = crawl_links(src, items[0]["html"])
+            pos = fetcher.state.setdefault("crawl", {}).get(src["id"], 0) % max(len(links), 1)
+            batch = (links[pos:] + links[:pos])[:CRAWL_PAGES_PER_RUN]
+            fetcher.state["crawl"][src["id"]] = pos + len(batch)
+            fetched = 0
+            for u in batch:
+                st, b = fetcher.get(u)
+                if b is not None:
+                    items += extract_items(src, u, b, src["name"])
+                    fetched += 1
+            report["crawled"] = f"{fetched} of {len(links)} linked pages this run"
     report["items"] = len(items)
+    today_iso = now().date().isoformat()
     for it in items:
         d = parse_date(it["date"] or "")
         if d and d < cutoff:
             continue
-        text = html_to_text(it["html"])
+        text = it.get("text") or html_to_text(it["html"])
         whole = it["title"] + "\n" + text
         if SWISS_RE.search(it["title"]):
             continue
@@ -420,9 +554,11 @@ def scan_source(src: dict, fetcher: Fetcher, log) -> tuple[dict, list[dict], lis
             continue
         link = it["link"] if it["link"].startswith("http") else src["url"]
         found = find_codes(it["title"], text)
-        if src["kind"] == "html":
+        if it["html"] and src["kind"] == "html":
             found += [j for j in find_json_codes(it["html"]) if j["code"] not in {f["code"] for f in found}]
         for f in found:
+            if f.get("expires") and f["expires"] < today_iso:
+                continue  # already ended (old terms pages are full of these)
             hits.append({**f, "country": country, "source": src["name"], "title": it["title"][:160], "url": link,
                          "published": d.isoformat() if d else None})
         if PERSONAL_RE.search(whole) and S26U_RE.search(whole) or (PERSONAL_RE.search(whole) and src["id"].startswith("samsung")):
@@ -441,17 +577,27 @@ def merge(codes_doc: dict, hits: list[dict], tips: list[dict], run_at: str) -> l
         c = by_key.get(key)
         if c is None:
             c = {"code": h["code"], "country": h["country"], "firstSeen": run_at, "lastSeen": run_at,
-                 "s26Ultra": h["s26"], "prices": h["prices"], "context": h["context"], "sources": [src]}
+                 "s26Ultra": h["s26"], "prices": h["prices"], "context": h["context"], "sources": [src],
+                 "type": h.get("type") or "checkout", "discount": h.get("discount"), "expires": h.get("expires")}
             by_key[key] = c
             new.append(c)
         else:
             c["lastSeen"] = run_at
             c["s26Ultra"] = c.get("s26Ultra") or h["s26"]
             c["prices"] = sorted(set(c.get("prices", []) + h["prices"]))[:6]
+            if not c.get("manual"):
+                c["discount"] = c.get("discount") or h.get("discount")
+                c["expires"] = max(filter(None, [c.get("expires"), h.get("expires")]), default=None)
+                if c.get("type") in (None, "checkout") and h.get("type"):
+                    c["type"] = h["type"]
             if all(s["url"] != src["url"] for s in c["sources"]):
                 c["sources"] = ([src] + c["sources"])[:5]
     cutoff = (now() - timedelta(days=KEEP_CODE_DAYS)).isoformat()
-    codes = [c for c in by_key.values() if c["lastSeen"] >= cutoff]
+    gone = (now() - timedelta(days=DROP_EXPIRED_AFTER_DAYS)).date().isoformat()
+    today = now().date().isoformat()
+    codes = [c for c in by_key.values() if (c["lastSeen"] >= cutoff or c.get("manual")) and not (c.get("expires") and c["expires"] < gone)]
+    for c in codes:
+        c["expired"] = bool(c.get("expires") and c["expires"] < today)
     codes.sort(key=lambda c: (c["firstSeen"], c["s26Ultra"]), reverse=True)
     codes_doc["codes"] = codes[:150]
 
@@ -462,6 +608,23 @@ def merge(codes_doc: dict, hits: list[dict], tips: list[dict], run_at: str) -> l
     return new
 
 
+def apply_known(codes_doc: dict, run_at: str) -> None:
+    """Add or update the hand-maintained codes from known-codes.json. Their fields win over guesses."""
+    known = load_json(KNOWN_FILE, {"codes": []}).get("codes", [])
+    by_key = {(c["code"], c["country"]): c for c in codes_doc.get("codes", [])}
+    for k in known:
+        key = (k["code"].upper(), k["country"])
+        c = by_key.get(key) or {"code": key[0], "country": key[1], "firstSeen": k.get("added") or run_at, "sources": [], "prices": []}
+        src = {"name": k.get("source") or "Added by hand", "title": k.get("title") or k.get("note") or "", "url": k.get("url") or "", "published": None}
+        c.update({"lastSeen": run_at, "manual": True, "type": k.get("type", "checkout"), "discount": k.get("discount"),
+                  "expires": k.get("expires"), "verified": bool(k.get("verified")), "s26Ultra": bool(k.get("s26Ultra", c.get("s26Ultra"))),
+                  "context": k.get("note") or c.get("context", "")})
+        if all(s.get("url") != src["url"] or s.get("name") != src["name"] for s in c["sources"]):
+            c["sources"] = [src] + c["sources"][:4]
+        by_key[key] = c
+    codes_doc["codes"] = list(by_key.values())
+
+
 def open_issue(new: list[dict], log) -> None:
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not (token and repo and new):
@@ -470,7 +633,9 @@ def open_issue(new: list[dict], log) -> None:
     lines = ["New Samsung codes spotted on public sites. They are not tested: try them in the basket yourself.", ""]
     for c in new:
         s = c["sources"][0]
-        extra = " · mentions S26 Ultra" if c["s26Ultra"] else ""
+        extra = (" · mentions S26 Ultra" if c["s26Ultra"] else "") + (f" · {c['discount']}" if c.get("discount") else "") \
+            + (f" · ends {c['expires']}" if c.get("expires") else "") + (" · benefits store" if c.get("type") == "benefits" else "") \
+            + (" · students" if c.get("type") == "student" else "")
         lines.append(f"- {flag.get(c['country'], '')} **`{c['code']}`**{extra} — [{s['name']}: {s['title']}]({s['url']})")
         lines.append(f"  > {c['context']}")
     lines += ["", f"Full list: https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[1]}/#promos"]
@@ -516,6 +681,7 @@ def main(argv=None) -> int:
         hits += h
         tips += t
 
+    apply_known(codes_doc, run_at)
     new = merge(codes_doc, hits, tips, run_at)
     codes_doc["lastRun"] = run_at
     codes_doc["countries"] = ["NL", "IT"]

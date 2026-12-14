@@ -17,13 +17,16 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install PDF reader (for Samsung's terms-and-conditions PDFs)
+        run: pip install --quiet pypdf
 
       - name: Test the code detector
         run: python -m unittest scripts/test_code_hunter.py

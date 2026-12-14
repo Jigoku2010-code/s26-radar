@@ -1,0 +1,30 @@
+{
+  "_help": "Codes added by hand. They always show in the app until their end date. type: checkout (normal Samsung shop basket), benefits (basket of a corporate/partner store you already have access to), student. Dates as YYYY-MM-DD, or null if unknown.",
+  "codes": [
+    {
+      "code": "XMAS", "country": "NL", "type": "benefits", "discount": "15%", "expires": null,
+      "verified": true, "s26Ultra": true, "added": "2026-12-14T10:23:00+00:00", "source": "Tested by you", "title": "Dutch corporate benefits store",
+      "note": "Checkout code inside the Dutch corporate benefits store. 15% off that store's normal price."
+    },
+    {
+      "code": "GALAXY4U", "country": "IT", "type": "checkout", "discount": "10%", "expires": "2026-12-29",
+      "verified": false, "s26Ultra": true, "added": "2026-12-14T10:23:00+00:00", "source": "Tom's Hardware Italia",
+      "title": "Samsung, sconti di Natale su Galaxy, TV ed elettrodomestici",
+      "url": "https://www.tomshw.it/offerte/samsung-sconti-di-natale-su-galaxy-tv-ed-elettrodomestici-fino-al-30-extra-con-i-codici",
+      "note": "Extra 10% on the Galaxy S26 family (Ultra included) on samsung.com/it. Christmas campaign ends 29 Dec at 09:00. Use this or TUTTOANDROID4U, not both."
+    },
+    {
+      "code": "TUTTOANDROID4U", "country": "IT", "type": "checkout", "discount": "10%", "expires": "2026-12-29",
+      "verified": false, "s26Ultra": true, "added": "2026-12-14T10:23:00+00:00", "source": "TuttoAndroid",
+      "title": "Feste da ricordare sul Samsung Shop Online",
+      "url": "https://www.tuttoandroid.net/news/2026/12/12/samsung-shop-online-offerte-dicembre-2026-1187810/",
+      "note": "Partner version of GALAXY4U: extra 10% on Galaxy S26, S26+ and S26 Ultra on samsung.com/it, until 29 Dec 09:00."
+    },
+    {
+      "code": "TVHOLIDAYS", "country": "NL", "type": "checkout", "discount": "5%", "expires": "2026-12-31",
+      "verified": false, "s26Ultra": false, "added": "2026-12-14T09:48:04+00:00", "source": "Samsung.com NL offers",
+      "url": "https://www.samsung.com/nl/offer/",
+      "note": "TV and audio only, first purchase only. Doesn't work on phones."
+    }
+  ]
+}
