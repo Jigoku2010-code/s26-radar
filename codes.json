@@ -1,0 +1,134 @@
+{
+  "codes": [
+    {
+      "code": "TVHOLIDAYS",
+      "country": "NL",
+      "firstSeen": "2026-12-14T09:48:04+00:00",
+      "lastSeen": "2026-12-14T09:48:04+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "5% voordeel met code: TVHOLIDAYS op je eerste aankoop",
+      "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "De Samsung-deals en aanbieding voor je beste shopervaring | Samsung Nederland",
+          "url": "https://www.samsung.com/nl/offer/",
+          "published": null
+        }
+      ]
+    }
+  ],
+  "tips": [],
+  "lastRun": "2026-12-14T09:48:04+00:00",
+  "countries": [
+    "NL",
+    "IT"
+  ],
+  "sources": [
+    {
+      "id": "androidplanet",
+      "name": "Android Planet",
+      "country": "NL",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "id": "androidworld",
+      "name": "Androidworld",
+      "country": "NL",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "id": "gnews-it",
+      "name": "Google News IT",
+      "country": "IT",
+      "status": "blocked-robots",
+      "items": 0
+    },
+    {
+      "id": "gnews-nl",
+      "name": "Google News NL",
+      "country": "NL",
+      "status": "blocked-robots",
+      "items": 0
+    },
+    {
+      "id": "hdblog",
+      "name": "HDblog",
+      "country": "IT",
+      "status": "ok",
+      "items": 20
+    },
+    {
+      "id": "pepper-nl-hot",
+      "name": "Pepper NL (hot)",
+      "country": "NL",
+      "status": "ok",
+      "items": 30
+    },
+    {
+      "id": "pepper-nl-all",
+      "name": "Pepper NL (new)",
+      "country": "NL",
+      "status": "http-404",
+      "items": 0
+    },
+    {
+      "id": "sammobile",
+      "name": "SamMobile",
+      "country": "NL/IT",
+      "status": "http-403 (pausing this site for 24 h)",
+      "items": 0
+    },
+    {
+      "id": "samsung-it-newsroom",
+      "name": "Samsung Newsroom Italia",
+      "country": "IT",
+      "status": "robots-unavailable",
+      "items": 0
+    },
+    {
+      "id": "samsung-nl-newsroom",
+      "name": "Samsung Newsroom NL",
+      "country": "NL",
+      "status": "robots-unavailable",
+      "items": 0
+    },
+    {
+      "id": "samsung-it-offers",
+      "name": "Samsung.com IT offerte",
+      "country": "IT",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "id": "samsung-nl-offers",
+      "name": "Samsung.com NL offers",
+      "country": "NL",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "id": "smartworld",
+      "name": "Smartworld",
+      "country": "IT",
+      "status": "ok",
+      "items": 20
+    },
+    {
+      "id": "tecnoandroid",
+      "name": "TecnoAndroid",
+      "country": "IT",
+      "status": "ok",
+      "items": 20
+    },
+    {
+      "id": "tuttoandroid",
+      "name": "TuttoAndroid",
+      "country": "IT",
+      "status": "ok",
+      "items": 12
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "cooldown": {
+    "www.sammobile.com": "2026-12-15T09:49:41.440488+00:00"
+  },
+  "http": {
+    "https://androidworld.nl/feed/": {
+      "etag": "\"872fa22a4876bb8bde0a6bdfc9f1ceb1\"",
+      "modified": "Mon, 14 Dec 2026 08:49:00 GMT"
+    },
+    "https://nl.pepper.com/rss/hot": {},
+    "https://www.androidplanet.nl/feed/": {
+      "etag": "\"98bba68021229ef75e12dc31f1440237\"",
+      "modified": "Mon, 14 Dec 2026 08:38:38 GMT"
+    },
+    "https://www.hdblog.it/feed/": {
+      "etag": "f531834c255a2711b91c54572850c1b5",
+      "modified": "Mon, 14 Dec 2026 09:47:58 GMT"
+    },
+    "https://www.samsung.com/it/offer/": {
+      "etag": "W/\"ddf58-66294a2d21230\"",
+      "modified": "Mon, 14 Dec 2026 09:26:26 GMT"
+    },
+    "https://www.samsung.com/nl/offer/": {
+      "etag": "W/\"e011f-6629445963650\"",
+      "modified": "Mon, 14 Dec 2026 09:00:22 GMT"
+    },
+    "https://www.smartworld.it/feed": {
+      "modified": "Mon, 14 Dec 2026 09:48:38 GMT"
+    },
+    "https://www.tecnoandroid.it/feed/": {
+      "modified": "Mon, 14 Dec 2026 09:40:00 GMT"
+    },
+    "https://www.tuttoandroid.net/feed/": {
+      "etag": "\"27045150b5ae6a53e3fd0b1ec7e1111d\"",
+      "modified": "Mon, 14 Dec 2026 09:21:26 GMT"
+    }
+  }
+}
