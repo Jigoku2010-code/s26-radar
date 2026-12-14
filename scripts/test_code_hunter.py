@@ -122,7 +122,7 @@ class Feeds(unittest.TestCase):
         self.assertEqual(len(items), 2)
 
         class FakeFetcher:
-            def get(self, url):
+            def get(self, url, conditional=True):
                 return "ok", body
         src = {"id": "t", "name": "Test", "country": "NL", "kind": "rss", "url": "https://example.nl/feed"}
         rep, hits, tips = ch.scan_source(src, FakeFetcher(), print)
@@ -136,7 +136,7 @@ class Feeds(unittest.TestCase):
 
         class FakeFetcher:
             state = {}
-            def get(self, url):
+            def get(self, url, conditional=True):
                 return "ok", body
         src = {"id": "t", "name": "Test", "country": "IT", "kind": "html", "url": "https://example.it/"}
         rep, hits, tips = ch.scan_source(src, FakeFetcher(), print)
