@@ -70,6 +70,7 @@ SOURCES = [
     {"id": "tuttoandroid", "name": "TuttoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tuttoandroid.net/feed/"},
     {"id": "smartworld", "name": "Smartworld", "country": "IT", "kind": "rss", "url": "https://www.smartworld.it/feed"},
     {"id": "tecnoandroid", "name": "TecnoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tecnoandroid.it/feed/"},
+    {"id": "tomshw", "name": "Tom's Hardware Italia", "country": "IT", "kind": "rss", "url": "https://www.tomshw.it/feed"},
     {"id": "hdblog", "name": "HDblog", "country": "IT", "kind": "rss", "url": "https://www.hdblog.it/feed/"},
 ]
 

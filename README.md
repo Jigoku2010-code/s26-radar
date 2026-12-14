@@ -9,7 +9,7 @@ Open it at https://jigoku2010-code.github.io/s26-radar/ once GitHub Pages is on.
 
 ## Code hunter
 
-`scripts/code_hunter.py` looks for Samsung promo codes posted publicly on Dutch and Italian sites (Samsung newsrooms and offer pages, Pepper NL, Android Planet, Androidworld, TuttoAndroid, Smartworld, TecnoAndroid and HDblog). Swiss posts are skipped.
+`scripts/code_hunter.py` looks for Samsung promo codes posted publicly on Dutch and Italian sites (Samsung newsrooms and offer pages, Pepper NL, Android Planet, Androidworld, TuttoAndroid, Smartworld, TecnoAndroid, Tom's Hardware Italia and HDblog). Swiss posts are skipped.
 
 - Runs every 3 hours on GitHub Actions (`.github/workflows/code-hunter.yml`), so requests come from GitHub, not from your own connection. You can also start it by hand under **Actions → Code hunter → Run workflow**.
 - Writes what it finds to `codes.json`, shown under **Codes spotted** on the Promos tab. Each new code also opens a GitHub issue, which sends you a GitHub notification.
