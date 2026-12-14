@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-14T07:30:00+01:00",
+  "lastChecked": "2026-12-14T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -174,12 +174,25 @@
   ],
   "promos": [
     {
+      "title": "Samsung IT Christmas: extra 10% on Galaxy S26 series",
+      "country": "IT",
+      "site": "samsung.com/it",
+      "kind": "code",
+      "code": "GALAXY4U (or TUTTOANDROID4U, not both)",
+      "detail": "Extra 10% on S26 / S26+ / S26 Ultra on Samsung Shop Italy. Final 512GB price not verified yet.",
+      "ends": "2026-12-29",
+      "status": "check",
+      "channel": "public",
+      "who": "Anyone (Italian Samsung shop, delivery in Italy)",
+      "url": "https://www.tomshw.it/offerte/samsung-sconti-di-natale-su-galaxy-tv-ed-elettrodomestici-fino-al-30-extra-con-i-codici"
+    },
+    {
       "title": "Samsung CH: S26 Ultra 512GB CHF 829 with voucher",
       "country": "CH",
       "site": "samsung.com/ch",
       "kind": "code",
       "code": "see preispirat.ch (Gutschein anzeigen)",
-      "detail": "Black or Cobalt Violet 512GB, CHF 989 → CHF 829 (~€885) with a public voucher entered at login. Delivery to Swiss addresses only.",
+      "detail": "Black or Cobalt Violet 512GB, CHF 989 → CHF 829 (~€885) with a public voucher entered at login. Delivery to Swiss addresses only. One commenter reported on 14 Dec that the code didn't work for 512GB Black; others say it works.",
       "ends": "2026-12-24",
       "status": "active",
       "channel": "public",
