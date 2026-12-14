@@ -525,16 +525,24 @@ function boot(D) {
     var grid = document.getElementById("code-grid"), sub = document.getElementById("codes-sub"), tipBox = document.getElementById("tips");
     grid.textContent = ""; tipBox.textContent = "";
     var list = (C.codes || []).filter(function (c) { return c.country === "NL" || c.country === "IT"; })
-      .sort(function (a, b) { return (b.s26Ultra - a.s26Ultra) || (new Date(b.firstSeen) - new Date(a.firstSeen)); });
+      .sort(function (a, b) {
+        return (!!a.expired - !!b.expired) || (!!b.verified - !!a.verified) || (!!b.s26Ultra - !!a.s26Ultra)
+          || ((a.expires || "9999") < (b.expires || "9999") ? -1 : (a.expires || "9999") > (b.expires || "9999") ? 1 : 0)
+          || (new Date(b.firstSeen) - new Date(a.firstSeen));
+      });
+    var TYPE = { checkout: "Checkout code", benefits: "Benefits store", student: "Students only" };
+    var endTxt = function (iso) { var d = new Date(iso + "T23:59:00+01:00"); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
     var okSrc = (C.sources || []).filter(function (s) { return /^ok|unchanged/.test(s.status); }).length;
     document.getElementById("codes-count").textContent = list.length ? "Codes spotted · " + list.length : "Codes spotted";
-    sub.textContent = "Found on public Dutch and Italian sites" + (C.lastRun ? ", last look " + ago(C.lastRun) : "") + " (" + okSrc + " of " + (C.sources || []).length + " sources reachable). Not tested: try them in the Samsung basket yourself. Tap a code to copy it.";
+    sub.textContent = "Dutch and Italian Samsung codes" + (C.lastRun ? ", last look " + ago(C.lastRun) : "") + " (" + okSrc + " of " + (C.sources || []).length + " sources reachable). Checkout codes go in the normal Samsung basket; benefits-store codes only work inside a corporate or partner store you can already log into. Untested unless marked Tested. Tap a code to copy it.";
     if (!list.length) { grid.appendChild(el("div", "empty", "No codes spotted yet. New ones show up here and as a GitHub notification.")); }
     list.forEach(function (cd) {
       var fresh = Date.now() - new Date(cd.firstSeen).getTime() < 2 * 864e5;
-      var c = el("article", "card");
+      var c = el("article", "card" + (cd.expired ? " dim" : ""));
       var tile = el("div", "tile");
-      tile.appendChild(el("span", "pill" + (fresh ? " new" : ""), fresh ? "New" : "Seen " + ago(cd.lastSeen)));
+      var soon = cd.expires && !cd.expired && new Date(cd.expires + "T23:59:00+01:00") - Date.now() < 3 * 864e5;
+      tile.appendChild(el("span", "pill" + (cd.expired ? "" : soon ? " hot" : fresh ? " new" : ""),
+        cd.expired ? "Ended" : cd.expires ? "Ends " + endTxt(cd.expires) : fresh ? "New" : "Seen " + ago(cd.lastSeen)));
       var b = el("button", "code", cd.code); b.type = "button"; b.setAttribute("aria-label", "Copy code " + cd.code);
       var done = el("div", "copied", "");
       b.addEventListener("click", function () {
@@ -542,14 +550,15 @@ function boot(D) {
         if (navigator.clipboard) navigator.clipboard.writeText(cd.code).then(ok, function () { done.textContent = "Copy failed"; });
       });
       tile.appendChild(b); tile.appendChild(done);
-      tile.appendChild(el("div", "country", (FLAG[cd.country] || "") + " " + (COUNTRY[cd.country] || cd.country)));
+      tile.appendChild(el("div", "country", (cd.discount ? cd.discount + " off · " : "") + (FLAG[cd.country] || "") + " " + (COUNTRY[cd.country] || cd.country)));
       c.appendChild(tile);
       var body = el("div", "body");
-      body.appendChild(el("div", "status " + (cd.s26Ultra ? "active" : "check"), cd.s26Ultra ? "Mentions S26 Ultra" : "Samsung code"));
+      var tags = [TYPE[cd.type] || "Checkout code"]; if (cd.verified) tags.push("Tested"); if (cd.s26Ultra) tags.push("S26 Ultra");
+      body.appendChild(el("div", "status " + (cd.verified ? "active" : cd.type === "benefits" ? "check" : cd.s26Ultra ? "active" : "check"), tags.join(" · ")));
       var src = (cd.sources || [])[0] || {};
       body.appendChild(el("h3", "title", src.title || src.name || ""));
       if (cd.context) body.appendChild(el("p", "ctx", "“" + cd.context + "”"));
-      var extra = [src.name, "first seen " + ago(cd.firstSeen)];
+      var extra = [src.name, cd.expires ? (cd.expired ? "ended " : "valid until ") + endTxt(cd.expires) : "end date unknown", "first seen " + ago(cd.firstSeen)];
       if (cd.prices && cd.prices.length) extra.push("prices mentioned: " + cd.prices.map(function (n) { return eur(n); }).join(", "));
       body.appendChild(el("p", "note", extra.filter(Boolean).join(" · ")));
       var row = el("div", "price-row"); row.appendChild(el("span")); row.appendChild(goBtn(src.url, "Open the article on " + (src.name || "the site"))); body.appendChild(row);

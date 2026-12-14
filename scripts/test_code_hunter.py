@@ -66,6 +66,45 @@ class FindCodes(unittest.TestCase):
         self.assertEqual([c["code"] for c in ch.find_json_codes('{"promoCode":"XMAS26","x":1}')], ["XMAS26"])
 
 
+TODAY = datetime(2026, 12, 14, tzinfo=timezone.utc)
+
+
+class Details(unittest.TestCase):
+    def test_expiry(self):
+        e = lambda t: ch.find_expiry(t, TODAY)
+        self.assertEqual(e("Fino alle 9:00 del 29 dicembre 2026 sono attive le offerte"), "2026-12-29")
+        self.assertEqual(e("Actieperiode: 01-07-2026 t.e.m. 21-07-2026. Ontvang 10% voordeel met BTS10."), "2026-07-21")
+        self.assertEqual(e("Il codice sconto può essere utilizzato entro e non oltre il 22 febbraio 2026."), "2026-02-22")
+        self.assertEqual(e("Valida dal 9 dicembre al 22 dicembre 2024"), "2024-12-22")
+        self.assertEqual(e("Valid Through: December 20, 2026"), "2026-12-20")
+        self.assertEqual(e("Kortingscode, loopt af op 31-12-2026"), "2026-12-31")
+        self.assertEqual(e("Tot en met 30 november profiteer je van korting"), "2026-11-30")
+        self.assertIsNone(e("Uitgebracht op 11 maart 2026 voor 1.399 euro"))
+
+    def test_type(self):
+        self.assertEqual(ch.code_type("Inserendo, in fase di acquisto su Samsung Partners Reward, il codice promo FESTIVAL"), "benefits")
+        self.assertEqual(ch.code_type("Koop de kortingscode met 500 ING punten"), "benefits")
+        self.assertEqual(ch.code_type("Accedi a Samsung Student e inserisci il codice TEAM"), "student")
+        self.assertEqual(ch.code_type("Sul Samsung Shop Online usa il codice GALAXY4U"), "checkout")
+
+    def test_discount(self):
+        self.assertEqual(ch.find_discount("Il codice GALAXY4U permette di ottenere il 10% di sconto extra", "GALAXY4U"), "10%")
+        self.assertEqual(ch.find_discount("met de code GALAXYMAY nog eens 50 euro korting", "GALAXYMAY"), "€50")
+
+    def test_full_hit_has_details(self):
+        h = ch.find_codes("Samsung Galaxy S26 Ultra", "Inserendo il codice NATALE15 ottieni il 15% di sconto su Galaxy S26 Ultra, fino al 31 dicembre 2026.", TODAY)[0]
+        self.assertEqual((h["code"], h["discount"], h["expires"], h["type"]), ("NATALE15", "15%", "2026-12-31", "checkout"))
+
+    def test_crawl_links(self):
+        src = {"crawl": "/nl/offer/", "url": "https://www.samsung.com/nl/offer/"}
+        raw = ('<a href="/nl/offer/holiday/">x</a><a href="https://www.samsung.com/nl/offer/">self</a>'
+               '<a href="//images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/26-300_NL.pdf">t&c</a>'
+               '<a href="/nl/smartphones/">no</a><a href="https://evil.example/x.pdf">no</a>')
+        self.assertEqual(ch.crawl_links(src, raw), [
+            "https://images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/26-300_NL.pdf",
+            "https://www.samsung.com/nl/offer/holiday/"])
+
+
 class Feeds(unittest.TestCase):
     RSS = b"""<?xml version="1.0"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
     <item><title>Samsung Galaxy S26 Ultra: nieuwe actie</title><link>https://example.nl/a</link>
@@ -90,6 +129,27 @@ class Feeds(unittest.TestCase):
         self.assertEqual([h["code"] for h in hits], ["WINTER26"])  # OLDCODE1 is too old
         self.assertTrue(hits[0]["s26"])
         self.assertEqual(len(tips), 1)
+
+    def test_expired_codes_skipped(self):
+        body = (b'<html><title>Samsung Galaxy offerte</title><p>Samsung: codice sconto LOVE10 valido dal 9 febbraio 2026 '
+                b'al 22 febbraio 2026 su Galaxy S26.</p><p>Samsung: usa il codice NATALE15, fino al 31 dicembre 2099.</p></html>')
+
+        class FakeFetcher:
+            state = {}
+            def get(self, url):
+                return "ok", body
+        src = {"id": "t", "name": "Test", "country": "IT", "kind": "html", "url": "https://example.it/"}
+        rep, hits, tips = ch.scan_source(src, FakeFetcher(), print)
+        self.assertEqual([h["code"] for h in hits], ["NATALE15"])
+
+    def test_known_codes(self):
+        doc = {"codes": [], "tips": []}
+        now = ch.now().isoformat()
+        ch.apply_known(doc, now)
+        ch.merge(doc, [], [], now)
+        codes = {c["code"]: c for c in doc["codes"]}
+        self.assertEqual(codes["XMAS"]["type"], "benefits")
+        self.assertTrue(codes["XMAS"]["verified"])
 
     def test_merge(self):
         doc = {"codes": [], "tips": []}
