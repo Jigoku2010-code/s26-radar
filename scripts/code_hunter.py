@@ -427,14 +427,14 @@ class Fetcher:
         rp = self.robots[host]
         return bool(rp) and rp.can_fetch(USER_AGENT, url)
 
-    def get(self, url: str) -> tuple[str, bytes | None]:
+    def get(self, url: str, conditional: bool = True) -> tuple[str, bytes | None]:
         """Returns (status_word, body). status_word: ok / unchanged / blocked-robots / cooldown / http-NNN / error."""
         host = urllib.parse.urlsplit(url).netloc
         if self.cooling(host):
             return "cooldown", None
         if not self.allowed(url):
             return ("blocked-robots" if self.robots.get(host) else "robots-unavailable"), None
-        cache = self.state.setdefault("http", {}).get(url, {})
+        cache = self.state.setdefault("http", {}).get(url, {}) if conditional else {}
         headers = {}
         if cache.get("etag"):
             headers["If-None-Match"] = cache["etag"]
@@ -513,7 +513,8 @@ def extract_items(src: dict, url: str, body: bytes, title_fallback: str) -> list
 
 def scan_source(src: dict, fetcher: Fetcher, log) -> tuple[dict, list[dict], list[dict]]:
     """Returns (source_status, hits, tips)."""
-    status, body = fetcher.get(src["url"])
+    # Crawled pages are always fetched in full: an "unchanged" answer would leave no links to follow.
+    status, body = fetcher.get(src["url"], conditional=not src.get("crawl"))
     report = {"id": src["id"], "name": src["name"], "country": src["country"] or "NL/IT", "status": status, "items": 0}
     hits, tips = [], []
     if body is None:
