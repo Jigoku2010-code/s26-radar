@@ -45,7 +45,7 @@ MAX_ITEM_AGE_DAYS = 30      # ignore feed items older than this
 KEEP_CODE_DAYS = 45         # drop a code this long after it was last seen
 HOST_COOLDOWN_HOURS = 24    # after a 403/429/503
 DELAY_RANGE = (5.0, 9.0)    # seconds between requests to the same host
-TIMEOUT = 20
+TIMEOUT = 30
 MAX_BYTES = 3_000_000
 
 GN = "https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={gl}:{hl}"
@@ -63,7 +63,7 @@ SOURCES = [
     {"id": "samsung-it-offers", "name": "Samsung.com IT offerte", "country": "IT", "kind": "html", "url": "https://www.samsung.com/it/offer/"},
     # Dutch deal community and tech sites
     {"id": "pepper-nl-hot", "name": "Pepper NL (hot)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/hot"},
-    {"id": "pepper-nl-all", "name": "Pepper NL (new)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/alle"},
+    {"id": "pepper-nl-all", "name": "Pepper NL (new)", "country": "NL", "kind": "rss", "url": "https://nl.pepper.com/rss/nieuw"},
     {"id": "androidplanet", "name": "Android Planet", "country": "NL", "kind": "rss", "url": "https://www.androidplanet.nl/feed/"},
     {"id": "androidworld", "name": "Androidworld", "country": "NL", "kind": "rss", "url": "https://androidworld.nl/feed/"},
     # Italian tech sites (they often get their own Samsung Shop codes)
@@ -71,11 +71,6 @@ SOURCES = [
     {"id": "smartworld", "name": "Smartworld", "country": "IT", "kind": "rss", "url": "https://www.smartworld.it/feed"},
     {"id": "tecnoandroid", "name": "TecnoAndroid", "country": "IT", "kind": "rss", "url": "https://www.tecnoandroid.it/feed/"},
     {"id": "hdblog", "name": "HDblog", "country": "IT", "kind": "rss", "url": "https://www.hdblog.it/feed/"},
-    # International, kept only when the post is about NL or IT
-    {"id": "sammobile", "name": "SamMobile", "country": None, "kind": "rss", "url": "https://www.sammobile.com/feed/"},
-    # Google News searches
-    {"id": "gnews-nl", "name": "Google News NL", "country": "NL", "kind": "rss", "url": gnews('Samsung Galaxy kortingscode OR actiecode', "NL")},
-    {"id": "gnews-it", "name": "Google News IT", "country": "IT", "kind": "rss", "url": gnews('Samsung Galaxy "codice sconto" OR coupon', "IT")},
 ]
 
 # --------------------------------------------------------------------------
