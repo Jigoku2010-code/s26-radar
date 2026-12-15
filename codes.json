@@ -1,10 +1,31 @@
 {
   "codes": [
     {
+      "code": "MONALWAYS5",
+      "country": "NL",
+      "firstSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "Combineer met 5% Shop App voordeel4 op je eerste aankoop met code: MONALWAYS5",
+      "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "Monitor aanbiedingen: Gaming & smart aanbiedingen | Samsung NL",
+          "url": "https://www.samsung.com/nl/offer/computing/",
+          "published": null
+        }
+      ],
+      "type": "checkout",
+      "discount": "5%",
+      "expires": null,
+      "expired": false
+    },
+    {
       "code": "BF20",
       "country": "NL",
       "firstSeen": "2026-12-14T10:53:42+00:00",
-      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "lastSeen": "2026-12-15T07:59:58+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "…ons portaal bij onze partner Trade-In hoeveel je voor jouw huidige telefoon krijgt. Gebruik de code BF20 voor € 20 extra inruilwaarde.",
@@ -34,7 +55,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "lastSeen": "2026-12-15T07:59:58+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -57,7 +78,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "lastSeen": "2026-12-15T07:59:58+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -80,7 +101,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "lastSeen": "2026-12-15T07:59:58+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -94,7 +115,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-14T10:53:42+00:00",
+      "lastSeen": "2026-12-15T07:59:58+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -115,7 +136,7 @@
     }
   ],
   "tips": [],
-  "lastRun": "2026-12-14T10:53:42+00:00",
+  "lastRun": "2026-12-15T07:59:58+00:00",
   "countries": [
     "NL",
     "IT"
@@ -153,8 +174,8 @@
       "id": "mondomobileweb",
       "name": "MondoMobileWeb",
       "country": "IT",
-      "status": "robots-unavailable",
-      "items": 0
+      "status": "ok",
+      "items": 15
     },
     {
       "id": "pepper-nl-hot",
@@ -174,15 +195,15 @@
       "id": "samsung-it-newsroom",
       "name": "Samsung Newsroom Italia",
       "country": "IT",
-      "status": "ok",
-      "items": 10
+      "status": "robots-unavailable",
+      "items": 0
     },
     {
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "ok",
-      "items": 10
+      "status": "robots-unavailable",
+      "items": 0
     },
     {
       "id": "samsung-it-offers",
@@ -196,8 +217,9 @@
       "id": "samsung-nl-offers",
       "name": "Samsung.com NL offers",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 13,
+      "crawled": "12 of 13 linked pages this run"
     },
     {
       "id": "smartphonology",
