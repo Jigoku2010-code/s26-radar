@@ -4,7 +4,7 @@
       "code": "MONALWAYS5",
       "country": "NL",
       "firstSeen": "2026-12-15T07:59:58+00:00",
-      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-16T04:52:31+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "Combineer met 5% Shop App voordeel4 op je eerste aankoop met code: MONALWAYS5",
@@ -25,7 +25,7 @@
       "code": "BF20",
       "country": "NL",
       "firstSeen": "2026-12-14T10:53:42+00:00",
-      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-16T04:52:31+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "…ons portaal bij onze partner Trade-In hoeveel je voor jouw huidige telefoon krijgt. Gebruik de code BF20 voor € 20 extra inruilwaarde.",
@@ -55,7 +55,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-16T04:52:31+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -78,7 +78,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-16T04:52:31+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -101,7 +101,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-16T04:52:31+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -115,11 +115,17 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-15T07:59:58+00:00",
+      "lastSeen": "2026-12-16T04:52:31+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
       "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "De nieuwste TV & Soundbar aanbiedingen  | Samsung NL",
+          "url": "https://www.samsung.com/nl/offer/tvs-and-soundbars/",
+          "published": null
+        },
         {
           "name": "Samsung.com NL offers",
           "title": "De Samsung-deals en aanbieding voor je beste shopervaring | Samsung Nederland",
@@ -136,7 +142,7 @@
     }
   ],
   "tips": [],
-  "lastRun": "2026-12-15T07:59:58+00:00",
+  "lastRun": "2026-12-16T04:52:31+00:00",
   "countries": [
     "NL",
     "IT"
@@ -218,8 +224,8 @@
       "name": "Samsung.com NL offers",
       "country": "NL",
       "status": "ok",
-      "items": 13,
-      "crawled": "12 of 13 linked pages this run"
+      "items": 6,
+      "crawled": "5 of 13 linked pages this run"
     },
     {
       "id": "smartphonology",

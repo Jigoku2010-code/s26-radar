@@ -3,13 +3,13 @@
     "www.sammobile.com": "2026-12-15T09:49:41.440488+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 24,
-    "samsung-nl-offers": 12
+    "samsung-it-offers": 23,
+    "samsung-nl-offers": 24
   },
   "http": {
     "https://androidworld.nl/feed/": {
-      "etag": "\"7c5ca992e22010cae784faa988f64bbc\"",
-      "modified": "Tue, 15 Dec 2026 07:44:23 GMT"
+      "etag": "\"1173c309072a55f062529470f22f6cc3\"",
+      "modified": "Tue, 15 Dec 2026 19:03:00 GMT"
     },
     "https://images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/26-255_NL_Actievoorwaarden_Base_S10_FE_S12_Book_Cover_FOC_W49_W53_V2.pdf": {
       "etag": "\"540b2516d57b76db13b6da22ff24a614:1794926469.507009\"",
@@ -50,118 +50,122 @@
     "https://nl.pepper.com/rss/hot": {},
     "https://nl.pepper.com/rss/nieuw": {},
     "https://www.androidplanet.nl/feed/": {
-      "etag": "\"efe9ccfe01e6ed612109add9c49b5398\"",
-      "modified": "Tue, 15 Dec 2026 07:52:56 GMT"
+      "etag": "\"ff9197ab43a56e102b862b59f2969d10\"",
+      "modified": "Tue, 15 Dec 2026 18:24:00 GMT"
     },
     "https://www.galaxyclub.nl/feed/": {
-      "modified": "Tue, 15 Dec 2026 07:05:18 GMT"
+      "modified": "Tue, 15 Dec 2026 14:36:41 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "38c842de1907cf3f3f804bb56f1e47c2",
-      "modified": "Tue, 15 Dec 2026 08:03:31 GMT"
+      "etag": "65f7a84c752615e135eb5127a85fb3dd",
+      "modified": "Wed, 16 Dec 2026 04:52:38 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
-      "etag": "W/\"58b6519727c6ab4c1d80ea48f13b65a3-gzip\"",
-      "modified": "Tue, 15 Dec 2026 07:19:53 GMT"
+      "etag": "W/\"cbfe60b264fbf0e92f7a85ea397a9bc6-gzip\"",
+      "modified": "Tue, 15 Dec 2026 19:11:44 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"dc64b-662a6f8da24f8\"",
-      "modified": "Tue, 15 Dec 2026 07:18:59 GMT"
+      "etag": "W/\"dddda-662b5d408cc88\"",
+      "modified": "Wed, 16 Dec 2026 01:02:26 GMT"
     },
     "https://www.samsung.com/it/offer/holiday/": {
-      "etag": "W/\"79c34-662a6ef41efe8\"",
-      "modified": "Tue, 15 Dec 2026 07:16:18 GMT"
+      "etag": "W/\"79c34-662ac5362f0d0\"",
+      "modified": "Tue, 15 Dec 2026 13:42:13 GMT"
     },
     "https://www.samsung.com/it/offer/piu-acquisti-piu-risparmi/": {
-      "etag": "W/\"833f6-662a71b568760\"",
-      "modified": "Tue, 15 Dec 2026 07:28:37 GMT"
+      "etag": "W/\"833f6-662ac7f86e9c8\"",
+      "modified": "Tue, 15 Dec 2026 13:54:33 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-care-plus/": {
-      "etag": "W/\"a2c9f-662a6fd4e9de8\"",
-      "modified": "Tue, 15 Dec 2026 07:20:14 GMT"
+      "etag": "W/\"a2ca6-662ac583c4de0\"",
+      "modified": "Tue, 15 Dec 2026 13:43:34 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-club/": {
-      "etag": "W/\"71fcb-662a756a9b940\"",
-      "modified": "Tue, 15 Dec 2026 07:45:13 GMT"
+      "etag": "W/\"71fcb-662ae133cef40\"",
+      "modified": "Tue, 15 Dec 2026 15:47:26 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-giftcard/": {
-      "etag": "W/\"804b6-662a6ef0b3048\"",
-      "modified": "Tue, 15 Dec 2026 07:16:14 GMT"
+      "etag": "W/\"803b2-662ac60044f00\"",
+      "modified": "Tue, 15 Dec 2026 13:45:45 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-elettrodomestici/": {
-      "etag": "W/\"811b4-662a6f4793408\"",
-      "modified": "Tue, 15 Dec 2026 07:17:45 GMT"
+      "etag": "W/\"811b4-662ac75f69840\"",
+      "modified": "Tue, 15 Dec 2026 13:51:53 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-informatica/": {
-      "etag": "W/\"809f1-662a6fb5e10b8\"",
-      "modified": "Tue, 15 Dec 2026 07:19:41 GMT"
+      "etag": "W/\"809f1-662ac5f01ea90\"",
+      "modified": "Tue, 15 Dec 2026 13:45:28 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-mobile/": {
-      "etag": "W/\"894f6-662a6f0c78260\"",
-      "modified": "Tue, 15 Dec 2026 07:16:43 GMT"
+      "etag": "W/\"895f9-662ac5a245f30\"",
+      "modified": "Tue, 15 Dec 2026 13:44:06 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-tv-soundbar/": {
-      "etag": "W/\"84762-662a70c0c0230\"",
-      "modified": "Tue, 15 Dec 2026 07:24:21 GMT"
+      "etag": "W/\"84762-662aca260c5e0\"",
+      "modified": "Tue, 15 Dec 2026 14:04:18 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-promozioni/": {
-      "etag": "W/\"7865a-662a6f30197c8\"",
-      "modified": "Tue, 15 Dec 2026 07:17:21 GMT"
+      "etag": "W/\"7855a-662ac46d32a88\"",
+      "modified": "Tue, 15 Dec 2026 13:38:42 GMT"
     },
     "https://www.samsung.com/it/offer/servizi-e-vantaggi-tv/": {
       "etag": "W/\"7ee88-662a73a92b6d0\"",
       "modified": "Tue, 15 Dec 2026 07:37:22 GMT"
     },
     "https://www.samsung.com/it/offer/trade-in/": {
-      "etag": "W/\"75dcc-66260ae5db070\"",
-      "modified": "Fri, 11 Dec 2026 19:27:22 GMT"
+      "etag": "W/\"75d42-662ac707d78c0\"",
+      "modified": "Tue, 15 Dec 2026 13:50:21 GMT"
     },
     "https://www.samsung.com/it/offer/trade-up/": {
-      "etag": "W/\"8a485-662a7175b1ab8\"",
-      "modified": "Tue, 15 Dec 2026 07:27:31 GMT"
+      "etag": "W/\"8a485-662ac640d4868\"",
+      "modified": "Tue, 15 Dec 2026 13:46:52 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"de7f9-662a6ff66d370\"",
-      "modified": "Tue, 15 Dec 2026 07:20:49 GMT"
+      "etag": "W/\"e021e-662b90e6108c0\"",
+      "modified": "Wed, 16 Dec 2026 04:53:29 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
-      "etag": "W/\"908e0-662a701af0a08\"",
-      "modified": "Tue, 15 Dec 2026 07:21:27 GMT"
+      "etag": "W/\"908e0-662a96396e360\"",
+      "modified": "Tue, 15 Dec 2026 10:12:00 GMT"
     },
     "https://www.samsung.com/nl/offer/holiday/": {
-      "etag": "W/\"98012-662a701726a80\"",
-      "modified": "Tue, 15 Dec 2026 07:21:23 GMT"
+      "etag": "W/\"98011-662a95cb95d98\"",
+      "modified": "Tue, 15 Dec 2026 10:10:04 GMT"
     },
     "https://www.samsung.com/nl/offer/home-appliances/": {
-      "etag": "W/\"927e8-662a6fb3460d8\"",
-      "modified": "Tue, 15 Dec 2026 07:19:38 GMT"
+      "etag": "W/\"927e8-662a95eb1d620\"",
+      "modified": "Tue, 15 Dec 2026 10:10:37 GMT"
     },
     "https://www.samsung.com/nl/offer/mobile/": {
-      "etag": "W/\"88074-662a6ff2fa670\"",
-      "modified": "Tue, 15 Dec 2026 07:20:45 GMT"
+      "etag": "W/\"88074-662a95e9bf0a8\"",
+      "modified": "Tue, 15 Dec 2026 10:10:36 GMT"
     },
     "https://www.samsung.com/nl/offer/samsung-care-plus/": {
       "etag": "W/\"9a8ba-662a6fbe32ed8\"",
       "modified": "Tue, 15 Dec 2026 07:19:50 GMT"
     },
+    "https://www.samsung.com/nl/offer/tvs-and-soundbars/": {
+      "etag": "W/\"94b54-662a961593030\"",
+      "modified": "Tue, 15 Dec 2026 10:11:22 GMT"
+    },
     "https://www.smartphonology.it/feed/": {
-      "etag": "\"f17df86a5810062e63dc04a4d80737b1\""
+      "etag": "\"dc2e9b1ec803f9cbaf508f59e4b47e8e\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Tue, 15 Dec 2026 05:59:52 GMT"
+      "modified": "Wed, 16 Dec 2026 04:15:33 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Tue, 15 Dec 2026 07:40:00 GMT"
+      "modified": "Tue, 15 Dec 2026 20:45:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Tue, 15 Dec 2026 08:04:06 GMT"
+      "modified": "Wed, 16 Dec 2026 04:55:42 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
-      "etag": "\"55c36c7d6c559f571af7c1b970967bb3\"",
-      "modified": "Tue, 15 Dec 2026 07:05:38 GMT"
+      "etag": "\"7710607666cfc3da0ef6341c0574567a\"",
+      "modified": "Tue, 15 Dec 2026 19:16:05 GMT"
     },
     "https://www.xiaomitoday.it/feed/": {
-      "modified": "Tue, 15 Dec 2026 08:03:50 GMT"
+      "modified": "Tue, 15 Dec 2026 18:00:00 GMT"
     }
   }
 }
