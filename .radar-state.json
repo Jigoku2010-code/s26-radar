@@ -3,13 +3,13 @@
     "www.sammobile.com": "2026-12-15T09:49:41.440488+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 19,
-    "samsung-nl-offers": 20
+    "samsung-it-offers": 18,
+    "samsung-nl-offers": 19
   },
   "http": {
     "https://androidworld.nl/feed/": {
-      "etag": "\"57dbd2b122c696395862e1b36c459fa3\"",
-      "modified": "Thu, 17 Dec 2026 15:59:00 GMT"
+      "etag": "\"7c1d18550a1792e566de749ff5138b03\"",
+      "modified": "Thu, 17 Dec 2026 19:26:00 GMT"
     },
     "https://images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/26-255_NL_Actievoorwaarden_Base_S10_FE_S12_Book_Cover_FOC_W49_W53_V2.pdf": {
       "etag": "\"540b2516d57b76db13b6da22ff24a614:1794926469.507009\"",
@@ -50,23 +50,23 @@
     "https://nl.pepper.com/rss/hot": {},
     "https://nl.pepper.com/rss/nieuw": {},
     "https://www.androidplanet.nl/feed/": {
-      "etag": "\"f70be6f6520faebcef6800645df0633d\"",
-      "modified": "Thu, 17 Dec 2026 16:16:00 GMT"
+      "etag": "\"f71659cb844e4f0d57367e45070ccf54\"",
+      "modified": "Thu, 17 Dec 2026 18:24:00 GMT"
     },
     "https://www.galaxyclub.nl/feed/": {
-      "modified": "Thu, 17 Dec 2026 15:42:54 GMT"
+      "modified": "Thu, 17 Dec 2026 19:07:21 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "0e001d90ec670fde9bbe261645bdbf5d",
-      "modified": "Thu, 17 Dec 2026 17:02:07 GMT"
+      "etag": "fc20e6a70e42cf66e9d6cb4504d486df",
+      "modified": "Thu, 17 Dec 2026 23:09:32 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
-      "etag": "W/\"5efb137f9638ae7d6a85f4b84647049f-gzip\"",
-      "modified": "Thu, 17 Dec 2026 16:24:28 GMT"
+      "etag": "W/\"934af0a7fe8bde19ddd1f95890c219f1-gzip\"",
+      "modified": "Thu, 17 Dec 2026 23:10:12 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddd58-662d4faa3e610\"",
-      "modified": "Thu, 17 Dec 2026 14:12:17 GMT"
+      "etag": "W/\"ddefe-662db189d68e8\"",
+      "modified": "Thu, 17 Dec 2026 21:30:10 GMT"
     },
     "https://www.samsung.com/it/offer/holiday/": {},
     "https://www.samsung.com/it/offer/piu-acquisti-piu-risparmi/": {
@@ -90,8 +90,8 @@
       "modified": "Thu, 17 Dec 2026 16:36:49 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-informatica/": {
-      "etag": "W/\"809f1-662c3c5b456f8\"",
-      "modified": "Wed, 16 Dec 2026 17:40:35 GMT"
+      "etag": "W/\"809f1-662d5cd4e70d0\"",
+      "modified": "Thu, 17 Dec 2026 15:11:12 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-mobile/": {
       "etag": "W/\"894f6-662d57f0aa8a8\"",
@@ -118,8 +118,8 @@
       "modified": "Thu, 17 Dec 2026 15:29:47 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e0212-662d5610db7c8\"",
-      "modified": "Thu, 17 Dec 2026 14:40:56 GMT"
+      "etag": "W/\"e010f-662db86531298\"",
+      "modified": "Thu, 17 Dec 2026 22:00:51 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
       "etag": "W/\"908e0-662a96396e360\"",
@@ -146,24 +146,23 @@
       "modified": "Tue, 15 Dec 2026 10:11:22 GMT"
     },
     "https://www.smartphonology.it/feed/": {
-      "etag": "\"fa7c612ee893ae7b5834865d919683cc\"",
-      "modified": "Thu, 17 Dec 2026 16:47:00 GMT"
+      "etag": "\"f5dd4e7a9d7d5623b3b18871dda582d7\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Thu, 17 Dec 2026 16:32:31 GMT"
+      "modified": "Thu, 17 Dec 2026 21:59:12 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Thu, 17 Dec 2026 17:00:00 GMT"
+      "modified": "Thu, 17 Dec 2026 21:00:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Thu, 17 Dec 2026 16:58:27 GMT"
+      "modified": "Thu, 17 Dec 2026 23:11:48 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
-      "etag": "\"b4b3db2fc338d44138c64d916847152a\"",
-      "modified": "Thu, 17 Dec 2026 17:00:29 GMT"
+      "etag": "\"224cd8bf99fb3cbc7a98832e094eef6f\"",
+      "modified": "Thu, 17 Dec 2026 23:05:07 GMT"
     },
     "https://www.xiaomitoday.it/feed/": {
-      "modified": "Thu, 17 Dec 2026 16:53:37 GMT"
+      "modified": "Thu, 17 Dec 2026 19:15:24 GMT"
     }
   }
 }
