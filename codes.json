@@ -55,7 +55,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-17T01:07:22+00:00",
+      "lastSeen": "2026-12-17T07:48:12+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -78,7 +78,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-17T01:07:22+00:00",
+      "lastSeen": "2026-12-17T07:48:12+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -101,7 +101,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-17T01:07:22+00:00",
+      "lastSeen": "2026-12-17T07:48:12+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -115,7 +115,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-17T01:07:22+00:00",
+      "lastSeen": "2026-12-17T07:48:12+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -142,7 +142,7 @@
     }
   ],
   "tips": [],
-  "lastRun": "2026-12-17T01:07:22+00:00",
+  "lastRun": "2026-12-17T07:48:12+00:00",
   "countries": [
     "NL",
     "IT"
@@ -152,8 +152,8 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "androidworld",
@@ -166,8 +166,8 @@
       "id": "galaxyclub",
       "name": "Galaxyclub",
       "country": "NL",
-      "status": "ok",
-      "items": 10
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "hdblog",
@@ -216,8 +216,8 @@
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 10,
-      "crawled": "9 of 13 linked pages this run"
+      "items": 2,
+      "crawled": "1 of 13 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
