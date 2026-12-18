@@ -25,7 +25,7 @@
       "code": "MONALWAYS5",
       "country": "NL",
       "firstSeen": "2026-12-15T07:59:58+00:00",
-      "lastSeen": "2026-12-16T04:52:31+00:00",
+      "lastSeen": "2026-12-18T07:16:29+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "Combineer met 5% Shop App voordeel4 op je eerste aankoop met code: MONALWAYS5",
@@ -76,7 +76,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-17T23:07:16+00:00",
+      "lastSeen": "2026-12-18T07:16:29+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -99,7 +99,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-17T23:07:16+00:00",
+      "lastSeen": "2026-12-18T07:16:29+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -122,7 +122,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-17T23:07:16+00:00",
+      "lastSeen": "2026-12-18T07:16:29+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -136,7 +136,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-17T23:07:16+00:00",
+      "lastSeen": "2026-12-18T07:16:29+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -163,7 +163,7 @@
     }
   ],
   "tips": [],
-  "lastRun": "2026-12-17T23:07:16+00:00",
+  "lastRun": "2026-12-18T07:16:29+00:00",
   "countries": [
     "NL",
     "IT"
@@ -173,8 +173,8 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "androidworld",
@@ -187,8 +187,8 @@
       "id": "galaxyclub",
       "name": "Galaxyclub",
       "country": "NL",
-      "status": "ok",
-      "items": 10
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "hdblog",
@@ -237,23 +237,23 @@
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 3,
-      "crawled": "2 of 13 linked pages this run"
+      "items": 13,
+      "crawled": "12 of 13 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
       "name": "Samsung.com NL offers",
       "country": "NL",
       "status": "ok",
-      "items": 1,
-      "crawled": "0 of 13 linked pages this run"
+      "items": 7,
+      "crawled": "6 of 13 linked pages this run"
     },
     {
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "ok",
-      "items": 10
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "smartworld",
