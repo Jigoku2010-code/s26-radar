@@ -76,7 +76,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-19T01:43:13+00:00",
+      "lastSeen": "2026-12-19T07:00:56+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -99,7 +99,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-19T01:43:13+00:00",
+      "lastSeen": "2026-12-19T07:00:56+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -122,7 +122,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-19T01:43:13+00:00",
+      "lastSeen": "2026-12-19T07:00:56+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -136,7 +136,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-19T01:43:13+00:00",
+      "lastSeen": "2026-12-19T07:00:56+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -163,7 +163,7 @@
     }
   ],
   "tips": [],
-  "lastRun": "2026-12-19T01:43:13+00:00",
+  "lastRun": "2026-12-19T07:00:56+00:00",
   "countries": [
     "NL",
     "IT"
@@ -201,8 +201,8 @@
       "id": "mondomobileweb",
       "name": "MondoMobileWeb",
       "country": "IT",
-      "status": "ok",
-      "items": 15
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "pepper-nl-hot",
@@ -222,38 +222,36 @@
       "id": "samsung-it-newsroom",
       "name": "Samsung Newsroom Italia",
       "country": "IT",
-      "status": "robots-unavailable",
+      "status": "http-403 (pausing this site for 24 h)",
       "items": 0
     },
     {
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "robots-unavailable",
+      "status": "cooldown",
       "items": 0
     },
     {
       "id": "samsung-it-offers",
       "name": "Samsung.com IT offerte",
       "country": "IT",
-      "status": "ok",
-      "items": 7,
-      "crawled": "6 of 13 linked pages this run"
+      "status": "cooldown",
+      "items": 0
     },
     {
       "id": "samsung-nl-offers",
       "name": "Samsung.com NL offers",
       "country": "NL",
-      "status": "ok",
-      "items": 3,
-      "crawled": "2 of 13 linked pages this run"
+      "status": "http-403 (pausing this site for 24 h)",
+      "items": 0
     },
     {
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "ok",
-      "items": 10
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "smartworld",
@@ -266,8 +264,8 @@
       "id": "tecnoandroid",
       "name": "TecnoAndroid",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 20
     },
     {
       "id": "tomshw",
@@ -280,8 +278,8 @@
       "id": "tuttoandroid",
       "name": "TuttoAndroid",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 12
     },
     {
       "id": "xiaomitoday",
