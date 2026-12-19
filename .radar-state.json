@@ -52,19 +52,19 @@
     "https://nl.pepper.com/rss/hot": {},
     "https://nl.pepper.com/rss/nieuw": {},
     "https://www.androidplanet.nl/feed/": {
-      "etag": "\"d83ee27e29f868a0c4066468c524bb4d\"",
-      "modified": "Sat, 19 Dec 2026 12:03:00 GMT"
+      "etag": "\"efe8b39cb360e25545bfda961b42a408\"",
+      "modified": "Sat, 19 Dec 2026 15:03:00 GMT"
     },
     "https://www.galaxyclub.nl/feed/": {
       "modified": "Fri, 18 Dec 2026 14:19:08 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "17be1eebeb168aa2cedf270525c2c3b0",
-      "modified": "Sat, 19 Dec 2026 13:38:03 GMT"
+      "etag": "c3cc1d0f0dfe0d416094786a449f0b6c",
+      "modified": "Sat, 19 Dec 2026 17:56:58 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
-      "etag": "W/\"14c273439a1d6d6072b92be3eaa929ed-gzip\"",
-      "modified": "Fri, 18 Dec 2026 21:03:56 GMT"
+      "etag": "W/\"2b3a3aec192174d3f18489d0fadbf8fd-gzip\"",
+      "modified": "Sat, 19 Dec 2026 13:16:03 GMT"
     },
     "https://www.samsung.com/it/offer/": {
       "etag": "W/\"dda72-662f0304014b8\"",
@@ -144,20 +144,24 @@
       "etag": "W/\"94a52-662e7c7618380\"",
       "modified": "Fri, 18 Dec 2026 12:38:02 GMT"
     },
-    "https://www.smartphonology.it/feed/": {},
+    "https://www.smartphonology.it/feed/": {
+      "etag": "\"9b730a3cf364c9a3054fa111370d12c3\""
+    },
     "https://www.smartworld.it/feed": {
-      "modified": "Sat, 19 Dec 2026 11:15:16 GMT"
+      "modified": "Sat, 19 Dec 2026 15:10:08 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Sat, 19 Dec 2026 13:35:00 GMT"
+      "modified": "Sat, 19 Dec 2026 17:50:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Sat, 19 Dec 2026 13:39:07 GMT"
+      "modified": "Sat, 19 Dec 2026 17:57:12 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
-      "etag": "\"eff8b083807e8b319ad602cef4032725\"",
-      "modified": "Sat, 19 Dec 2026 12:34:19 GMT"
+      "etag": "\"dbbcb83012c644fb9a4cd8f8a0513671\"",
+      "modified": "Sat, 19 Dec 2026 16:15:26 GMT"
     },
-    "https://www.xiaomitoday.it/feed/": {}
+    "https://www.xiaomitoday.it/feed/": {
+      "modified": "Sat, 19 Dec 2026 17:40:00 GMT"
+    }
   }
 }
