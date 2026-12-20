@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-19T13:00:00+01:00",
+  "lastChecked": "2026-12-20T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -675,6 +675,11 @@
       "date": "2026-12-19",
       "best512": 885,
       "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
+    },
+    {
+      "date": "2026-12-20",
+      "best512": 885,
+      "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
     }
   ],
   "dates": [
@@ -712,7 +717,8 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-20"
   ],
   "checkTimes": [
     "07:30",
