@@ -59,8 +59,8 @@
       "modified": "Fri, 18 Dec 2026 14:19:08 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "1644421d46d52f8f5328c8c26c203f20",
-      "modified": "Sat, 19 Dec 2026 22:36:02 GMT"
+      "etag": "19bfafce0cefa0deee293562b388d8ff",
+      "modified": "Sun, 20 Dec 2026 01:30:05 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
       "etag": "W/\"4a31d989b240580f93ee84cd96ad04f9-gzip\"",
@@ -144,24 +144,20 @@
       "etag": "W/\"94a52-662e7c7618380\"",
       "modified": "Fri, 18 Dec 2026 12:38:02 GMT"
     },
-    "https://www.smartphonology.it/feed/": {
-      "etag": "\"9b730a3cf364c9a3054fa111370d12c3\""
-    },
+    "https://www.smartphonology.it/feed/": {},
     "https://www.smartworld.it/feed": {
-      "modified": "Sat, 19 Dec 2026 19:15:30 GMT"
+      "modified": "Sun, 20 Dec 2026 01:09:49 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Sat, 19 Dec 2026 21:00:00 GMT"
+      "modified": "Sat, 19 Dec 2026 22:38:57 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Sat, 19 Dec 2026 22:36:21 GMT"
+      "modified": "Sun, 20 Dec 2026 01:29:01 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
       "etag": "\"e0fe9228354676f1972c55a2c7d32e0d\"",
       "modified": "Sat, 19 Dec 2026 19:15:45 GMT"
     },
-    "https://www.xiaomitoday.it/feed/": {
-      "modified": "Sat, 19 Dec 2026 21:48:18 GMT"
-    }
+    "https://www.xiaomitoday.it/feed/": {}
   }
 }
