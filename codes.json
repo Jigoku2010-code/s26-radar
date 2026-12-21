@@ -4,7 +4,7 @@
       "code": "FD15",
       "country": "NL",
       "firstSeen": "2026-12-17T16:58:00+00:00",
-      "lastSeen": "2026-12-21T07:56:38+00:00",
+      "lastSeen": "2026-12-21T19:58:04+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "…kopen, maar niet direct een andere aanschaffen. Bovendien kun je momenteel gebruikmaken van de code FD15 voor extra inruilwaarde rond de feestdagen.",
@@ -76,7 +76,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-21T07:56:38+00:00",
+      "lastSeen": "2026-12-21T19:58:04+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -99,7 +99,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-21T07:56:38+00:00",
+      "lastSeen": "2026-12-21T19:58:04+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -122,7 +122,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-21T07:56:38+00:00",
+      "lastSeen": "2026-12-21T19:58:04+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -136,7 +136,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-21T07:56:38+00:00",
+      "lastSeen": "2026-12-21T19:58:04+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -172,7 +172,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-21T07:56:38+00:00",
+  "lastRun": "2026-12-21T19:58:04+00:00",
   "countries": [
     "NL",
     "IT"
@@ -182,8 +182,8 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 50
     },
     {
       "id": "androidworld",
@@ -210,8 +210,8 @@
       "id": "mondomobileweb",
       "name": "MondoMobileWeb",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 15
     },
     {
       "id": "pepper-nl-hot",
@@ -238,31 +238,31 @@
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "samsung-it-offers",
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 6,
-      "crawled": "5 of 13 linked pages this run"
+      "items": 13,
+      "crawled": "12 of 13 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
       "name": "Samsung.com NL offers",
       "country": "NL",
       "status": "ok",
-      "items": 1,
-      "crawled": "0 of 13 linked pages this run"
+      "items": 2,
+      "crawled": "1 of 13 linked pages this run"
     },
     {
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "ok, but no items (feed address may have changed)",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "smartworld",
@@ -296,8 +296,8 @@
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "ok, but no items (feed address may have changed)",
-      "items": 0
+      "status": "ok",
+      "items": 15
     }
   ]
 }
