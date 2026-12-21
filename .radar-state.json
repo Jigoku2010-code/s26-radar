@@ -5,8 +5,8 @@
     "www.samsung.com": "2026-12-20T07:01:40.342057+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 24,
-    "samsung-nl-offers": 12
+    "samsung-it-offers": 23,
+    "samsung-nl-offers": 24
   },
   "http": {
     "https://androidworld.nl/feed/": {
@@ -59,32 +59,29 @@
       "modified": "Fri, 18 Dec 2026 14:19:08 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "de7bd694088876c9d8c0b6f43786c489",
-      "modified": "Sun, 20 Dec 2026 20:23:28 GMT"
+      "etag": "bf02c1cb892f23a1d625156170163901",
+      "modified": "Mon, 21 Dec 2026 01:12:04 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
-      "etag": "W/\"5583cafaf47467aa75bbefeb5779796a-gzip\"",
-      "modified": "Sun, 20 Dec 2026 15:58:15 GMT"
+      "etag": "W/\"ef7f674f47699fd5ab366fbeb6fdf386-gzip\"",
+      "modified": "Sun, 20 Dec 2026 20:50:22 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddc02-66313f5c087e0\"",
-      "modified": "Sun, 20 Dec 2026 17:20:38 GMT"
+      "etag": "W/\"ddcec-6631955681280\"",
+      "modified": "Sun, 20 Dec 2026 23:45:18 GMT"
     },
-    "https://www.samsung.com/it/offer/holiday/": {
-      "etag": "W/\"79c34-662ec4b8d4000\"",
-      "modified": "Fri, 18 Dec 2026 18:01:19 GMT"
-    },
+    "https://www.samsung.com/it/offer/holiday/": {},
     "https://www.samsung.com/it/offer/piu-acquisti-piu-risparmi/": {
-      "etag": "W/\"834ef-662ec26f60c18\"",
-      "modified": "Fri, 18 Dec 2026 17:51:05 GMT"
+      "etag": "W/\"833f6-663193c521340\"",
+      "modified": "Sun, 20 Dec 2026 23:38:17 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-care-plus/": {
-      "etag": "W/\"a2b9b-662eed2c46a10\"",
-      "modified": "Fri, 18 Dec 2026 21:02:18 GMT"
+      "etag": "W/\"a2ba0-6631a6c4d4a00\"",
+      "modified": "Mon, 21 Dec 2026 01:03:17 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-club/": {
-      "etag": "W/\"720ca-662ed2e549410\"",
-      "modified": "Fri, 18 Dec 2026 19:04:44 GMT"
+      "etag": "W/\"71fcb-66319ebf73578\"",
+      "modified": "Mon, 21 Dec 2026 00:27:24 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-giftcard/": {
       "etag": "W/\"803b3-662eea51e0f08\"",
@@ -95,16 +92,16 @@
       "modified": "Fri, 18 Dec 2026 18:10:01 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-informatica/": {
-      "etag": "W/\"80aee-662ec44c33298\"",
-      "modified": "Fri, 18 Dec 2026 17:59:25 GMT"
+      "etag": "W/\"809f1-663199ce49430\"",
+      "modified": "Mon, 21 Dec 2026 00:05:17 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-mobile/": {
       "etag": "W/\"894f6-662ec2a9aae00\"",
       "modified": "Fri, 18 Dec 2026 17:52:06 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-tv-soundbar/": {
-      "etag": "W/\"84762-662ecb5059dc0\"",
-      "modified": "Fri, 18 Dec 2026 18:30:49 GMT"
+      "etag": "W/\"84764-66318c92e5630\"",
+      "modified": "Sun, 20 Dec 2026 23:06:05 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-promozioni/": {
       "etag": "W/\"7855a-662ee9dbfff00\"",
@@ -115,17 +112,14 @@
       "modified": "Fri, 18 Dec 2026 18:53:26 GMT"
     },
     "https://www.samsung.com/it/offer/trade-in/": {
-      "etag": "W/\"75d42-662ecbb048358\"",
-      "modified": "Fri, 18 Dec 2026 18:32:29 GMT"
+      "etag": "W/\"75c43-6631a4b2f2f78\"",
+      "modified": "Mon, 21 Dec 2026 00:54:01 GMT"
     },
     "https://www.samsung.com/it/offer/trade-up/": {
-      "etag": "W/\"8a485-662ec15727b20\"",
-      "modified": "Fri, 18 Dec 2026 17:46:11 GMT"
+      "etag": "W/\"8a485-663194732ba58\"",
+      "modified": "Sun, 20 Dec 2026 23:41:20 GMT"
     },
-    "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e010f-6631564521d30\"",
-      "modified": "Sun, 20 Dec 2026 19:03:08 GMT"
-    },
+    "https://www.samsung.com/nl/offer/": {},
     "https://www.samsung.com/nl/offer/computing/": {
       "etag": "W/\"908e0-662e888607f00\"",
       "modified": "Fri, 18 Dec 2026 13:32:00 GMT"
@@ -151,16 +145,16 @@
       "modified": "Fri, 18 Dec 2026 12:38:02 GMT"
     },
     "https://www.smartphonology.it/feed/": {
-      "etag": "\"98feab014d49670cb990406fafa8abc7\""
+      "etag": "\"873e7903c4be28f31dc71a9e549371f2\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Sun, 20 Dec 2026 19:40:16 GMT"
+      "modified": "Mon, 21 Dec 2026 01:18:30 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Sun, 20 Dec 2026 20:00:00 GMT"
+      "modified": "Sun, 20 Dec 2026 21:00:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Sun, 20 Dec 2026 20:24:11 GMT"
+      "modified": "Mon, 21 Dec 2026 01:37:16 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
       "etag": "\"1015e9fb80b18401682e9e30d5cc2254\"",
