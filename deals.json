@@ -183,6 +183,18 @@
   ],
   "promos": [
     {
+      "title": "Samsung NL corporate store: S26 Ultra 512GB €1,119",
+      "country": "NL",
+      "site": "samsung.com/nl (corporate store)",
+      "kind": "discount",
+      "detail": "Price seen by the user on 21 Dec. XMAS26 is not accepted there. The public samsung.com/nl Holiday bundle + XMAS26 (~€951) is cheaper.",
+      "ends": "",
+      "status": "active",
+      "channel": "employee",
+      "who": "Corporate store members",
+      "url": "https://www.samsung.com/nl/"
+    },
+    {
       "title": "Samsung IT: 5% off paying with a Samsung Gift Card",
       "country": "IT",
       "site": "samsung.com/it",
