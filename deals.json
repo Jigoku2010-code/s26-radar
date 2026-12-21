@@ -183,18 +183,6 @@
   ],
   "promos": [
     {
-      "title": "Samsung NL corporate store: S26 Ultra 512GB €1,119",
-      "country": "NL",
-      "site": "samsung.com/nl (corporate store)",
-      "kind": "discount",
-      "detail": "Price seen by the user on 21 Dec. XMAS26 is not accepted there. The public samsung.com/nl Holiday bundle + XMAS26 (~€951) is cheaper.",
-      "ends": "",
-      "status": "active",
-      "channel": "employee",
-      "who": "Corporate store members",
-      "url": "https://www.samsung.com/nl/"
-    },
-    {
       "title": "Samsung IT: 5% off paying with a Samsung Gift Card",
       "country": "IT",
       "site": "samsung.com/it",
@@ -224,7 +212,7 @@
       "site": "samsung.com/nl",
       "kind": "bundle",
       "code": "XMAS26 (+ your personal code if you have one)",
-      "detail": "Confirmed: Samsung NL Holiday bundle gives 10% off with 2 selected products and 15% with 3 (1 Dec 2026 – 1 Jan 2027; the Online Exclusive S26 Ultra is listed). XMAS26 is a public Samsung Christmas code (Pepper NL; in Austria valid until 23 Dec 08:59). Maths from the Pepper screenshot: €1,399 × 0.85 × 0.80 ≈ €951 for the phone; with a personal 10% code ≈ €856. Without a personal code you stay above €900.",
+      "detail": "User confirmed 21 Dec: XMAS26 alone gives €1,119.20 for the 512GB (€1,399 − 20%). Adding 2 more 'selected products' (Galaxy phones, tabs, watches, buds, memory & storage, books) should add the 15% bundle discount: €1,399 × 0.85 × 0.80 ≈ €951 for the phone, plus the 2 items. With 1 extra item (10%): ≈ €1,007. Bundle runs 1 Dec 2026 – 1 Jan 2027.",
       "ends": "2027-01-01",
       "status": "active",
       "channel": "public",
