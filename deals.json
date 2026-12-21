@@ -174,17 +174,17 @@
   ],
   "promos": [
     {
-      "title": "samsung.com/nl: S26 Ultra 512GB Pink Gold/Silver Shadow + accessories bundle (Pepper)",
+      "title": "samsung.com/nl Holiday bundle + XMAS26: S26 Ultra 512GB Pink Gold/Silver Shadow ~€951",
       "country": "NL",
       "site": "samsung.com/nl",
       "kind": "bundle",
-      "code": "XMAS26 + personal code",
-      "detail": "Reported on nl.pepper.com (21 Dec). Exclusive colours are €1,399 for 512GB. With the XMAS26 code plus the bundle benefit (add 2 accessories) a commenter got €989.16. Another commenter added a personal 10% code from their mailbox (starts with NAO-) and got €883.01 for the phone + 3 accessories (phone line €856.20). The personal code is per account: check your own mailbox and the Samsung Members app. XMAS26 is not yet confirmed as a public code.",
-      "ends": "",
-      "status": "check",
+      "code": "XMAS26 (+ your personal code if you have one)",
+      "detail": "Confirmed: Samsung NL Holiday bundle gives 10% off with 2 selected products and 15% with 3 (1 Dec 2026 – 1 Jan 2027; the Online Exclusive S26 Ultra is listed). XMAS26 is a public Samsung Christmas code (Pepper NL; in Austria valid until 23 Dec 08:59). Maths from the Pepper screenshot: €1,399 × 0.85 × 0.80 ≈ €951 for the phone; with a personal 10% code ≈ €856. Without a personal code you stay above €900.",
+      "ends": "2027-01-01",
+      "status": "active",
       "channel": "public",
       "who": "Anyone on samsung.com/nl; the personal code only if Samsung sent you one",
-      "url": "https://nl.pepper.com/"
+      "url": "https://www.samsung.com/nl/offer/holiday/"
     },
     {
       "title": "Coolblue NL: S26 Ultra 512GB + Galaxy Buds4 Pro bundle, €99 off",
