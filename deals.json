@@ -1,11 +1,20 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-21T01:45:00+01:00",
+  "lastChecked": "2026-12-21T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
   "listPrice1tb": 2149,
   "prices": [
+    {
+      "site": "Android Planet (lowest NL)",
+      "country": "NL",
+      "storage": "512GB",
+      "price": 1045.9,
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
+      "note": "Android Planet lowest 21 Dec",
+      "date": "2026-12-21"
+    },
     {
       "country": "NL",
       "site": "bol.com",
