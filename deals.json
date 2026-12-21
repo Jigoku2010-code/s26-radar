@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-20T13:00:00+01:00",
+  "lastChecked": "2026-12-21T01:45:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -173,6 +173,78 @@
     }
   ],
   "promos": [
+    {
+      "title": "Coolblue NL: S26 Ultra 512GB + Galaxy Buds4 Pro bundle, €99 off",
+      "country": "NL",
+      "site": "coolblue.nl",
+      "kind": "bundle",
+      "detail": "Choosing the earbuds option on the 512GB page takes €99 off the bundle. The discount is on the pair, so the phone itself stays at Coolblue's normal price. Only worth it if you want the Buds4 Pro anyway.",
+      "ends": "",
+      "status": "active",
+      "channel": "public",
+      "who": "Anyone",
+      "url": "https://www.coolblue.nl/product/975749/samsung-galaxy-s26-ultra-512gb-zwart-5g-samsung-galaxy-buds4-pro-zwart.html"
+    },
+    {
+      "title": "Samsung CH: bundle discounts with the S26 Ultra",
+      "country": "CH",
+      "site": "samsung.com/ch",
+      "kind": "bundle",
+      "detail": "With an S26 Ultra: 50% off matching accessories, 10% off Buds4 / Buds4 Pro, 10% off Tab S11, Watch Ultra and Watch8. 512GB CHF 1,349 before the extra 10% for Samsung Pay/TWINT. Swiss delivery only.",
+      "ends": "",
+      "status": "active",
+      "channel": "public",
+      "who": "Anyone with a Swiss delivery address",
+      "url": "https://www.samsung.com/ch/smartphones/galaxy-s/galaxy-s26-ultra-sky-blue-1tb-sm-s948blbheue/buy/"
+    },
+    {
+      "title": "Samsung Rewards: up to 5% back in points",
+      "country": "NL",
+      "site": "samsung.com/nl",
+      "kind": "personal",
+      "detail": "Log in to your Samsung account on samsung.com/nl and join Samsung Rewards. You get up to 5% of the purchase back as points for a later order. Also available in BE and IT.",
+      "ends": "",
+      "status": "active",
+      "channel": "public",
+      "who": "Anyone with a Samsung account",
+      "url": "https://www.samsung.com/nl/deals"
+    },
+    {
+      "title": "Personal Samsung Members vouchers",
+      "country": "NL",
+      "site": "samsung.com/nl",
+      "kind": "personal",
+      "detail": "Samsung sends personal vouchers by email and in the Samsung Members app (e.g. the S26 launch had a personal Buds4 voucher). Only the account owner can see them: check your inbox and the app's Benefits tab.",
+      "ends": "",
+      "status": "check",
+      "channel": "public",
+      "who": "Samsung account holders",
+      "url": "https://www.samsung.com/nl/support/mobile-devices/s26-promotie-claimen/"
+    },
+    {
+      "title": "Samsung BE winter sales (Solden) in January",
+      "country": "BE",
+      "site": "samsung.com/be",
+      "kind": "discount",
+      "detail": "Last year's Solden ran 3–31 January with up to €180 off selected Galaxy phones and 10% off a first purchase on samsung.com/be. Watching for this year's version.",
+      "ends": "",
+      "status": "check",
+      "channel": "public",
+      "who": "Anyone (Belgian delivery)",
+      "url": "https://www.samsung.com/be/offer/solden/smartphones"
+    },
+    {
+      "title": "Samsung IT: newsletter and first-app-order codes",
+      "country": "IT",
+      "site": "samsung.com/it",
+      "kind": "personal",
+      "detail": "Samsung Italy sends codes after newsletter sign-up and for the first order in the Samsung Shop App (the last app code expired 3 Dec). Samsung IT codes can't be combined with each other, so they don't stack with GALAXY4U.",
+      "ends": "",
+      "status": "check",
+      "channel": "public",
+      "who": "New subscribers / first app order",
+      "url": "https://www.discoup.com/it/offerte-codice-sconto-samsung.html?target=news30112026"
+    },
     {
       "title": "Samsung IT Christmas: extra 10% on Galaxy S26 series",
       "country": "IT",
@@ -680,6 +752,11 @@
       "date": "2026-12-20",
       "best512": 885,
       "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
+    },
+    {
+      "date": "2026-12-21",
+      "best512": 885,
+      "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
     }
   ],
   "dates": [
@@ -718,7 +795,8 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-21"
   ],
   "checkTimes": [
     "07:30",

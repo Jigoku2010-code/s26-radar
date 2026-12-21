@@ -466,7 +466,7 @@ function boot(D) {
 
   /* promos */
   var timers = [];
-  var kindBig = { cashback: "Cashback", gift: "Free gift", points: "Points", discount: "Discount", code: "Code" };
+  var kindBig = { cashback: "Cashback", gift: "Free gift", points: "Points", discount: "Discount", code: "Code", bundle: "Bundle", personal: "Personal" };
   var statusTxt = { active: "Active", check: "To confirm", expired: "Ended" };
   function daysLeft(iso) { var ms = new Date(iso).getTime() - Date.now(); return ms; }
   var promoChannel = state.promoChannel || "ALL";
