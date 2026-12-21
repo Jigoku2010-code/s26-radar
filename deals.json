@@ -447,9 +447,10 @@
   ],
   "alerts": [
     {
-      "date": "2026-12-21",
-      "type": "bundle",
-      "text": "samsung.com/nl 512GB exclusive colour: €989 with XMAS26 + bundle, ~€883 with a personal 10% code too (Pepper)"
+      "at": "2026-12-21T01:40:00+01:00",
+      "level": "bundle",
+      "text": "samsung.com/nl 512GB Pink Gold/Silver Shadow: €989 with XMAS26 + bundle (2 accessories); ~€883 with a personal 10% code on top (Pepper)",
+      "url": "https://nl.pepper.com/"
     },
     {
       "at": "2026-12-13T07:30:00+01:00",
