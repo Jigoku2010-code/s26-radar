@@ -207,13 +207,47 @@
   ],
   "promos": [
     {
+      "title": "Samsung Experience Stores: ask for an in-store price",
+      "country": "NL",
+      "site": "samsung.com/nl/samsung-experience-store",
+      "kind": "discount",
+      "status": "check",
+      "channel": "public",
+      "detail": "Physical Samsung stores in Leidschendam (Mall of the Netherlands), Utrecht (Hoog Catharijne) and Breda advertise their own in-store promotions. A Pepper post once showed an S26 Ultra for €769 in Leidschendam; it has expired and the storage size wasn't stated. Call before travelling. Return rules can differ from online orders.",
+      "ends": "",
+      "url": "https://www.samsung.com/nl/samsung-experience-store/"
+    },
+    {
+      "title": "Samsung student store: up to 15%",
+      "country": "NL",
+      "site": "samsung.com/nl",
+      "kind": "personal",
+      "status": "check",
+      "channel": "public",
+      "detail": "Verified students only. Pepper NL says it can't be combined with a discount code, so it doesn't beat bundle + XMAS26. Experience Stores also advertise 10% off Galaxy products with a student card.",
+      "ends": "",
+      "who": "Verified students",
+      "url": "https://nl.pepper.com/kortingscode/samsung.com"
+    },
+    {
+      "title": "512GB with a 2-year plan: from €1,283 in total",
+      "country": "NL",
+      "site": "providers.nl",
+      "kind": "discount",
+      "status": "check",
+      "channel": "public",
+      "detail": "Lowest 2-year total for the 512GB incl. plan: Lebara €1,283; Odido €1,424 with €32 upfront. Low advertised phone prices (e.g. €696 with Odido) exclude the monthly plan and don't state the storage size. Not cheaper than buying the phone alone at ~€875.",
+      "ends": "",
+      "url": "https://www.providers.nl/mobiel/telefoon-abonnement/samsung/galaxy-s26-ultra/"
+    },
+    {
       "title": "Woolsocks–Samsung partner store: 10–25% off",
       "country": "NL",
       "site": "woolsocks.eu",
       "kind": "discount",
-      "status": "check",
+      "status": "expired",
       "channel": "public",
-      "detail": "Free Woolsocks app → Samsung → 'Krijg direct korting' opens a Samsung partner store for Woolsocks users with 10–25% lower prices. Unknown whether XMAS26 and the bundle discount stack there: compare the 512GB basket with your samsung.com/nl basket (~€875).",
+      "detail": "Checked by you on 22 Dec: not useful, no better than the samsung.com/nl basket.",
       "ends": "",
       "who": "Anyone with the free Woolsocks app",
       "url": "https://woolsocks.eu/nl-BE/kortingscode/kortingscode-samsung"
