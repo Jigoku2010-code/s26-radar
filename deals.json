@@ -1,19 +1,65 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-22T07:30:00+01:00",
+  "lastChecked": "2026-12-22T10:15:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
   "listPrice1tb": 2149,
   "prices": [
     {
-      "site": "Android Planet (lowest NL)",
       "country": "NL",
+      "site": "samsung.com/nl",
+      "shop": "Samsung: bundle 15% + XMAS26 + your personal code",
+      "storage": "512GB",
+      "price": 856.04,
+      "sellerType": "samsung",
+      "note": "What you can pay now: Pink Gold or Silver Shadow €1,399, add 2 more selected products (e.g. memory cards) for 15% bundle discount, code XMAS26 (−20%), plus a personal 10% Samsung code. Phone price only; the 2 extras add a little. Only works if Samsung sent you a personal code.",
+      "url": "https://www.samsung.com/nl/offer/holiday/",
+      "checked": "2026-12-22"
+    },
+    {
+      "country": "NL",
+      "site": "samsung.com/nl",
+      "shop": "Samsung: bundle 15% + code XMAS26",
+      "storage": "512GB",
+      "price": 951.15,
+      "sellerType": "samsung",
+      "note": "Pink Gold or Silver Shadow €1,399. Add 2 more selected products (e.g. memory cards or USB sticks) to get 15% bundle discount, then code XMAS26 (−20%, until 31 Dec 22:59). Phone price only; the extras add a little. Bundle runs until 1 Jan.",
+      "url": "https://www.samsung.com/nl/offer/holiday/",
+      "checked": "2026-12-22"
+    },
+    {
+      "country": "NL",
+      "site": "samsung.com/nl",
+      "shop": "Samsung: code XMAS26 only",
+      "storage": "512GB",
+      "price": 1119.2,
+      "sellerType": "samsung",
+      "note": "€1,399 minus 20% with XMAS26 (you confirmed this on 21 Dec). Add 2 cheap selected products to drop it to ~€951.",
+      "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+      "checked": "2026-12-21"
+    },
+    {
+      "country": "NL",
+      "site": "androidplanet.nl",
+      "shop": "Lowest shop on the Android Planet tracker",
       "storage": "512GB",
       "price": 1035.0,
+      "sellerType": "shop",
+      "note": "Cheapest standalone 512GB in a Dutch shop, no codes needed (22 Dec).",
       "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
-      "note": "Android Planet lowest 22 Dec",
-      "date": "2026-12-22"
+      "checked": "2026-12-22"
+    },
+    {
+      "country": "CH",
+      "site": "samsung.com/ch",
+      "shop": "Samsung CH with voucher (CHF 829)",
+      "storage": "512GB",
+      "price": 885.0,
+      "sellerType": "samsung",
+      "note": "Black or Cobalt Violet, CHF 829 with a public voucher via preispirat.ch, until 24 Dec. Swiss delivery address only. One commenter said the code failed on 512GB Black.",
+      "url": "https://www.preispirat.ch/samsung-galaxy-s26-ultra-512-gb-in-diversen-farben-zum-toppreis/",
+      "checked": "2026-12-21"
     },
     {
       "country": "NL",
@@ -55,9 +101,9 @@
       "storage": "1TB",
       "price": 1249.0,
       "sellerType": "shop",
-      "note": "Lowest NL 1TB phone-only price on the Android Planet tracker",
+      "note": "Lowest Dutch 1TB phone-only price on the Android Planet tracker (22 Dec).",
       "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/1000gb/",
-      "checked": "2026-12-07"
+      "checked": "2026-12-22"
     },
     {
       "country": "IT",
@@ -69,17 +115,6 @@
       "note": "Down from €1,349. Italian list price is €1,699. Delivers inside Italy.",
       "url": "https://www.unieuro.it/online/Smartphone/Galaxy-S26-Ultra-Smartphone-AI-512GB-Privacy-Display-integrato-Processore-potente-Assistente-Foto-Camera-200-MP-5000-mAh-Sky-Blue-pidSAMS26ULTRA512B",
       "checked": "2026-11-20"
-    },
-    {
-      "country": "NL",
-      "site": "samsung.com/nl",
-      "shop": "Samsung + code BF26",
-      "storage": "512GB",
-      "price": 1259.1,
-      "sellerType": "samsung",
-      "note": "Samsung.nl now €1,399, minus 10% with code BF26",
-      "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy",
-      "checked": "2026-11-28"
     },
     {
       "country": "NL",
@@ -113,17 +148,6 @@
       "note": "Black. The mauve colour was listed at €1,327 during a sale.",
       "url": "https://www.mediamarkt.be/en/product/_samsung-galaxy-s26-ultra-5g-512-gb-black-2218226.html",
       "checked": "2026-11-20"
-    },
-    {
-      "country": "BE",
-      "site": "samsung.com/be",
-      "shop": "Samsung + code BF26",
-      "storage": "512GB",
-      "price": 1448.1,
-      "sellerType": "samsung",
-      "note": "€1,609 minus 10% with code BF26. Delivers inside Belgium.",
-      "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-      "checked": "2026-11-22"
     },
     {
       "country": "DE",
@@ -480,6 +504,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-22T10:15:00+01:00",
+      "level": "new-low",
+      "text": "Best way to buy now: samsung.com/nl, 512GB Pink Gold/Silver Shadow + 2 cheap selected products (15% bundle) + code XMAS26 ≈ €951, or ≈ €856 with a personal 10% code. XMAS26 valid until 31 Dec.",
+      "url": "https://www.samsung.com/nl/offer/holiday/"
+    },
+    {
       "at": "2026-12-21T01:40:00+01:00",
       "level": "bundle",
       "text": "samsung.com/nl 512GB Pink Gold/Silver Shadow: €989 with XMAS26 + bundle (2 accessories); ~€883 with a personal 10% code on top (Pepper)",
@@ -807,13 +837,13 @@
     },
     {
       "date": "2026-12-21",
-      "best512": 885,
-      "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
+      "best512": 856.04,
+      "where": "samsung.com/nl bundle + XMAS26 + personal code"
     },
     {
       "date": "2026-12-22",
-      "best512": 885,
-      "where": "Samsung CH with voucher (CHF 829, CH delivery only)"
+      "best512": 856.04,
+      "where": "samsung.com/nl bundle + XMAS26 + personal code"
     }
   ],
   "dates": [
@@ -859,5 +889,67 @@
   "checkTimes": [
     "07:30",
     "13:00"
+  ],
+  "codes": [
+    {
+      "code": "XMAS26",
+      "country": "NL",
+      "discount": "20%",
+      "expires": "2026-12-31",
+      "verified": true,
+      "s26Ultra": true,
+      "type": "checkout",
+      "firstSeen": "2026-12-21T01:40:00+01:00",
+      "lastSeen": "2026-12-22T09:30:00+01:00",
+      "context": "Works on the S26 Ultra on samsung.com/nl (you tested it: €1,399 → €1,119.20). Stacks with the 10–15% Holiday bundle discount and one personal code (max 2 typed codes per order).",
+      "sources": [
+        {
+          "name": "Pepper NL",
+          "title": "Samsung: 20% off with code XMAS26",
+          "url": "https://nl.pepper.com/aanbiedingen/samsung-20-korting-met-code-xmas26-op-galaxy-book6-pro-book5-360-en-tab-s12-ultra-gratis-pro-keyboard-432732"
+        }
+      ],
+      "addedBy": "claude"
+    },
+    {
+      "code": "TUTTOANDROID4U",
+      "country": "IT",
+      "discount": "10%",
+      "expires": "2026-12-29",
+      "verified": false,
+      "s26Ultra": true,
+      "type": "checkout",
+      "firstSeen": "2026-12-12T09:00:00+01:00",
+      "lastSeen": "2026-12-22T09:30:00+01:00",
+      "context": "Extra 10% on the Galaxy S26 series on Samsung Shop Italy, combinable with the 5% Samsung Gift Card discount. Until 29 Dec 09:00. Italian delivery only.",
+      "sources": [
+        {
+          "name": "TuttoAndroid",
+          "title": "Feste da ricordare sul Samsung Shop Online",
+          "url": "https://www.tuttoandroid.net/news/2026/12/12/samsung-shop-online-offerte-dicembre-2026-1187810/"
+        }
+      ],
+      "addedBy": "claude"
+    },
+    {
+      "code": "GALAXY4U",
+      "country": "IT",
+      "discount": "10%",
+      "expires": "2026-12-29",
+      "verified": false,
+      "s26Ultra": true,
+      "type": "checkout",
+      "firstSeen": "2026-12-12T09:00:00+01:00",
+      "lastSeen": "2026-12-22T09:30:00+01:00",
+      "context": "Same Samsung Italy Christmas extra 10% as TUTTOANDROID4U (use one of them). Until 29 Dec 09:00.",
+      "sources": [
+        {
+          "name": "Samsung Italy",
+          "title": "Feste da ricordare",
+          "url": "https://www.tuttoandroid.net/news/2026/12/12/samsung-shop-online-offerte-dicembre-2026-1187810/"
+        }
+      ],
+      "addedBy": "claude"
+    }
   ]
 }
