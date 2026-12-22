@@ -207,6 +207,84 @@
   ],
   "promos": [
     {
+      "title": "Woolsocks–Samsung partner store: 10–25% off",
+      "country": "NL",
+      "site": "woolsocks.eu",
+      "kind": "discount",
+      "status": "check",
+      "channel": "public",
+      "detail": "Free Woolsocks app → Samsung → 'Krijg direct korting' opens a Samsung partner store for Woolsocks users with 10–25% lower prices. Unknown whether XMAS26 and the bundle discount stack there: compare the 512GB basket with your samsung.com/nl basket (~€875).",
+      "ends": "",
+      "who": "Anyone with the free Woolsocks app",
+      "url": "https://woolsocks.eu/nl-BE/kortingscode/kortingscode-samsung"
+    },
+    {
+      "title": "Ask Samsung chat for a code",
+      "country": "NL",
+      "site": "samsung.com/nl",
+      "kind": "personal",
+      "status": "check",
+      "channel": "public",
+      "detail": "Pepper NL users report getting a personal code of up to 10% by asking Samsung's customer service chat. Polish users get 2–3% codes the same way. Only useful if it beats your current personal code (max 2 typed codes per order).",
+      "ends": "",
+      "url": "https://nl.pepper.com/kortingscode/samsung.com"
+    },
+    {
+      "title": "Samsung Shop app first-purchase discount",
+      "country": "NL",
+      "site": "Samsung Shop app",
+      "kind": "personal",
+      "status": "check",
+      "channel": "public",
+      "detail": "In other countries the Samsung Shop app gives 5–10% off the first app order (Australia 5%, South Africa 10%). Not confirmed for the Netherlands: open the app, log in, and look under Account → Vouchers.",
+      "ends": "",
+      "url": "https://www.samsung.com/nl/shop-app"
+    },
+    {
+      "title": "ING rentepunten: Samsung voucher up to 25%",
+      "country": "NL",
+      "site": "ING",
+      "kind": "personal",
+      "status": "check",
+      "channel": "public",
+      "detail": "ING customers can trade 500 rentepunten for a Samsung voucher of up to 25% (Pepper NL community tip), usable on phones. Only for ING customers; check whether it combines with other offers.",
+      "ends": "",
+      "url": "https://nl.pepper.com/kortingscode/samsung.com"
+    },
+    {
+      "title": "ANWB / ICS credit card Samsung store",
+      "country": "NL",
+      "site": "icscards.nl",
+      "kind": "discount",
+      "status": "check",
+      "channel": "public",
+      "detail": "ANWB and ICS credit card holders get up to 25% off list prices in the ICS Samsung Store (about 10% on Galaxy phones). Its code can't be combined with other promotions, so it's usually above the samsung.com/nl bundle + XMAS26 price.",
+      "ends": "2027-12-31",
+      "url": "https://www.icscards.nl/anwb/anwb-aanbiedingen/samsung"
+    },
+    {
+      "title": "Flying Blue miles on samsung.com/nl",
+      "country": "NL",
+      "site": "earnonline.flyingblue.com",
+      "kind": "points",
+      "status": "active",
+      "channel": "public",
+      "detail": "0.9 Flying Blue miles per €1 (excl. VAT) when you start from Flying Blue Earning Online. Codes not listed on their site may cancel the miles.",
+      "ends": "",
+      "url": "https://earnonline.flyingblue.com/en/electricals/samsung-nl"
+    },
+    {
+      "title": "Woolsocks / Scoupy cashback 2%",
+      "country": "NL",
+      "site": "woolsocks.eu",
+      "kind": "cashback",
+      "status": "active",
+      "channel": "public",
+      "detail": "Up to 2% cashback on samsung.com/nl if you start from the Woolsocks or Scoupy app. Pick one cashback route (Woolsocks, Scoupy or Flying Blue), not several.",
+      "ends": "",
+      "url": "https://woolsocks.eu/nl-NL/kortingscode/kortingscode-samsung"
+    },
+    {
       "title": "Samsung IT: 5% off paying with a Samsung Gift Card",
       "country": "IT",
       "site": "samsung.com/it",
@@ -504,6 +582,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-22T10:30:00+01:00",
+      "level": "info",
+      "text": "New lead: the Woolsocks app has a Samsung partner store with 10–25% lower prices for its users. Free to check: compare its 512GB basket with your samsung.com/nl basket.",
+      "url": "https://woolsocks.eu/nl-BE/kortingscode/kortingscode-samsung"
+    },
+    {
       "at": "2026-12-22T10:15:00+01:00",
       "level": "new-low",
       "text": "Best way to buy now: samsung.com/nl, 512GB Pink Gold/Silver Shadow + 2 cheap selected products (15% bundle) + code XMAS26 ≈ €951, or ≈ €856 with a personal 10% code. XMAS26 valid until 31 Dec.",
@@ -676,12 +760,6 @@
       "level": "info",
       "text": "GIGA reported Amazon.de selling the 512GB for €1,015 (date unclear). Worth checking on Amazon.de.",
       "url": "https://www.giga.de/tech/amazon-verkauft-samsung-galaxy-s26-ultra-mit-512-gb-und-3-jahren-garantie-viel-guenstiger--01KNVH1XCJ33T4BQK0W0T7CKVR"
-    },
-    {
-      "at": "2026-11-20T08:30:00+01:00",
-      "level": "ending",
-      "text": "Samsung Italy's extra 5% off ends 24 November at 09:00.",
-      "url": "https://news.samsung.com/it/samsung-black-friday-2026-e-il-momento-giusto-per-un-nuovo-galaxy"
     }
   ],
   "history": [
