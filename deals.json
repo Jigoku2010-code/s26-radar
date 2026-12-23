@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-23T07:30:00+01:00",
+  "lastChecked": "2026-12-23T10:53:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -247,9 +247,31 @@
       "note": "Lowest 16GB/1TB price shown on 22 Dec. Check seller, shipping and warranty.",
       "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
       "checked": "2026-12-22"
+    },
+    {
+      "country": "IT",
+      "site": "mediaworld.it",
+      "shop": "MediaWorld marketplace seller",
+      "storage": "512GB",
+      "price": 1243.0,
+      "sellerType": "marketplace",
+      "note": "White, seen in search results on 23 Dec; page could not be opened. Other offers at €1,079 and €1,101 are listed, but their condition is unknown and may be refurbished. App Days 15% does not cover marketplace sellers.",
+      "url": "https://www.mediaworld.it/it/product/_samsung-samsung-galaxy-s26-ultra-5g-512gb12gb-dual-sim-blanco-512-gb-white-172798318.html",
+      "checked": "2026-12-23"
     }
   ],
   "promos": [
+    {
+      "title": "MediaWorld Christmas discounts with free MW Club card",
+      "country": "IT",
+      "kind": "discount",
+      "status": "check",
+      "channel": "public",
+      "site": "mediaworld.it",
+      "ends": "2026-12-23",
+      "detail": "10% to 50% off selected products, online and in store, 16-23 Dec. Whether the S26 Ultra is included is not confirmed.",
+      "url": "https://www.tomshw.it/offerte/mediaworld-lancia-gli-sconti-di-natale-fino-al-50-con-mw-club"
+    },
     {
       "title": "LM Store: automatic 2% coupon",
       "country": "IT",
