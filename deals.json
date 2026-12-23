@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-22T13:00:00+01:00",
+  "lastChecked": "2026-12-23T07:30:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -40,17 +40,6 @@
       "checked": "2026-12-21"
     },
     {
-      "country": "NL",
-      "site": "androidplanet.nl",
-      "shop": "Lowest shop on the Android Planet tracker",
-      "storage": "512GB",
-      "price": 1035.0,
-      "sellerType": "shop",
-      "note": "Cheapest standalone 512GB in a Dutch shop, no codes needed (22 Dec).",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
-      "checked": "2026-12-22"
-    },
-    {
       "country": "CH",
       "site": "samsung.com/ch",
       "shop": "Samsung CH with voucher (CHF 829)",
@@ -66,11 +55,11 @@
       "site": "bol.com",
       "shop": "bol.com plaza",
       "storage": "512GB",
-      "price": 1179.0,
+      "price": 1179.9,
       "sellerType": "marketplace",
-      "note": "Price on the Android Planet tracker, 21 Dec.",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
-      "checked": "2026-12-21"
+      "note": "Android Planet tracker, 22 Dec evening. Marketplace seller, so no JBL gift.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/",
+      "checked": "2026-12-22"
     },
     {
       "country": "DE",
@@ -96,13 +85,13 @@
     },
     {
       "country": "NL",
-      "site": "belsimpel.nl",
-      "shop": "Belsimpel",
+      "site": "androidplanet.nl",
+      "shop": "Lowest shop on the Android Planet tracker",
       "storage": "1TB",
-      "price": 1249.0,
+      "price": 1459.0,
       "sellerType": "shop",
-      "note": "Lowest Dutch 1TB phone-only price on the Android Planet tracker (22 Dec).",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/1000gb/",
+      "note": "Tracker summary, 22 Dec evening; shop not named. An earlier EUR1,249 could not be confirmed and was removed.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/",
       "checked": "2026-12-22"
     },
     {
@@ -154,11 +143,11 @@
       "site": "belsimpel.nl",
       "shop": "Belsimpel",
       "storage": "512GB",
-      "price": 1249.0,
+      "price": 1179.0,
       "sellerType": "shop",
-      "note": "Price on the Android Planet tracker, 21 Dec.",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
-      "checked": "2026-12-21"
+      "note": "Lowest standalone 512GB on the Android Planet tracker, 22 Dec evening. An earlier EUR1,035 could not be confirmed and was removed.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/",
+      "checked": "2026-12-22"
     },
     {
       "country": "NL",
@@ -211,7 +200,7 @@
       "storage": "512GB",
       "price": 1399.49,
       "sellerType": "shop",
-      "note": "Page price on 21 Dec (Sky Blue). When App Days are on, the app + free MW Club card take 15% off (about €1,190). Lowest in December was €1,147.07 (11–15 Dec).",
+      "note": "Page price on 21 Dec (Sky Blue). When App Days are on, the app + free MW Club card take 15% off (about €1,190). Lowest in December was €1,147.07 (11–15 Dec). Black was €1,499.49 on 22-23 Dec.",
       "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html",
       "checked": "2026-12-21"
     },
@@ -247,9 +236,31 @@
       "note": "Pink Gold €1,359 minus 10% (calculated, not tested in a basket). Paying with a Samsung Gift Card can take up to another 5% off. Other colours €1,599.",
       "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
       "checked": "2026-12-22"
+    },
+    {
+      "country": "IT",
+      "site": "trovaprezzi.it",
+      "shop": "Lowest shop on Trovaprezzi",
+      "storage": "1TB",
+      "price": 1554.99,
+      "sellerType": "marketplace",
+      "note": "Lowest 16GB/1TB price shown on 22 Dec. Check seller, shipping and warranty.",
+      "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+      "checked": "2026-12-22"
     }
   ],
   "promos": [
+    {
+      "title": "LM Store: automatic 2% coupon",
+      "country": "IT",
+      "kind": "discount",
+      "status": "check",
+      "channel": "public",
+      "site": "vlmstore.it",
+      "ends": "2026-12-25",
+      "detail": "2% off at checkout on the white 512GB, listed with Italian warranty. Price and shop reputation not checked.",
+      "url": "https://vlmstore.it/product/galaxy-s26-ultra-12gb-512gb-white/"
+    },
     {
       "title": "Free JBL Flip 7 speaker with the S26 Ultra",
       "country": "NL",
@@ -715,6 +726,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-23T07:30:00+01:00",
+      "level": "info",
+      "text": "Correction: the lowest Dutch shop prices are now EUR1,179 (512GB) and EUR1,459 (1TB). The earlier EUR1,035 and EUR1,249 could not be confirmed.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/"
+    },
+    {
       "at": "2026-12-22T13:00:00+01:00",
       "level": "info",
       "text": "New gift: free JBL Flip 7 with an S26 Ultra from Coolblue, MediaMarkt or bol (NL), 21 Dec-17 Jan. Coolblue 512GB is EUR1,369, so the samsung.com/nl basket stays cheaper.",
@@ -887,12 +904,6 @@
       "level": "info",
       "text": "Wider search done: added Coolblue NL, DE and BE, MediaMarkt BE and more. No Luxembourg shop prices found yet.",
       "url": ""
-    },
-    {
-      "at": "2026-11-20T08:45:00+01:00",
-      "level": "expired",
-      "text": "Missed: Samsung Germany once sold the 512GB for €899 with stacked vouchers. That deal has expired, but it shows your budget is possible.",
-      "url": "https://www.mydealz.de/deals/galaxy-s26-ultra-512-gb-fur-899eur-bei-samsung-2773480"
     }
   ],
   "history": [
@@ -1053,6 +1064,11 @@
     },
     {
       "date": "2026-12-22",
+      "best512": 856.04,
+      "where": "samsung.com/nl bundle + XMAS26 + personal code"
+    },
+    {
+      "date": "2026-12-23",
       "best512": 856.04,
       "where": "samsung.com/nl bundle + XMAS26 + personal code"
     }
