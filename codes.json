@@ -76,7 +76,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-23T02:57:34+00:00",
+      "lastSeen": "2026-12-23T11:52:23+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -99,7 +99,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-23T02:57:34+00:00",
+      "lastSeen": "2026-12-23T11:52:23+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -122,7 +122,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-23T02:57:34+00:00",
+      "lastSeen": "2026-12-23T11:52:23+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -136,7 +136,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-23T02:57:34+00:00",
+      "lastSeen": "2026-12-23T11:52:23+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -172,7 +172,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-23T02:57:34+00:00",
+  "lastRun": "2026-12-23T11:52:23+00:00",
   "countries": [
     "NL",
     "IT"
@@ -182,22 +182,22 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 50
     },
     {
       "id": "androidworld",
       "name": "Androidworld",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 50
     },
     {
       "id": "galaxyclub",
       "name": "Galaxyclub",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "hdblog",
@@ -210,7 +210,7 @@
       "id": "mondomobileweb",
       "name": "MondoMobileWeb",
       "country": "IT",
-      "status": "unchanged",
+      "status": "robots-unavailable",
       "items": 0
     },
     {
@@ -246,8 +246,8 @@
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 3,
-      "crawled": "2 of 13 linked pages this run"
+      "items": 1,
+      "crawled": "0 of 13 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
@@ -261,7 +261,7 @@
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "unchanged",
+      "status": "ok, but no items (feed address may have changed)",
       "items": 0
     },
     {
@@ -289,15 +289,15 @@
       "id": "tuttoandroid",
       "name": "TuttoAndroid",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 12
     },
     {
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "ok",
-      "items": 15
+      "status": "ok, but no items (feed address may have changed)",
+      "items": 0
     }
   ]
 }
