@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-23T10:53:00+01:00",
+  "lastChecked": "2026-12-23T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -129,14 +129,14 @@
     },
     {
       "country": "DE",
-      "site": "idealo.de",
-      "shop": "Cheapest shop on idealo",
+      "site": "mydealz.de",
+      "shop": "Lowest shop in the mydealz price comparison",
       "storage": "512GB",
-      "price": 1079.0,
+      "price": 989.58,
       "sellerType": "shop",
-      "note": "Black, new. Lowest German price reported by idealo during Black Week. Many German shops deliver only inside Germany.",
-      "url": "https://www.mydealz.de/deals/black-friday-samsung-galaxy-s26-ultra-512-gb-telekom-magentamobil-s-eco-90-gb-5g-eff-932-eur-mtl-2874545",
-      "checked": "2026-11-22"
+      "note": "Black 512GB, \"from\" price on the December page. Shop, shipping and delivery to Italy or NL not checked.",
+      "url": "https://www.mydealz.de/gruppe/samsung-galaxy-s26-ultra",
+      "checked": "2026-12-23"
     },
     {
       "country": "NL",
@@ -200,7 +200,7 @@
       "storage": "512GB",
       "price": 1399.49,
       "sellerType": "shop",
-      "note": "Page price on 21 Dec (Sky Blue). When App Days are on, the app + free MW Club card take 15% off (about €1,190). Lowest in December was €1,147.07 (11–15 Dec). Black was €1,499.49 on 22-23 Dec.",
+      "note": "Page price on 21 Dec (Sky Blue). When App Days are on, the app + free MW Club card take 15% off (about €1,190). Lowest in December was €1,147.07 (11–15 Dec). Black was €1,499.49 on 22-23 Dec. The black page also showed €224.92 extra off in the app with MW Club (about €1,274.57), but the page is undated: check the app.",
       "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html",
       "checked": "2026-12-21"
     },
@@ -251,16 +251,37 @@
     {
       "country": "IT",
       "site": "mediaworld.it",
-      "shop": "MediaWorld marketplace seller",
+      "shop": "TecnoPrice on MediaWorld marketplace",
       "storage": "512GB",
-      "price": 1243.0,
+      "price": 1220.48,
       "sellerType": "marketplace",
-      "note": "White, seen in search results on 23 Dec; page could not be opened. Other offers at €1,079 and €1,101 are listed, but their condition is unknown and may be refurbished. App Days 15% does not cover marketplace sellers.",
-      "url": "https://www.mediaworld.it/it/product/_samsung-samsung-galaxy-s26-ultra-5g-512gb12gb-dual-sim-blanco-512-gb-white-172798318.html",
+      "note": "New, black, free delivery. White is €1,243 new from CLICK&GO. The €1,101 offer is refurbished, so it is not counted. Page seen in search results; confirm the live price.",
+      "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-s26-ultra-512-gb-nero-172984246.html",
+      "checked": "2026-12-23"
+    },
+    {
+      "country": "BE",
+      "site": "comparer.be",
+      "shop": "Bol Plaza via comparer.be",
+      "storage": "512GB",
+      "price": 1199.0,
+      "sellerType": "marketplace",
+      "note": "Black, EU version. Undated comparison page; confirm the live price.",
+      "url": "https://www.comparer.be/telephones_mobiles/samsung/galaxy_s26_ultra_17_5_cm_6_9_pouces_12_go_512_go_200_mp_android_16_0_noir_1208277804/",
       "checked": "2026-12-23"
     }
   ],
   "promos": [
+    {
+      "title": "CashbackXL: 2% cashback at Samsung NL",
+      "country": "NL",
+      "kind": "cashback",
+      "status": "check",
+      "channel": "public",
+      "site": "cashbackxl.nl",
+      "detail": "2% on phones and electronics at samsung.com. Whether it is paid together with XMAS26 or a personal code is not confirmed. An alternative to Scoupy, not on top of it.",
+      "url": "https://www.cashbackxl.nl/webshops/samsung"
+    },
     {
       "title": "MediaWorld Christmas discounts with free MW Club card",
       "country": "IT",
@@ -467,8 +488,8 @@
       "country": "IT",
       "site": "samsung.com/it",
       "kind": "bundle",
-      "detail": "Buying the S26 Ultra together with a Galaxy Watch Ultra2 takes €50 off the basket, with a Watch9 €30, with Buds4 / Buds4 Pro €20. Fixed amounts, much smaller than the NL 10–15% Holiday bundle.",
-      "ends": "",
+      "detail": "Buying the S26 Ultra together with a Galaxy Watch Ultra2 takes €50 off the basket, with a Watch9 €30, with Buds4 / Buds4 Pro €20. Fixed amounts, much smaller than the NL 10–15% Holiday bundle. Joint-purchase offer listed as valid 9 Dec-11 Jan on the Samsung IT page.",
+      "ends": "2027-01-11",
       "status": "check",
       "channel": "public",
       "who": "Anyone (Italian delivery)",
