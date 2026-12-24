@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-24T12:10:00+01:00",
+  "lastChecked": "2026-12-24T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -345,6 +345,17 @@
       "sellerType": "samsung",
       "note": "Samsung's shop price is €2,149 (Sky Blue, Black, Cobalt Violet, White, Pink Gold). Calculated with every discount in the title. Phone only, extras not included.",
       "url": "https://www.samsung.com/nl/offer/holiday/",
+      "checked": "2026-12-24"
+    },
+    {
+      "country": "DE",
+      "site": "samsung.com/de",
+      "shop": "Samsung Germany: codes HOHO26 + WERO50",
+      "storage": "512GB",
+      "price": 1164.1,
+      "sellerType": "samsung",
+      "note": "€1,749 minus €400 and 10% (HOHO26), then €50 off when paying with Wero (WERO50). Reported on mydealz, not tested. German shop, so it needs a German delivery address.",
+      "url": "https://www.mydealz.de/deals/samsung-wero-galaxy-s26-ultra-256-gb-fur-98410-eur-512-gb-fur-116410-eur-gutscheinkombination-2900929",
       "checked": "2026-12-24"
     }
   ],
@@ -880,6 +891,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-24T13:00:00+01:00",
+      "level": "info",
+      "text": "New at Samsung Germany: HOHO26 + WERO50 bring the 512GB to €1,164.10. German delivery only, so not better for you.",
+      "url": "https://www.mydealz.de/deals/samsung-wero-galaxy-s26-ultra-256-gb-fur-98410-eur-512-gb-fur-116410-eur-gutscheinkombination-2900929"
+    },
+    {
       "at": "2026-12-24T12:25:00+01:00",
       "level": "info",
       "text": "Now read live from Samsung's shops: 512GB is €1,699 in NL, €1,599 in Italy, €1,749 in Belgium and Germany. 1TB is €1,959 in Italy and €2,149 elsewhere. The €1,399 offer is gone.",
@@ -1052,12 +1069,6 @@
       "level": "new-low",
       "text": "New lowest 512GB price: €1,079 for a new black S26 Ultra in Germany (idealo best price).",
       "url": "https://www.mydealz.de/deals/black-friday-samsung-galaxy-s26-ultra-512-gb-telekom-magentamobil-s-eco-90-gb-5g-eff-932-eur-mtl-2874545"
-    },
-    {
-      "at": "2026-11-22T08:30:00+01:00",
-      "level": "gift",
-      "text": "Samsung Germany gives a free 55-inch TV with any S26 Ultra (code BF2026) until 26 Nov, 13:59. Delivery inside Germany only.",
-      "url": "https://www.netzwelt.de/schnaeppchen/260517-black-friday-samsung-galaxy-s26-ultra-kaufen-55-zoll-fernseher-geschenkt-bekommen.html"
     }
   ],
   "history": [
@@ -1228,8 +1239,8 @@
     },
     {
       "date": "2026-12-24",
-      "best512": 989.58,
-      "where": "Lowest shop in the mydealz price comparison"
+      "best512": 1039.79,
+      "where": "Samsung: bundle 15% + XMAS26 + your personal code"
     }
   ],
   "dates": [
@@ -1336,10 +1347,48 @@
         }
       ],
       "addedBy": "claude"
+    },
+    {
+      "code": "HOHO26",
+      "country": "DE",
+      "discount": "€400 + 10%",
+      "verified": false,
+      "s26Ultra": true,
+      "type": "checkout",
+      "firstSeen": "2026-12-24T13:00:00+01:00",
+      "lastSeen": "2026-12-24T13:00:00+01:00",
+      "context": "Samsung Germany, Galaxy S26 Ultra. Takes €400 off, then 10%. Reported on mydealz; end date not known.",
+      "sources": [
+        {
+          "name": "mydealz",
+          "title": "Samsung | Wero: Galaxy S26 Ultra",
+          "url": "https://www.mydealz.de/deals/samsung-wero-galaxy-s26-ultra-256-gb-fur-98410-eur-512-gb-fur-116410-eur-gutscheinkombination-2900929"
+        }
+      ],
+      "addedBy": "claude"
+    },
+    {
+      "code": "WERO50",
+      "country": "DE",
+      "discount": "€50",
+      "verified": false,
+      "s26Ultra": true,
+      "type": "checkout",
+      "firstSeen": "2026-12-24T13:00:00+01:00",
+      "lastSeen": "2026-12-24T13:00:00+01:00",
+      "context": "Samsung Germany, only when paying with Wero. Combines with HOHO26 according to mydealz.",
+      "sources": [
+        {
+          "name": "mydealz",
+          "title": "Samsung | Wero: Galaxy S26 Ultra",
+          "url": "https://www.mydealz.de/deals/samsung-wero-galaxy-s26-ultra-256-gb-fur-98410-eur-512-gb-fur-116410-eur-gutscheinkombination-2900929"
+        }
+      ],
+      "addedBy": "claude"
     }
   ],
   "colourBoard": {
-    "updated": "2026-12-24T12:21:39+01:00",
+    "updated": "2026-12-24T13:00:29+01:00",
     "rows": [
       {
         "country": "NL",
