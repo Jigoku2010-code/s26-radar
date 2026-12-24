@@ -313,6 +313,28 @@
       "note": "Sky Blue, shipping not included. Trustpilot 3.0, with complaints about the second warranty year.",
       "url": "https://comparaiprezzi.it/prodotto/samsung-galaxy-s26-ultra-512gb-512-gb-sky-blue/",
       "checked": "2026-12-24"
+    },
+    {
+      "country": "NL",
+      "site": "phoneshop.nl",
+      "shop": "Phoneshop",
+      "storage": "512GB",
+      "price": 1229.0,
+      "sellerType": "shop",
+      "note": "Sky Blue; other colours in the colour checker. Free shipping.",
+      "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+      "checked": "2026-12-24"
+    },
+    {
+      "country": "NL",
+      "site": "phoneshop.nl",
+      "shop": "Phoneshop",
+      "storage": "1TB",
+      "price": 1649.0,
+      "sellerType": "shop",
+      "note": "Sky Blue; other colours in the colour checker. Free shipping.",
+      "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+      "checked": "2026-12-24"
     }
   ],
   "promos": [
@@ -1304,5 +1326,408 @@
       ],
       "addedBy": "claude"
     }
-  ]
+  ],
+  "colourBoard": {
+    "updated": "2026-12-24T12:30:00+01:00",
+    "rows": [
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1399,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Your basket on 24 Dec pointed to €1,749. Open the shop to check."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1399,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Your basket on 24 Dec pointed to €1,749. Open the shop to check."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Silver Shadow",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1359,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1599,
+        "checked": "2026-12-24",
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1599,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1599,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1599,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1229,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1259,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Silver Shadow",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 1699,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "IT",
+        "shop": "MultiBrand (San Giorgio)",
+        "url": "https://multibrandproject.it/collections/samsung-galaxy-s",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1050,
+        "checked": "2026-12-24",
+        "stale": true,
+        "note": "Undated listing. Call 06 8635 8692 first."
+      },
+      {
+        "country": "IT",
+        "shop": "MultiBrand (San Giorgio)",
+        "url": "https://multibrandproject.it/collections/samsung-galaxy-s",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1061,
+        "checked": "2026-12-24",
+        "stale": true,
+        "note": "Undated listing. Call 06 8635 8692 first."
+      },
+      {
+        "country": "IT",
+        "shop": "MultiBrand (San Giorgio)",
+        "url": "https://multibrandproject.it/collections/samsung-galaxy-s",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1061,
+        "checked": "2026-12-24",
+        "stale": true,
+        "note": "Undated listing. Call 06 8635 8692 first."
+      },
+      {
+        "country": "IT",
+        "shop": "Amico Emporio",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1103.8,
+        "checked": "2026-12-24",
+        "note": "Shipping included."
+      },
+      {
+        "country": "IT",
+        "shop": "Amico Emporio",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1110.8,
+        "checked": "2026-12-24",
+        "note": "Shipping included."
+      },
+      {
+        "country": "IT",
+        "shop": "Interteria",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1118.99,
+        "checked": "2026-12-24",
+        "note": "European warranty."
+      },
+      {
+        "country": "IT",
+        "shop": "Interteria",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1118.99,
+        "checked": "2026-12-24",
+        "note": "European warranty."
+      },
+      {
+        "country": "IT",
+        "shop": "Teknozone",
+        "url": "https://www.teknozone.it/smartphone-samsung/galaxy-s26/samsung-galaxy-s26-ultra-5g-512gb-12gb-ram-sky-blue-europa",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1135,
+        "checked": "2026-12-24",
+        "note": "European warranty."
+      },
+      {
+        "country": "IT",
+        "shop": "MediaWorld",
+        "url": "https://comparaiprezzi.it/prodotto/samsung-galaxy-s26-ultra-512gb-512-gb-sky-blue/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1399.49,
+        "checked": "2026-12-24"
+      }
+    ]
+  }
 }

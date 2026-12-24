@@ -33,6 +33,12 @@ for i, p in enumerate(d.get("promos", [])):
 for i, c in enumerate(d.get("codes", [])):
     if str(c.get("code", "")).upper() == "XMAS":
         errors.append("codes: XMAS is a corporate benefits-store code and must not be listed")
+for i, r in enumerate(d.get("colourBoard", {}).get("rows", [])):
+    miss = [f for f in ("country", "shop", "url", "storage", "colour", "checked") if not r.get(f)]
+    if miss or not isinstance(r.get("price"), (int, float)):
+        errors.append(f"colourBoard.rows[{i}] {r.get('shop')}: missing {', '.join(miss) or 'price'}")
+    if r.get("colour") not in ("Pink Gold", "Silver Shadow", "Cobalt Violet", "Sky Blue", "Black", "White") or r.get("storage") not in ("512GB", "1TB"):
+        errors.append(f"colourBoard.rows[{i}] unknown colour or storage")
 if errors:
     print("deals.json problems:\n- " + "\n- ".join(errors))
     sys.exit(1)

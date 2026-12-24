@@ -179,6 +179,35 @@ button.code { cursor: pointer; font: inherit; }
   .grid:not(.list) .seller-tag { position: static; order: 9; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) { .card { transition: transform .15s; } .card:hover { transform: translateY(-2px); } }
+
+/* colour checker */
+.cc { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--bg); }
+.cc-seg { display: flex; gap: 8px; margin-bottom: 14px; }
+.cc-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cc-phone { border: 2px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 14px; padding: 12px 4px 10px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.cc-phone[aria-pressed="true"] { border-color: var(--bar); background: var(--tile); }
+.cc-phone svg { width: 38px; height: 68px; transition: transform .25s; }
+.cc-phone[aria-pressed="true"] svg { transform: rotate(-6deg) scale(1.08); }
+.cc-phone b { font-size: 13px; line-height: 1.2; text-align: center; }
+.cc-phone span { font-size: 14px; font-weight: 700; color: var(--good); }
+.cc-phone span.none { color: var(--muted); font-weight: 600; font-size: 12px; }
+.cc-row { display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.cc-row div { flex: 1; min-width: 0; font-weight: 700; }
+.cc-row small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.cc-row strong { font-size: 18px; white-space: nowrap; }
+.cc-row.stale strong { color: var(--muted); }
+.cc-calc { margin-top: 16px; background: var(--tile); border-radius: 14px; padding: 14px; }
+.cc-calc h3 { margin: 0 0 4px; font-size: 17px; }
+.cc-calc p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.cc-links, .cc-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cc-links a { text-decoration: none; }
+.cc-calc label.cc-in { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 12px; }
+.cc-calc input { width: 120px; font: inherit; font-size: 18px; font-weight: 700; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--bg); }
+.cc-out { font-size: 26px; font-weight: 800; }
+.cc-out small { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+.cc-out.yes { color: var(--good); }
+@media (min-width: 640px) { .cc-phones { grid-template-columns: repeat(6, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .cc-phone svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -499,6 +528,28 @@ button.code { cursor: pointer; font: inherit; }
       "sellerType": "shop",
       "note": "Sky Blue, shipping not included. Trustpilot 3.0, with complaints about the second warranty year.",
       "url": "https://comparaiprezzi.it/prodotto/samsung-galaxy-s26-ultra-512gb-512-gb-sky-blue/",
+      "checked": "2026-12-24"
+    },
+    {
+      "country": "NL",
+      "site": "phoneshop.nl",
+      "shop": "Phoneshop",
+      "storage": "512GB",
+      "price": 1229.0,
+      "sellerType": "shop",
+      "note": "Sky Blue; other colours in the colour checker. Free shipping.",
+      "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+      "checked": "2026-12-24"
+    },
+    {
+      "country": "NL",
+      "site": "phoneshop.nl",
+      "shop": "Phoneshop",
+      "storage": "1TB",
+      "price": 1649.0,
+      "sellerType": "shop",
+      "note": "Sky Blue; other colours in the colour checker. Free shipping.",
+      "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
       "checked": "2026-12-24"
     }
   ],
@@ -1491,7 +1542,410 @@ button.code { cursor: pointer; font: inherit; }
       ],
       "addedBy": "claude"
     }
-  ]
+  ],
+  "colourBoard": {
+    "updated": "2026-12-24T12:30:00+01:00",
+    "rows": [
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1399,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Your basket on 24 Dec pointed to €1,749. Open the shop to check."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1399,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Your basket on 24 Dec pointed to €1,749. Open the shop to check."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1749,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Silver Shadow",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 2149,
+        "checked": "2026-10-05",
+        "stale": true,
+        "note": "List price since October."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1359,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1599,
+        "checked": "2026-12-24",
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1599,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1599,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1599,
+        "checked": "2026-12-22",
+        "stale": true,
+        "note": "Before the 10% code."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1229,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1249,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-12-512gb-black",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1259,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Silver Shadow",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 1649,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "NL",
+        "shop": "Phoneshop",
+        "url": "https://www.phoneshop.nl/telefoons/samsung-galaxy-s26-ultra-5g-dual-sim-s948b-16-1tb-black",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 1699,
+        "checked": "2026-12-24",
+        "note": "Free shipping."
+      },
+      {
+        "country": "IT",
+        "shop": "MultiBrand (San Giorgio)",
+        "url": "https://multibrandproject.it/collections/samsung-galaxy-s",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1050,
+        "checked": "2026-12-24",
+        "stale": true,
+        "note": "Undated listing. Call 06 8635 8692 first."
+      },
+      {
+        "country": "IT",
+        "shop": "MultiBrand (San Giorgio)",
+        "url": "https://multibrandproject.it/collections/samsung-galaxy-s",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1061,
+        "checked": "2026-12-24",
+        "stale": true,
+        "note": "Undated listing. Call 06 8635 8692 first."
+      },
+      {
+        "country": "IT",
+        "shop": "MultiBrand (San Giorgio)",
+        "url": "https://multibrandproject.it/collections/samsung-galaxy-s",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1061,
+        "checked": "2026-12-24",
+        "stale": true,
+        "note": "Undated listing. Call 06 8635 8692 first."
+      },
+      {
+        "country": "IT",
+        "shop": "Amico Emporio",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1103.8,
+        "checked": "2026-12-24",
+        "note": "Shipping included."
+      },
+      {
+        "country": "IT",
+        "shop": "Amico Emporio",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1110.8,
+        "checked": "2026-12-24",
+        "note": "Shipping included."
+      },
+      {
+        "country": "IT",
+        "shop": "Interteria",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1118.99,
+        "checked": "2026-12-24",
+        "note": "European warranty."
+      },
+      {
+        "country": "IT",
+        "shop": "Interteria",
+        "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1118.99,
+        "checked": "2026-12-24",
+        "note": "European warranty."
+      },
+      {
+        "country": "IT",
+        "shop": "Teknozone",
+        "url": "https://www.teknozone.it/smartphone-samsung/galaxy-s26/samsung-galaxy-s26-ultra-5g-512gb-12gb-ram-sky-blue-europa",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1135,
+        "checked": "2026-12-24",
+        "note": "European warranty."
+      },
+      {
+        "country": "IT",
+        "shop": "MediaWorld",
+        "url": "https://comparaiprezzi.it/prodotto/samsung-galaxy-s26-ultra-512gb-512-gb-sky-blue/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1399.49,
+        "checked": "2026-12-24"
+      }
+    ]
+  }
 }
 </script>
 <!-- DEALS-DATA-END -->
@@ -1507,6 +1961,22 @@ button.code { cursor: pointer; font: inherit; }
   <!-- DEALS -->
   <div class="view" id="view-deals">
     <article class="hero" id="hero"></article>
+    <section id="cc-wrap" aria-labelledby="cc-title" hidden>
+      <div class="h2" id="cc-title">Pick your colour</div>
+      <div class="cc">
+        <div class="cc-seg" id="cc-seg" role="group" aria-label="Storage"></div>
+        <div class="cc-phones" id="cc-phones" role="group" aria-label="Colour"></div>
+        <div id="cc-list" aria-live="polite"></div>
+        <div class="cc-calc">
+          <h3>What would I pay at Samsung NL?</h3>
+          <p>Open Samsung's page, type the price you see for your colour, and tap the discounts you have.</p>
+          <div class="cc-links" id="cc-links"></div>
+          <label class="cc-in">Price € <input id="cc-price" type="number" inputmode="decimal" min="0" step="0.01" value="1749"></label>
+          <div class="cc-opts" id="cc-opts" role="group" aria-label="Discounts"></div>
+          <div class="cc-out" id="cc-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
     <div class="count" id="count"></div>
     <div class="toolbar">
       <label for="sort">Sort by</label>
@@ -1726,6 +2196,44 @@ function boot(D) {
   }
   function safe(fn, name) { try { fn(); } catch (e) { if (window.console) console.error(name, e); var m = document.getElementById("count"); if (m) m.textContent = "Part of the page (" + name + ") couldn't be shown: " + e.message; } }
   safe(drawDeals, "deals"); applyLayout();
+  function colourChecker() {
+    var B = D.colourBoard; if (!B || !B.rows || !B.rows.length) return;
+    document.getElementById("cc-wrap").hidden = false;
+    var COL = [["Pink Gold", "#e9c3b4"], ["Silver Shadow", "#b9bcc2"], ["Cobalt Violet", "#6a5f93"], ["Sky Blue", "#a9cbe6"], ["Black", "#2b2c31"], ["White", "#f3f3f1"]];
+    var st = state.ccStorage || "512GB", col = state.ccColour || "Pink Gold";
+    var when = function (s) { return new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+    var old = function (r) { return r.stale || Date.now() - new Date(r.checked + "T12:00:00").getTime() > 3 * 864e5; };
+    var of = function (c) { return B.rows.filter(function (r) { return r.storage === st && r.colour === c; }).sort(function (a, b) { return (old(a) - old(b)) || a.price - b.price; }); };
+    var phone = function (c) { return '<svg viewBox="0 0 38 68" aria-hidden="true"><rect x="2" y="2" width="34" height="64" rx="6" fill="' + c + '" stroke="#1b1440" stroke-opacity=".35" stroke-width="1.5"/><g fill="#1b1440" fill-opacity=".55"><circle cx="11" cy="12" r="3.6"/><circle cx="11" cy="22" r="3.6"/><circle cx="11" cy="32" r="3.6"/><circle cx="20" cy="14" r="2"/><circle cx="20" cy="22" r="2.4"/></g></svg>'; };
+    function draw() {
+      var seg = document.getElementById("cc-seg"), ph = document.getElementById("cc-phones"), li = document.getElementById("cc-list");
+      seg.textContent = ""; ph.textContent = ""; li.textContent = "";
+      ["512GB", "1TB"].forEach(function (s) { var b = el("button", "chip", s); b.type = "button"; b.setAttribute("aria-pressed", String(s === st)); b.addEventListener("click", function () { st = state.ccStorage = s; save(); draw(); }); seg.appendChild(b); });
+      COL.forEach(function (c) {
+        var b = el("button", "cc-phone"), top = of(c[0]).filter(function (r) { return !old(r); })[0]; b.type = "button"; b.innerHTML = phone(c[1]);
+        b.setAttribute("aria-pressed", String(c[0] === col)); b.appendChild(el("b", null, c[0]));
+        b.appendChild(top ? el("span", null, eur(top.price)) : el("span", "none", "no fresh price"));
+        b.addEventListener("click", function () { col = state.ccColour = c[0]; save(); draw(); }); ph.appendChild(b);
+      });
+      of(col).forEach(function (r) {
+        var u = safeUrl(r.url), a = el(u ? "a" : "div", "cc-row" + (old(r) ? " stale" : "")); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; }
+        var t = el("div", null, (FLAG[r.country] || "") + " " + r.shop); t.appendChild(el("small", null, (old(r) ? "Seen " + when(r.checked) + ", may have changed. " : "Checked " + when(r.checked) + ". ") + (r.note || "")));
+        a.appendChild(t); a.appendChild(el("strong", null, eur(r.price))); li.appendChild(a);
+      });
+      if (!li.firstChild) li.appendChild(el("p", "empty", "No price found yet for this one."));
+    }
+    [["nl", "NL"], ["it", "IT"], ["be", "BE"], ["de", "DE"]].forEach(function (c) { var a = el("a", "chip", FLAG[c[1]] + " Samsung " + c[1]); a.href = "https://www.samsung.com/" + c[0] + "/smartphones/galaxy-s26-ultra/buy/"; a.target = "_blank"; a.rel = "noopener"; document.getElementById("cc-links").appendChild(a); });
+    var on = { x: true, b: true, p: true }, inp = document.getElementById("cc-price"), out = document.getElementById("cc-out");
+    function calc() {
+      var v = parseFloat(inp.value), f = (on.x ? .8 : 1) * (on.b ? .85 : 1) * (on.p ? .9 : 1); out.textContent = ""; out.className = "cc-out";
+      if (!(v > 0)) { out.appendChild(el("small", null, "Type a price to see the result.")); return; }
+      var t = Math.round(v * f * 100) / 100, bud = D.budget || 900; out.textContent = eur(t); if (t <= bud) out.className = "cc-out yes";
+      out.appendChild(el("small", null, (t <= bud ? "Within your " + eur(bud) + " budget." : eur(Math.round((t - bud) * 100) / 100) + " over your " + eur(bud) + " budget.") + " Phone only, extras not included."));
+    }
+    [["x", "XMAS26 −20%"], ["b", "Bundle −15%"], ["p", "Personal −10%"]].forEach(function (o) { var b = el("button", "chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", "true"); b.addEventListener("click", function () { on[o[0]] = !on[o[0]]; b.setAttribute("aria-pressed", String(on[o[0]])); calc(); }); document.getElementById("cc-opts").appendChild(b); });
+    inp.addEventListener("input", calc); draw(); calc();
+  }
+  safe(colourChecker, "colours");
 
   /* promos */
   var timers = [];
