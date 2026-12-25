@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-25T13:00:00+01:00",
+  "lastChecked": "2026-12-25T16:05:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -178,9 +178,9 @@
       "storage": "512GB",
       "price": 1399.49,
       "sellerType": "shop",
-      "note": "Page price on 21 Dec (Sky Blue). When App Days are on, the app + free MW Club card take 15% off (about €1,190). Lowest in December was €1,147.07 (11–15 Dec). Black was €1,499.49 on 22-23 Dec. The black page also showed €224.92 extra off in the app with MW Club (about €1,274.57), but the page is undated: check the app.",
+      "note": "Sky Blue, sold by MediaWorld, free store pickup (Casoria, Marcianise). The page shows an App Days Christmas banner: 15% off in the app with the free MW Club card, about €1,190. No dates shown, so check the app.",
       "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html",
-      "checked": "2026-12-21"
+      "checked": "2026-12-25"
     },
     {
       "country": "IT",
@@ -191,7 +191,7 @@
       "sellerType": "shop",
       "note": "€1,499 without the card. The 25% club cart discount ran 26-30 Nov (about €1,124 on this price); check your cart in case it returns.",
       "url": "https://www.unieuro.it/online/Smartphone/Galaxy-S26-Ultra-Smartphone-AI-512GB-Privacy-Display-integrato-Processore-potente-Assistente-Foto-Camera-200-MP-5000-mAh-Cobalt-Violet-pidSAMS26ULTRA512V",
-      "checked": "2026-12-22"
+      "checked": "2026-12-25"
     },
     {
       "country": "IT",
@@ -400,6 +400,17 @@
       "sellerType": "samsung",
       "note": "€1,599 minus 15%. Needs a Sky Italy login with Sky Extra. The S26 Ultra isn't named, and this assumes the Sky store has the public price.",
       "url": "https://extra.sky.it/partnership/samsung/",
+      "checked": "2026-12-25"
+    },
+    {
+      "country": "IT",
+      "site": "euronics.it",
+      "shop": "Euronics (Via Argine, Portici, Volla, Casoria)",
+      "storage": "512GB",
+      "price": 1599.0,
+      "sellerType": "shop",
+      "note": "Black, website price, page undated. Free pickup in store. Local shops can set their own price; the Tufano flyer until 31 Dec shows no S26 Ultra price. Via Argine: 081 559 3410.",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/samsung---smartphone-galaxy-s26-ultra-512gb-12gb-black/262001833.html",
       "checked": "2026-12-25"
     }
   ],
@@ -959,6 +970,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-25T16:05:00+01:00",
+      "level": "info",
+      "text": "Big stores near San Giorgio: MediaWorld €1,399 (about €1,190 if the app's 15% is on), Unieuro €1,399 with club card, Euronics €1,599 online.",
+      "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html"
+    },
+    {
       "at": "2026-12-25T13:00:00+01:00",
       "level": "info",
       "text": "Samsung prices unchanged. The German codes HOHO26 and WERO50 run until 6 January. Samsung Italy has a free prize game until 4 January.",
@@ -1131,12 +1148,6 @@
       "level": "new-low",
       "text": "New lowest 512GB price: €1,075 at bol.com plaza (NL), down from €1,145.90.",
       "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/"
-    },
-    {
-      "at": "2026-11-23T13:00:00+01:00",
-      "level": "info",
-      "text": "Correction: the €250 cashback badge on Coolblue's S26 Ultra is from a June-July promotion. Coolblue's current Black Friday cashback doesn't cover the S26 Ultra.",
-      "url": "https://www.coolblue.nl/download/d2fa61ad01fad5db68dae5379d7507a4/Actiehandleiding%5FFlip8S26FE.pdf"
     }
   ],
   "history": [
@@ -1680,15 +1691,6 @@
       },
       {
         "country": "IT",
-        "shop": "MediaWorld",
-        "url": "https://comparaiprezzi.it/prodotto/samsung-galaxy-s26-ultra-512gb-512-gb-sky-blue/",
-        "storage": "512GB",
-        "colour": "Sky Blue",
-        "price": 1399.49,
-        "checked": "2026-12-24"
-      },
-      {
-        "country": "IT",
         "shop": "Smarter Store",
         "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/samsung_galaxy_s26_ultra_12gb_512gb-v",
         "storage": "512GB",
@@ -2146,6 +2148,66 @@
         "price": 2149.0,
         "checked": "2026-12-25",
         "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "MediaWorld",
+        "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1399.49,
+        "checked": "2026-12-25",
+        "note": "About €1,190 in the app if App Days are on."
+      },
+      {
+        "country": "IT",
+        "shop": "Unieuro",
+        "url": "https://www.unieuro.it/online/products?q=s26",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1399,
+        "checked": "2026-12-25",
+        "note": "With the free Unieuro Club card."
+      },
+      {
+        "country": "IT",
+        "shop": "Unieuro",
+        "url": "https://www.unieuro.it/online/products?q=s26",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1399,
+        "checked": "2026-12-25",
+        "note": "With the free Unieuro Club card."
+      },
+      {
+        "country": "IT",
+        "shop": "Unieuro",
+        "url": "https://www.unieuro.it/online/products?q=s26",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1399,
+        "checked": "2026-12-25",
+        "note": "With the free Unieuro Club card."
+      },
+      {
+        "country": "IT",
+        "shop": "Unieuro",
+        "url": "https://www.unieuro.it/online/products?q=s26",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1499,
+        "checked": "2026-12-25",
+        "note": "No club price shown."
+      },
+      {
+        "country": "IT",
+        "shop": "Euronics",
+        "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/samsung---smartphone-galaxy-s26-ultra-512gb-12gb-black/262001833.html",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1599,
+        "checked": "2026-12-25",
+        "note": "Website price, page undated."
       }
     ]
   },
