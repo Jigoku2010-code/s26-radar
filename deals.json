@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-26T07:30:00+01:00",
+  "lastChecked": "2026-12-26T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -993,6 +993,11 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-26T13:00:00+01:00",
+      "level": "info",
+      "text": "Nothing new. Samsung prices unchanged, and no new store flyers with a 512GB price yet. MediaWorld's 15% app discount runs until 28 December."
+    },
+    {
       "at": "2026-12-26T07:30:00+01:00",
       "level": "info",
       "text": "MediaWorld's 15% app discount is back until 28 December: 512GB Sky Blue about €1,190 with the free MW Club card.",
@@ -1165,12 +1170,6 @@
       "level": "new-low",
       "text": "New lowest 512GB: €1,064.99 at bol.com plaza (NL). Belsimpel €1,069. Still above your €900 budget.",
       "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/"
-    },
-    {
-      "at": "2026-11-24T13:00:00+01:00",
-      "level": "expired",
-      "text": "Samsung Italy 5% off orders over €1,000 ended today at 09:00.",
-      "url": "https://news.samsung.com/it/samsung-black-friday-2026-e-il-momento-giusto-per-un-nuovo-galaxy"
     }
   ],
   "history": [
@@ -1512,7 +1511,7 @@
     }
   ],
   "colourBoard": {
-    "updated": "2026-12-26T07:30:31+01:00",
+    "updated": "2026-12-26T13:00:42+01:00",
     "rows": [
       {
         "country": "NL",
@@ -1808,436 +1807,6 @@
         "note": "Website price, page undated."
       },
       {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Sky Blue",
-        "price": 1699.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Sky Blue",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Black",
-        "price": 1699.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Black",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Cobalt Violet",
-        "price": 1699.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Cobalt Violet",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "White",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Pink Gold",
-        "price": 1699.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Pink Gold",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "NL",
-        "shop": "Samsung NL",
-        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Silver Shadow",
-        "price": 1699.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Pink Gold",
-        "price": 1599.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Silver Shadow",
-        "price": 1599.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Cobalt Violet",
-        "price": 1599.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Black",
-        "price": 1599.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Sky Blue",
-        "price": 1599.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "White",
-        "price": 1599.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Silver Shadow",
-        "price": 1959.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Cobalt Violet",
-        "price": 1959.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Black",
-        "price": 1959.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Sky Blue",
-        "price": 1959.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "IT",
-        "shop": "Samsung Italy",
-        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "White",
-        "price": 1959.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Sky Blue",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Pink Gold",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Black",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Silver Shadow",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Cobalt Violet",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Sky Blue",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Pink Gold",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Black",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Cobalt Violet",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "BE",
-        "shop": "Samsung Belgium",
-        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "White",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Cobalt Violet",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Cobalt Violet",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Sky Blue",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Sky Blue",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Black",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Black",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "White",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "White",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Pink Gold",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Pink Gold",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "512GB",
-        "colour": "Silver Shadow",
-        "price": 1749.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
-        "country": "DE",
-        "shop": "Samsung Germany",
-        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
-        "storage": "1TB",
-        "colour": "Silver Shadow",
-        "price": 2149.0,
-        "checked": "2026-12-26",
-        "note": "Read from Samsung's shop. Before codes and bundle."
-      },
-      {
         "country": "IT",
         "shop": "MediaWorld",
         "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564036.html",
@@ -2246,6 +1815,436 @@
         "price": 1499.49,
         "checked": "2026-12-26",
         "note": "About €1,275 in the app until 28 Dec."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1699.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1699.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1699.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1699.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Samsung NL",
+        "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1699.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1599.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1599.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1599.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1599.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1599.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1599.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Silver Shadow",
+        "price": 1959.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 1959.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 1959.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 1959.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Samsung Italy",
+        "url": "https://www.samsung.com/it/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 1959.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "BE",
+        "shop": "Samsung Belgium",
+        "url": "https://www.samsung.com/be/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Cobalt Violet",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Sky Blue",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "White",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Pink Gold",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Pink Gold",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "512GB",
+        "colour": "Silver Shadow",
+        "price": 1749.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "DE",
+        "shop": "Samsung Germany",
+        "url": "https://www.samsung.com/de/smartphones/galaxy-s26-ultra/buy/",
+        "storage": "1TB",
+        "colour": "Silver Shadow",
+        "price": 2149.0,
+        "checked": "2026-12-26",
+        "note": "Read from Samsung's shop. Before codes and bundle."
       }
     ]
   },
