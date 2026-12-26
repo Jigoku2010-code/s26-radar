@@ -5,13 +5,13 @@
     "www.samsung.com": "2026-12-20T07:01:40.342057+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 19,
-    "samsung-nl-offers": 20
+    "samsung-it-offers": 18,
+    "samsung-nl-offers": 19
   },
   "http": {
     "https://androidworld.nl/feed/": {
-      "etag": "\"81a83a4658901f81e76cac48a5d26a02\"",
-      "modified": "Sat, 26 Dec 2026 10:43:00 GMT"
+      "etag": "\"43206c0ba65abb4f740251bfa5d31ada\"",
+      "modified": "Sat, 26 Dec 2026 18:43:41 GMT"
     },
     "https://images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/26-255_NL_Actievoorwaarden_Base_S10_FE_S12_Book_Cover_FOC_W49_W53_V2.pdf": {
       "etag": "\"540b2516d57b76db13b6da22ff24a614:1794926469.507009\"",
@@ -52,28 +52,25 @@
     "https://nl.pepper.com/rss/hot": {},
     "https://nl.pepper.com/rss/nieuw": {},
     "https://www.androidplanet.nl/feed/": {
-      "etag": "\"45f1f20c80cb9220818e95def699223b\"",
-      "modified": "Sat, 26 Dec 2026 15:00:00 GMT"
+      "etag": "\"3190698b09415082c6b7ac1746c9189a\"",
+      "modified": "Sat, 26 Dec 2026 18:06:00 GMT"
     },
     "https://www.galaxyclub.nl/feed/": {
       "modified": "Wed, 23 Dec 2026 16:27:58 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "cc47b5c9f4a970edebed1810383fd637",
-      "modified": "Sat, 26 Dec 2026 16:43:51 GMT"
+      "etag": "eaa0a4be27e1ad185024b1907ba5494b",
+      "modified": "Sat, 26 Dec 2026 20:34:46 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
       "etag": "W/\"51612ad8cf3aa671ddab020d168c5df8-gzip\"",
       "modified": "Sat, 26 Dec 2026 13:15:12 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddf28-6638b8cfa93e0\"",
-      "modified": "Sat, 26 Dec 2026 16:01:17 GMT"
+      "etag": "W/\"ddf29-6638e9888a208\"",
+      "modified": "Sat, 26 Dec 2026 19:39:15 GMT"
     },
-    "https://www.samsung.com/it/offer/holiday/": {
-      "etag": "W/\"79f1d-66350392f90c0\"",
-      "modified": "Wed, 23 Dec 2026 17:14:28 GMT"
-    },
+    "https://www.samsung.com/it/offer/holiday/": {},
     "https://www.samsung.com/it/offer/piu-acquisti-piu-risparmi/": {
       "etag": "W/\"835dc-663501c234d28\"",
       "modified": "Wed, 23 Dec 2026 17:06:20 GMT"
@@ -123,8 +120,8 @@
       "modified": "Wed, 23 Dec 2026 17:10:05 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e0209-6638abe47b0f0\"",
-      "modified": "Sat, 26 Dec 2026 15:03:29 GMT"
+      "etag": "W/\"e0106-6638dd22f4620\"",
+      "modified": "Sat, 26 Dec 2026 18:43:48 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
       "etag": "W/\"90ab9-663341ca68bf0\"",
@@ -142,25 +139,32 @@
       "etag": "W/\"8824d-66334216b76a0\"",
       "modified": "Tue, 22 Dec 2026 07:43:30 GMT"
     },
-    "https://www.samsung.com/nl/offer/samsung-care-plus/": {},
+    "https://www.samsung.com/nl/offer/samsung-care-plus/": {
+      "etag": "W/\"9aa93-6633421720268\"",
+      "modified": "Tue, 22 Dec 2026 07:43:30 GMT"
+    },
     "https://www.samsung.com/nl/offer/tvs-and-soundbars/": {
       "etag": "W/\"94c2b-663341b5edd38\"",
       "modified": "Tue, 22 Dec 2026 07:41:48 GMT"
     },
-    "https://www.smartphonology.it/feed/": {},
+    "https://www.smartphonology.it/feed/": {
+      "etag": "\"b4d9bd6cf3dfaf3a8d128b6d886ac15b\""
+    },
     "https://www.smartworld.it/feed": {
-      "modified": "Sat, 26 Dec 2026 16:10:41 GMT"
+      "modified": "Sat, 26 Dec 2026 18:27:17 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Sat, 26 Dec 2026 16:40:00 GMT"
+      "modified": "Sat, 26 Dec 2026 19:30:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Sat, 26 Dec 2026 16:44:26 GMT"
+      "modified": "Sat, 26 Dec 2026 20:31:52 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
-      "etag": "\"007691be853c581c16d8c72ca5841e3d\"",
-      "modified": "Sat, 26 Dec 2026 16:12:37 GMT"
+      "etag": "\"63aab0c69dd59e3c0c8dd2914c6652e2\"",
+      "modified": "Sat, 26 Dec 2026 17:00:54 GMT"
     },
-    "https://www.xiaomitoday.it/feed/": {}
+    "https://www.xiaomitoday.it/feed/": {
+      "modified": "Sat, 26 Dec 2026 11:58:44 GMT"
+    }
   }
 }
