@@ -5,8 +5,8 @@
     "www.samsung.com": "2026-12-20T07:01:40.342057+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 18,
-    "samsung-nl-offers": 19
+    "samsung-it-offers": 17,
+    "samsung-nl-offers": 18
   },
   "http": {
     "https://androidworld.nl/feed/": {
@@ -52,23 +52,23 @@
     "https://nl.pepper.com/rss/hot": {},
     "https://nl.pepper.com/rss/nieuw": {},
     "https://www.androidplanet.nl/feed/": {
-      "etag": "\"3190698b09415082c6b7ac1746c9189a\"",
-      "modified": "Sat, 26 Dec 2026 18:06:00 GMT"
+      "etag": "\"ddbedcc01d1ed8aab03df4e061f63ce6\"",
+      "modified": "Sat, 26 Dec 2026 21:23:48 GMT"
     },
     "https://www.galaxyclub.nl/feed/": {
       "modified": "Wed, 23 Dec 2026 16:27:58 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "eaa0a4be27e1ad185024b1907ba5494b",
-      "modified": "Sat, 26 Dec 2026 20:34:46 GMT"
+      "etag": "455c6e7cf48fb70052b59b1529ecf203",
+      "modified": "Sun, 27 Dec 2026 01:55:02 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
       "etag": "W/\"51612ad8cf3aa671ddab020d168c5df8-gzip\"",
       "modified": "Sat, 26 Dec 2026 13:15:12 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddf29-6638e9888a208\"",
-      "modified": "Sat, 26 Dec 2026 19:39:15 GMT"
+      "etag": "W/\"de00f-663919f8aa418\"",
+      "modified": "Sat, 26 Dec 2026 23:15:58 GMT"
     },
     "https://www.samsung.com/it/offer/holiday/": {},
     "https://www.samsung.com/it/offer/piu-acquisti-piu-risparmi/": {
@@ -120,8 +120,8 @@
       "modified": "Wed, 23 Dec 2026 17:10:05 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e0106-6638dd22f4620\"",
-      "modified": "Sat, 26 Dec 2026 18:43:48 GMT"
+      "etag": "W/\"e0106-66390e9f84ba0\"",
+      "modified": "Sat, 26 Dec 2026 22:25:12 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
       "etag": "W/\"90ab9-663341ca68bf0\"",
@@ -151,13 +151,13 @@
       "etag": "\"b4d9bd6cf3dfaf3a8d128b6d886ac15b\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Sat, 26 Dec 2026 18:27:17 GMT"
+      "modified": "Sun, 27 Dec 2026 01:01:03 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
       "modified": "Sat, 26 Dec 2026 19:30:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Sat, 26 Dec 2026 20:31:52 GMT"
+      "modified": "Sun, 27 Dec 2026 02:01:29 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
       "etag": "\"63aab0c69dd59e3c0c8dd2914c6652e2\"",
