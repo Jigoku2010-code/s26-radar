@@ -5,8 +5,8 @@
     "www.samsung.com": "2026-12-20T07:01:40.342057+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 15,
-    "samsung-nl-offers": 16
+    "samsung-it-offers": 14,
+    "samsung-nl-offers": 15
   },
   "http": {
     "https://androidworld.nl/feed/": {
@@ -59,21 +59,18 @@
       "modified": "Wed, 23 Dec 2026 16:27:58 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "85ea00eb9c3176ee4a10c378c30a2830",
-      "modified": "Sun, 27 Dec 2026 18:28:35 GMT"
+      "etag": "6335eaddbe1171899f033dab00efa28d",
+      "modified": "Sun, 27 Dec 2026 23:19:36 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
       "etag": "W/\"51612ad8cf3aa671ddab020d168c5df8-gzip\"",
       "modified": "Sat, 26 Dec 2026 13:15:12 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddefe-663a145fbdb50\"",
-      "modified": "Sun, 27 Dec 2026 17:56:15 GMT"
+      "etag": "W/\"dde04-663a2a97379a8\"",
+      "modified": "Sun, 27 Dec 2026 19:35:39 GMT"
     },
-    "https://www.samsung.com/it/offer/holiday/": {
-      "etag": "W/\"79f1d-66350392f90c0\"",
-      "modified": "Wed, 23 Dec 2026 17:14:28 GMT"
-    },
+    "https://www.samsung.com/it/offer/holiday/": {},
     "https://www.samsung.com/it/offer/piu-acquisti-piu-risparmi/": {
       "etag": "W/\"835dc-663501c234d28\"",
       "modified": "Wed, 23 Dec 2026 17:06:20 GMT"
@@ -123,8 +120,8 @@
       "modified": "Wed, 23 Dec 2026 17:10:05 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e0106-663a08c0cd7a8\"",
-      "modified": "Sun, 27 Dec 2026 17:04:15 GMT"
+      "etag": "W/\"e0106-663a55584c470\"",
+      "modified": "Sun, 27 Dec 2026 22:46:55 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
       "etag": "W/\"90ab9-663341ca68bf0\"",
@@ -154,13 +151,13 @@
       "etag": "\"0fb4abed143238ddb6149307fdfc04b7\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Sun, 27 Dec 2026 18:28:35 GMT"
+      "modified": "Sun, 27 Dec 2026 22:26:47 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Sun, 27 Dec 2026 18:35:00 GMT"
+      "modified": "Sun, 27 Dec 2026 20:50:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Sun, 27 Dec 2026 18:41:10 GMT"
+      "modified": "Sun, 27 Dec 2026 23:22:07 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
       "etag": "\"b084c9975c3a6e9e37a459b4f539c4ac\"",
