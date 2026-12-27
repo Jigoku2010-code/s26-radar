@@ -76,7 +76,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-27T11:28:25+00:00",
+      "lastSeen": "2026-12-27T18:37:06+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -99,7 +99,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-27T11:28:25+00:00",
+      "lastSeen": "2026-12-27T18:37:06+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -122,7 +122,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-27T11:28:25+00:00",
+      "lastSeen": "2026-12-27T18:37:06+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -136,7 +136,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-27T11:28:25+00:00",
+      "lastSeen": "2026-12-27T18:37:06+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -172,7 +172,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-27T11:28:25+00:00",
+  "lastRun": "2026-12-27T18:37:06+00:00",
   "countries": [
     "NL",
     "IT"
@@ -189,8 +189,8 @@
       "id": "androidworld",
       "name": "Androidworld",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "galaxyclub",
@@ -261,8 +261,8 @@
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "ok, but no items (feed address may have changed)",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "smartworld",
@@ -296,8 +296,8 @@
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "ok, but no items (feed address may have changed)",
-      "items": 0
+      "status": "ok",
+      "items": 15
     }
   ]
 }
