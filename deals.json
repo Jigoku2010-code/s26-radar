@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-28T07:30:00+01:00",
+  "lastChecked": "2026-12-28T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -1040,6 +1040,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-28T13:00:00+01:00",
+      "level": "info",
+      "text": "Samsung prices unchanged. White 512GB in Dutch shops: from €1,199.99 at bol plaza, €1,249 at Belsimpel.",
+      "url": "https://www.kieskeurig.nl/smartphone/product/52145354-samsung-galaxy-s26-ultra-512gb-wit"
+    },
+    {
       "at": "2026-12-28T07:30:00+01:00",
       "level": "info",
       "text": "New personal discount (NL): Club Staatsloterij members get 10% off in the Samsung shop until 9 January. Samsung prices unchanged.",
@@ -1211,12 +1217,6 @@
       "level": "ending",
       "text": "Ends today 13:59: free TV or washing machine with an S26 Ultra in Samsung's German shop (code BF2026, Germany delivery only).",
       "url": "https://www.samsung.com/de/"
-    },
-    {
-      "at": "2026-11-25T13:00:00+01:00",
-      "level": "new-low",
-      "text": "Amazon NL dropped to €1,099 for the 512GB (lowest in the Netherlands today). Still above your €900 budget.",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/"
     }
   ],
   "history": [
@@ -1568,7 +1568,7 @@
     }
   ],
   "colourBoard": {
-    "updated": "2026-12-28T07:30:32+01:00",
+    "updated": "2026-12-28T13:00:42+01:00",
     "rows": [
       {
         "country": "NL",
@@ -2322,6 +2322,46 @@
         "price": 2149.0,
         "checked": "2026-12-28",
         "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "bol.com plaza",
+        "url": "https://www.kieskeurig.nl/smartphone/product/52145354-samsung-galaxy-s26-ultra-512gb-wit",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1199.99,
+        "checked": "2026-12-28",
+        "note": "Marketplace seller, delivery takes 6 days or more."
+      },
+      {
+        "country": "NL",
+        "shop": "Belsimpel",
+        "url": "https://www.kieskeurig.nl/smartphone/product/52145354-samsung-galaxy-s26-ultra-512gb-wit",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1249,
+        "checked": "2026-12-28",
+        "note": "Next-day delivery."
+      },
+      {
+        "country": "NL",
+        "shop": "Coolblue",
+        "url": "https://www.kieskeurig.nl/smartphone/product/52145354-samsung-galaxy-s26-ultra-512gb-wit",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1449,
+        "checked": "2026-12-28",
+        "note": "With the free JBL speaker claim."
+      },
+      {
+        "country": "NL",
+        "shop": "MediaMarkt",
+        "url": "https://www.kieskeurig.nl/smartphone/product/52145354-samsung-galaxy-s26-ultra-512gb-wit",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1449,
+        "checked": "2026-12-28",
+        "note": "With the free JBL speaker claim."
       }
     ]
   },
