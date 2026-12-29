@@ -4,5 +4,15 @@
     "www.mediaworld.it": "2026-12-30T21:46:09.212929+00:00",
     "www.trovaprezzi.it": "2026-12-30T21:46:16.004459+00:00"
   },
-  "http": {}
+  "http": {
+    "https://androidworld.nl/google/pixel-10-pro/los-toestel/": {},
+    "https://multibrandproject.it/collections/google-pixel-10/products.json?limit=250": {
+      "etag": "W/\"sfr:computation:v2:894f8a4ad0eb51f675c9ef1fc816cee598cb3095d553a787e88e05f4845d63ad\""
+    },
+    "https://www.androidplanet.nl/google/pixel-10-pro/prijzen/128gb/": {},
+    "https://www.coolblue.nl/product/972026/google-pixel-10-pro-128gb-grijs-5g.html": {},
+    "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-grigio-argento/252010606.html": {},
+    "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-grigio-creta/252010605.html": {},
+    "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html": {}
+  }
 }
