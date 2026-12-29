@@ -38,16 +38,17 @@ SANE = (300, 1600)      # anything outside is a parsing mistake or an accessory
 #   product's own add-to-cart button instead (only there when it can be ordered).
 # tracker: a price comparison site, so stock is not known.
 _EU = "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-"
+_BUY = r'HasServices"[^>]*data-pid="%s"[^>]*>\s*<span[^>]*>\s*Aggiungi al carrello'
 SOURCES = [
     {"id": "multibrand", "shop": "MultiBrand Project (San Giorgio a Cremano)", "country": "IT", "kind": "shopify",
      "url": "https://multibrandproject.it/collections/google-pixel-10/products.json?limit=250",
      "link": "https://multibrandproject.it/products/", "note": "Call 06 8635 8692 before you go."},
     {"id": "euronics-black", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "nero-ossidiana/252010604.html",
-     "buy": r"""HasServices"[^>]*data-pid="252010604\""""},
+     "buy": _BUY % "252010604"},
     {"id": "euronics-grey", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-creta/252010605.html",
-     "buy": r"""HasServices"[^>]*data-pid="252010605\""""},
+     "buy": _BUY % "252010605"},
     {"id": "euronics-silver", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-argento/252010606.html",
-     "buy": r"""HasServices"[^>]*data-pid="252010606\""""},
+     "buy": _BUY % "252010606"},
     {"id": "coolblue", "shop": "Coolblue", "country": "NL", "kind": "page",
      "url": "https://www.coolblue.nl/product/972026/google-pixel-10-pro-128gb-grijs-5g.html"},
     {"id": "androidworld", "shop": "Androidworld (cheapest shop)", "country": "NL", "kind": "page", "tracker": True,
