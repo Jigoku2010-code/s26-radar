@@ -1,6 +1,69 @@
 {
   "codes": [
     {
+      "code": "PROMOTV",
+      "country": "IT",
+      "firstSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "Il codice PROMOTV offre fino al 25% di sconto extra, con una percentuale che dipende dal modello. Le condizioni ufficiali prevedono quattro fasce, pari al 10%, 15%, 20% o 25%, e comprendono TV, soundb…",
+      "sources": [
+        {
+          "name": "Smartphonology",
+          "title": "Offerte di fine anno Samsung: codici sconto fino al 25% su Galaxy, TV, monitor ed elettrodomestici",
+          "url": "https://www.smartphonology.it/samsung-offerte-fine-anno-codici-sconto/",
+          "published": "2026-12-29T12:43:19+00:00"
+        }
+      ],
+      "type": "checkout",
+      "discount": "25%",
+      "expires": null,
+      "expired": false
+    },
+    {
+      "code": "SAMSUNGCASA",
+      "country": "IT",
+      "firstSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "Il codice SAMSUNGCASA vale su una selezione di elettrodomestici in promozione, tra frigoriferi, lavatrici, asciugatrici, lavastoviglie, forni, piani cottura e aspirapolvere. Lo sconto è del 5%, 10%, 1…",
+      "sources": [
+        {
+          "name": "Smartphonology",
+          "title": "Offerte di fine anno Samsung: codici sconto fino al 25% su Galaxy, TV, monitor ed elettrodomestici",
+          "url": "https://www.smartphonology.it/samsung-offerte-fine-anno-codici-sconto/",
+          "published": "2026-12-29T12:43:19+00:00"
+        }
+      ],
+      "type": "checkout",
+      "discount": "5%",
+      "expires": null,
+      "expired": false
+    },
+    {
+      "code": "MONITOR4U",
+      "country": "IT",
+      "firstSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "Il codice MONITOR4U è dedicato ai monitor PC Samsung in promozione. In base al modello, lo sconto extra è del 15% o del 20%, quindi arriva fino al 20%. Tra i monitor inclusi nelle condizioni ufficiali…",
+      "sources": [
+        {
+          "name": "Smartphonology",
+          "title": "Offerte di fine anno Samsung: codici sconto fino al 25% su Galaxy, TV, monitor ed elettrodomestici",
+          "url": "https://www.smartphonology.it/samsung-offerte-fine-anno-codici-sconto/",
+          "published": "2026-12-29T12:43:19+00:00"
+        }
+      ],
+      "type": "checkout",
+      "discount": "15%",
+      "expires": null,
+      "expired": false
+    },
+    {
       "code": "FD15",
       "country": "NL",
       "firstSeen": "2026-12-17T16:58:00+00:00",
@@ -76,7 +139,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-29T13:08:08+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -92,6 +155,12 @@
       "firstSeen": "2026-12-14T10:23:00+00:00",
       "sources": [
         {
+          "name": "Smartphonology",
+          "title": "Offerte di fine anno Samsung: codici sconto fino al 25% su Galaxy, TV, monitor ed elettrodomestici",
+          "url": "https://www.smartphonology.it/samsung-offerte-fine-anno-codici-sconto/",
+          "published": "2026-12-29T12:43:19+00:00"
+        },
+        {
           "name": "Tom's Hardware Italia",
           "title": "Samsung, sconti di Natale su Galaxy, TV ed elettrodomestici",
           "url": "https://www.tomshw.it/offerte/samsung-sconti-di-natale-su-galaxy-tv-ed-elettrodomestici-fino-al-30-extra-con-i-codici",
@@ -99,7 +168,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-29T13:08:08+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -122,7 +191,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-29T13:08:08+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -136,7 +205,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-29T13:08:08+00:00",
+      "lastSeen": "2026-12-29T20:58:17+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -172,7 +241,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-29T13:08:08+00:00",
+  "lastRun": "2026-12-29T20:58:17+00:00",
   "countries": [
     "NL",
     "IT"
@@ -210,8 +279,8 @@
       "id": "mondomobileweb",
       "name": "MondoMobileWeb",
       "country": "IT",
-      "status": "robots-unavailable",
-      "items": 0
+      "status": "ok",
+      "items": 15
     },
     {
       "id": "pepper-nl-hot",
@@ -231,14 +300,14 @@
       "id": "samsung-it-newsroom",
       "name": "Samsung Newsroom Italia",
       "country": "IT",
-      "status": "robots-unavailable",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "robots-unavailable",
+      "status": "unchanged",
       "items": 0
     },
     {
@@ -254,15 +323,15 @@
       "name": "Samsung.com NL offers",
       "country": "NL",
       "status": "ok",
-      "items": 6,
-      "crawled": "5 of 13 linked pages this run"
+      "items": 2,
+      "crawled": "1 of 13 linked pages this run"
     },
     {
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "ok, but no items (feed address may have changed)",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "smartworld",
@@ -296,8 +365,8 @@
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "ok, but no items (feed address may have changed)",
-      "items": 0
+      "status": "ok",
+      "items": 15
     }
   ]
 }
