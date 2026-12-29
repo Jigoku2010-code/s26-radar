@@ -1,0 +1,51 @@
+name: Pixel radar
+
+# Every 3 hours, away from the code hunter (:47) and the deals.json updates.
+on:
+  schedule:
+    - cron: "17 2-23/3 * * *"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - scripts/pixel_radar.py
+      - .github/workflows/pixel-radar.yml
+
+permissions:
+  contents: write   # to commit pixel.json
+  issues: write     # to open an issue (= a GitHub notification) at or under the target price
+
+concurrency:
+  group: pixel-radar
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the price reader
+        run: python -m unittest scripts/test_pixel_radar.py
+
+      - name: Check prices
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/pixel_radar.py
+
+      - name: Save results
+        run: |
+          git config user.name "s26-radar pixel radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pixel.json .pixel-state.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Pixel radar $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 20
+          done
+          exit 1

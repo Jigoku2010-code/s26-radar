@@ -1,0 +1,64 @@
+{
+  "target": 630,
+  "phone": "Google Pixel 10 Pro",
+  "rows": [
+    {
+      "title": "Google Pixel 10 Pro 128GB",
+      "storage": "128GB",
+      "price": 671.99,
+      "stock": "unknown",
+      "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/google_pixel_10_pro_128gb-v",
+      "source": "trovaprezzi",
+      "shop": "Trovaprezzi (cheapest shop)",
+      "country": "IT",
+      "note": "Comparison site: check the seller and that it ships from the EU.",
+      "checked": "2026-12-28T19:44:00+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 128GB",
+      "storage": "128GB",
+      "price": 730.8,
+      "stock": "in",
+      "url": "https://www.mediaworld.it/it/product/_google-pixel-10-pro-128-gb-nero-161414211.html",
+      "source": "mediaworld",
+      "shop": "MediaWorld",
+      "country": "IT",
+      "note": "Can be a marketplace seller: check who sells it.",
+      "checked": "2026-12-29T21:40:00+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 128GB",
+      "storage": "128GB",
+      "price": 749.0,
+      "stock": "in",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html",
+      "source": "euronics-black",
+      "shop": "Euronics",
+      "country": "IT",
+      "note": "",
+      "checked": "2026-12-29T21:40:00+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 128GB",
+      "storage": "128GB",
+      "price": 617.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-128gb-5g-obsidian-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:40:00+00:00"
+    }
+  ],
+  "events": [],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "best": 671.99,
+      "where": "Trovaprezzi (cheapest shop)"
+    }
+  ],
+  "sources": [],
+  "lastChecked": "2026-12-29T21:40:00+00:00"
+}
