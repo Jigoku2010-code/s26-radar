@@ -34,15 +34,20 @@ SANE = (300, 1600)      # anything outside is a parsing mistake or an accessory
 
 # kind "shopify": the shop's public product list. "page": structured data on a product page.
 # strict: marketplace pages mix in refurbished phones, so "new" must be stated.
+# buy: the shop's structured data always says "out of stock", so look for the
+#   product's own add-to-cart button instead (only there when it can be ordered).
 # tracker: a price comparison site, so stock is not known.
 _EU = "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-"
 SOURCES = [
     {"id": "multibrand", "shop": "MultiBrand Project (San Giorgio a Cremano)", "country": "IT", "kind": "shopify",
      "url": "https://multibrandproject.it/collections/google-pixel-10/products.json?limit=250",
      "link": "https://multibrandproject.it/products/", "note": "Call 06 8635 8692 before you go."},
-    {"id": "euronics-black", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "nero-ossidiana/252010604.html"},
-    {"id": "euronics-grey", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-creta/252010605.html"},
-    {"id": "euronics-silver", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-argento/252010606.html"},
+    {"id": "euronics-black", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "nero-ossidiana/252010604.html",
+     "buy": r"""HasServices"[^>]*data-pid="252010604\""""},
+    {"id": "euronics-grey", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-creta/252010605.html",
+     "buy": r"""HasServices"[^>]*data-pid="252010605\""""},
+    {"id": "euronics-silver", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-argento/252010606.html",
+     "buy": r"""HasServices"[^>]*data-pid="252010606\""""},
     {"id": "coolblue", "shop": "Coolblue", "country": "NL", "kind": "page",
      "url": "https://www.coolblue.nl/product/972026/google-pixel-10-pro-128gb-grijs-5g.html"},
     {"id": "androidworld", "shop": "Androidworld (cheapest shop)", "country": "NL", "kind": "page", "tracker": True,
@@ -121,7 +126,9 @@ def parse_page(body: bytes, src: dict) -> list[dict]:
                 if not price:
                     continue
                 avail = str(o.get("availability") or "").lower()
-                if src.get("tracker") or not avail:
+                if src.get("buy"):
+                    stock = "in" if re.search(src["buy"], text) else "out"
+                elif src.get("tracker") or not avail:
                     stock = "unknown"
                 else:
                     stock = "in" if re.search(r"instock|limitedavailability|onlineonly", avail) else "out"
@@ -228,10 +235,6 @@ def main(argv=None) -> int:
         try:
             status, body = fetcher.get(src["url"])
             if status == "ok":
-                if "euronics" in src["id"]:  # DEBUG
-                    t = body.decode("utf-8", "replace")
-                    for m in list(re.finditer(r'(?i)"availability"|schema.org/\w*stock|non disponibile|avvisami|aggiungi al carrello|ultimi \d|solo in negozio|data-available|"available"', t))[:40]:
-                        report.append({"id": "debug", "shop": "debug", "country": "IT", "status": re.sub(r"\s+", " ", t[max(0, m.start() - 90):m.end() + 90])})
                 items = (parse_shopify if src["kind"] == "shopify" else parse_page)(body, src)
                 for r in items:
                     r.update(source=src["id"], shop=src["shop"], country=src["country"], note=src.get("note", ""))

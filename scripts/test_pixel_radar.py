@@ -52,6 +52,14 @@ class Parse(unittest.TestCase):
         n = {"name": "Google Pixel 10 Pro 128GB", "offers": {"lowPrice": "671.99", "priceCurrency": "EUR", "availability": "InStock"}}
         self.assertEqual(p.parse_page(page([n]), {**SRC, "tracker": True})[0]["stock"], "unknown")
 
+    def test_buy_button_beats_structured_data(self):
+        eu = next(x for x in p.SOURCES if x["id"] == "euronics-black")
+        html = page(product("GOOGLE - PIXEL 10 PRO 128GB-Nero", 749, avail="OutOfStock"))
+        self.assertEqual(p.parse_page(html, eu)[0]["stock"], "out")
+        html += b'<button class="b productHasServices" data-pid="252010604">Aggiungi al carrello</button>'
+        self.assertEqual(p.parse_page(html, eu)[0]["stock"], "in")
+        self.assertEqual(p.parse_page(html.replace(b'252010604', b'999'), eu)[0]["stock"], "out")
+
     def test_shopify(self):
         body = json.dumps({"products": [
             {"title": "Google Pixel 10 Pro 128Gb 5G - Obsidian - EU", "handle": "h", "variants": [{"price": "617.00", "available": False}]},

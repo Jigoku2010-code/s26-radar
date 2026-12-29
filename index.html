@@ -3160,6 +3160,7 @@ function boot(D) {
     var STOCK = { in: "In stock", out: "Sold out", unknown: "Check stock" };
     var rows = (P.rows || []).slice().sort(function (a, b) { return ((a.stock === "out") - (b.stock === "out")) || (old(a) - old(b)) || a.price - b.price; });
     var best = rows.filter(function (r) { return r.stock !== "out" && !old(r); })[0];
+    var one = {}; rows = rows.filter(function (r) { var k = r.shop + r.storage; if (one[k]) return false; return one[k] = true; });  /* one line per shop and size */
     var hero = box("px-hero"), t = el("div", "hero-tile"), b = el("div", "hero-body");
     hero.append(t, b);
     var pill = el("span", "pill best", "Lowest new price"); pill.style.position = "static"; t.appendChild(pill);
