@@ -31,6 +31,9 @@ class Parse(unittest.TestCase):
                     "Cover per Google Pixel 10 Pro", "Google Pixel 10 Pro 128GB ricondizionato"):
             self.assertFalse(p.is_phone(bad), bad)
 
+    def test_storage(self):
+        self.assertEqual([p.storage(x) for x in ("Pixel 10 Pro 1TB 5G", "Pixel 10 Pro 256 Gb", "Pixel 10 Pro")], ["1TB", "256GB", "128GB"])
+
     def test_refurbished_is_dropped(self):
         self.assertEqual(p.parse_page(page(product("Google Pixel 10 Pro 128GB", 469, "RefurbishedCondition")), SRC), [])
 

@@ -43,23 +43,24 @@ SOURCES = [
     {"id": "euronics-black", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "nero-ossidiana/252010604.html"},
     {"id": "euronics-grey", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-creta/252010605.html"},
     {"id": "euronics-silver", "shop": "Euronics", "country": "IT", "kind": "page", "url": _EU + "grigio-argento/252010606.html"},
-    {"id": "mediaworld", "shop": "MediaWorld", "country": "IT", "kind": "page", "strict": True,
-     "url": "https://www.mediaworld.it/it/product/_google-pixel-10-pro-128-gb-nero-161414211.html",
-     "note": "Can be a marketplace seller: check who sells it."},
-    {"id": "trovaprezzi", "shop": "Trovaprezzi (cheapest shop)", "country": "IT", "kind": "page", "tracker": True,
-     "url": "https://www.trovaprezzi.it/cellulari/prezzi-scheda-prodotto/google_pixel_10_pro_128gb-v",
-     "note": "Comparison site: check the seller and that it ships from the EU."},
     {"id": "coolblue", "shop": "Coolblue", "country": "NL", "kind": "page",
      "url": "https://www.coolblue.nl/product/972026/google-pixel-10-pro-128gb-grijs-5g.html"},
-    {"id": "mediamarkt", "shop": "MediaMarkt", "country": "NL", "kind": "page", "strict": True,
-     "url": "https://www.mediamarkt.nl/nl/product/_google-google-pixel-10-pro-5g-128-gb-zwart-161414211.html",
-     "note": "Can be a marketplace seller: check who sells it."},
+    {"id": "androidworld", "shop": "Androidworld (cheapest shop)", "country": "NL", "kind": "page", "tracker": True,
+     "url": "https://androidworld.nl/google/pixel-10-pro/los-toestel/", "note": "Comparison site: check the seller."},
+    {"id": "androidplanet", "shop": "Android Planet (cheapest shop)", "country": "NL", "kind": "page", "tracker": True,
+     "url": "https://www.androidplanet.nl/google/pixel-10-pro/prijzen/128gb/", "note": "Comparison site: check the seller."},
 ]
+# Left out on purpose: MediaWorld, MediaMarkt and Trovaprezzi refuse automated visits (403).
 
 MODEL_RE = re.compile(r"pixel\s*10\s*pro\b(?!\s*(?:xl|fold))", re.I)
 NOT_PHONE_RE = re.compile(r"\b(cover|custodia|hoesje|case|pellicola|screenprotector|vetro)\b", re.I)
 USED_RE = re.compile(r"refurb|ricondizionat|usato|tweedekans|used|damaged|gebruikt", re.I)
-STORAGE_RE = re.compile(r"\b(128|256|512)\s*gb\b", re.I)
+STORAGE_RE = re.compile(r"\b(128\s*gb|256\s*gb|512\s*gb|1\s*tb)\b", re.I)
+
+
+def storage(name: str) -> str:
+    m = STORAGE_RE.search(name)
+    return re.sub(r"\s", "", m[1]).upper() if m else "128GB"
 
 
 def is_phone(name: str) -> bool:
@@ -83,8 +84,7 @@ def parse_shopify(body: bytes, src: dict) -> list[dict]:
         for v in prod.get("variants", []):
             price = to_price(v.get("price"))
             if price:
-                st = STORAGE_RE.search(title)
-                out.append({"title": title, "storage": (st[1] if st else "128") + "GB", "price": price,
+                out.append({"title": title, "storage": storage(title), "price": price,
                             "stock": "in" if v.get("available") else "out", "url": src["link"] + prod.get("handle", "")})
     return out
 
@@ -125,8 +125,7 @@ def parse_page(body: bytes, src: dict) -> list[dict]:
                     stock = "unknown"
                 else:
                     stock = "in" if re.search(r"instock|limitedavailability|onlineonly", avail) else "out"
-                st = STORAGE_RE.search(name)
-                row = {"title": name, "storage": (st[1] if st else "128") + "GB", "price": price, "stock": stock, "url": src["url"]}
+                row = {"title": name, "storage": storage(name), "price": price, "stock": stock, "url": src["url"]}
                 old = best.get(row["storage"])
                 if not old or (row["stock"] == "out", price) < (old["stock"] == "out", old["price"]):
                     best[row["storage"]] = row
@@ -229,6 +228,10 @@ def main(argv=None) -> int:
         try:
             status, body = fetcher.get(src["url"])
             if status == "ok":
+                if "euronics" in src["id"]:  # DEBUG
+                    t = body.decode("utf-8", "replace")
+                    for m in list(re.finditer(r'(?i)"availability"|schema.org/\w*stock|non disponibile|avvisami|aggiungi al carrello|ultimi \d|solo in negozio|data-available|"available"', t))[:40]:
+                        report.append({"id": "debug", "shop": "debug", "country": "IT", "status": re.sub(r"\s+", " ", t[max(0, m.start() - 90):m.end() + 90])})
                 items = (parse_shopify if src["kind"] == "shopify" else parse_page)(body, src)
                 for r in items:
                     r.update(source=src["id"], shop=src["shop"], country=src["country"], note=src.get("note", ""))
