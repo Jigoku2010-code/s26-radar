@@ -56,9 +56,10 @@ class Parse(unittest.TestCase):
         eu = next(x for x in p.SOURCES if x["id"] == "euronics-black")
         html = page(product("GOOGLE - PIXEL 10 PRO 128GB-Nero", 749, avail="OutOfStock"))
         self.assertEqual(p.parse_page(html, eu)[0]["stock"], "out")
-        html += b'<button class="b productHasServices" data-pid="252010604"><span class="d-flex">Aggiungi al carrello</span></button>'
+        html += b'<button class="b productHasServices" data-pid="252010604"><span class="d-flex text-uppercase">Aggiungi al carrello</span></button>'
         self.assertEqual(p.parse_page(html, eu)[0]["stock"], "in")
         self.assertEqual(p.parse_page(html.replace(b'252010604', b'999'), eu)[0]["stock"], "out")
+        self.assertEqual(p.parse_page(html.replace(b'text-uppercase', b'font-weight-bold'), eu)[0]["stock"], "out")
         self.assertEqual(p.parse_page(html.replace(b'Aggiungi al carrello', b'Avvisami'), eu)[0]["stock"], "out")
 
     def test_shopify(self):

@@ -35,10 +35,10 @@ SANE = (300, 1600)      # anything outside is a parsing mistake or an accessory
 # kind "shopify": the shop's public product list. "page": structured data on a product page.
 # strict: marketplace pages mix in refurbished phones, so "new" must be stated.
 # buy: the shop's structured data always says "out of stock", so look for the
-#   product's own add-to-cart button instead (only there when it can be ordered).
+#   product's own main add-to-cart button instead (the pop-ups always contain a second one).
 # tracker: a price comparison site, so stock is not known.
 _EU = "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-"
-_BUY = r'HasServices"[^>]*data-pid="%s"[^>]*>\s*<span[^>]*>\s*Aggiungi al carrello'
+_BUY = r'HasServices"[^>]*data-pid="%s"[^>]*>\s*<span class="[^"]*text-uppercase[^"]*">\s*Aggiungi al carrello'
 SOURCES = [
     {"id": "multibrand", "shop": "MultiBrand Project (San Giorgio a Cremano)", "country": "IT", "kind": "shopify",
      "url": "https://multibrandproject.it/collections/google-pixel-10/products.json?limit=250",

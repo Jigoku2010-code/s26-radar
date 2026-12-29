@@ -231,26 +231,7 @@
       "checked": "2026-12-29T21:50:34+00:00"
     }
   ],
-  "events": [
-    {
-      "at": "2026-12-29T21:48:58+00:00",
-      "level": "restock",
-      "text": "Euronics 128GB is back in stock at €749.",
-      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html"
-    },
-    {
-      "at": "2026-12-29T21:48:58+00:00",
-      "level": "restock",
-      "text": "Euronics 128GB is back in stock at €749.",
-      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-grigio-creta/252010605.html"
-    },
-    {
-      "at": "2026-12-29T21:48:58+00:00",
-      "level": "restock",
-      "text": "Euronics 128GB is back in stock at €749.",
-      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-grigio-argento/252010606.html"
-    }
-  ],
+  "events": [],
   "history": [
     {
       "date": "2026-12-29",
