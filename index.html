@@ -161,7 +161,7 @@ button.code { cursor: pointer; font: inherit; }
 
 /* bottom tab bar */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); border-top: 1px solid var(--line); }
-.tabbar-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.tabbar-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
 .tab { border: 0; background: transparent; color: var(--ink); padding: 10px 4px 12px; display: grid; justify-items: center; gap: 2px; font-size: 11px; font-weight: 700; cursor: pointer; position: relative; text-decoration: none; }
 .tab svg { width: 30px; height: 30px; }
 .tab[aria-current="page"] { color: var(--orange); }
@@ -179,6 +179,18 @@ button.code { cursor: pointer; font: inherit; }
   .grid:not(.list) .seller-tag { position: static; order: 9; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) { .card { transition: transform .15s; } .card:hover { transform: translateY(-2px); } }
+
+/* pixel tab */
+.px-target { margin-top: 8px; background: var(--canvas); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+.px-target.hit { background: var(--good-soft); color: var(--good); }
+.px-list { border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+.px-list .cc-row:last-child { border-bottom: 0; }
+.px-list .out strong { color: var(--muted); }
+.px-stock { font-weight: 800; }
+.px-stock.in { color: var(--good); }
+.px-stock.out { color: var(--warn); }
+.tag.restock, .tag.drop { background: var(--good-soft); color: var(--good); }
+.tag.rise { background: var(--canvas); color: var(--muted); }
 
 /* colour checker */
 .cc { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--bg); }
@@ -2736,6 +2748,18 @@ button.code { cursor: pointer; font: inherit; }
     <div class="dates" id="dates"></div>
   </div>
 
+  <!-- PIXEL -->
+  <div class="view" id="view-pixel" hidden>
+    <article class="hero" id="px-hero"></article>
+    <div class="h2">Shop prices</div>
+    <div class="px-list" id="px-list"><div class="cc-row">Loading prices…</div></div>
+    <div class="h2">Lowest price per day</div>
+    <div class="chart-card"><div id="px-chart"></div><div class="chart-tip" id="px-tip"></div></div>
+    <div class="h2">Changes</div>
+    <div class="feed" id="px-feed"></div>
+    <div class="foot" id="px-info"></div>
+  </div>
+
   <!-- INFO -->
   <div class="view" id="view-info" hidden>
     <div class="h2">How this works</div>
@@ -2749,6 +2773,7 @@ button.code { cursor: pointer; font: inherit; }
     <a class="tab" href="#promos" data-view="promos"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 16V5h11l13 13-11 11z"/><circle cx="10" cy="11" r="2.2" fill="currentColor"/></svg>Promos</a>
     <a class="tab" href="#alerts" data-view="alerts"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M8 22V14a8 8 0 0 1 16 0v8l2 3H6z"/><path d="M13 28h6" stroke-linecap="round"/></svg><span class="badge" id="badge" hidden></span>Alerts</a>
     <a class="tab" href="#history" data-view="history"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26h24"/><path d="M6 21l7-7 5 4 9-10"/></svg>History</a>
+    <a class="tab" href="#pixel" data-view="pixel"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="16" height="26" rx="4"/><path d="M8 10h16"/><circle cx="13" cy="6.7" r=".8" fill="currentColor"/></svg>Pixel</a>
     <a class="tab" href="#info" data-view="info"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 9h22M5 16h22M5 23h22"/></svg>Info</a>
   </div>
 </nav>
@@ -3127,8 +3152,69 @@ function boot(D) {
    "Last check: " + fmtWhen(D.lastChecked) + "."
   ].forEach(function (t) { info.appendChild(el("span", null, t)); });
 
+  /* Pixel 10 Pro: its own data file, so it never mixes with the S26 prices */
+  function drawPixel(P) {
+    var box = function (id) { var n = document.getElementById(id); n.textContent = ""; return n; };
+    var day = function (s) { return new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+    var old = function (r) { return Date.now() - new Date(r.checked).getTime() > 3.5 * 864e5; };
+    var STOCK = { in: "In stock", out: "Sold out", unknown: "Check stock" };
+    var rows = (P.rows || []).slice().sort(function (a, b) { return ((a.stock === "out") - (b.stock === "out")) || (old(a) - old(b)) || a.price - b.price; });
+    var best = rows.filter(function (r) { return r.stock !== "out" && !old(r); })[0];
+    var one = {}; rows = rows.filter(function (r) { var k = r.shop + r.storage; if (one[k]) return false; return one[k] = true; });  /* one line per shop and size */
+    var hero = box("px-hero"), t = el("div", "hero-tile"), b = el("div", "hero-body");
+    hero.append(t, b);
+    var pill = el("span", "pill best", "Lowest new price"); pill.style.position = "static"; t.appendChild(pill);
+    b.appendChild(el("div", "label", "Pixel radar")); b.appendChild(el("h1", null, P.phone + " " + (best ? best.storage : "128GB")));
+    if (best) {
+      t.append(el("div", "flag", FLAG[best.country] || ""), el("div", "site", best.shop), el("div", "country", COUNTRY[best.country] || ""));
+      var pr = el("div", "price-row"); pr.append(priceEl(best.price, true), goBtn(best.url, "Open " + best.shop)); b.appendChild(pr);
+      if (best.note) b.appendChild(el("p", "note", best.note));
+      var hit = best.price <= P.target, tg = el("div", "px-target" + (hit ? " hit" : ""));
+      tg.append(el("span", null, "Your target " + eur(P.target)), el("span", null, hit ? "Target reached!" : eur(Math.ceil(best.price - P.target)) + " to go")); b.appendChild(tg);
+    } else b.appendChild(el("p", "note", "No price confirmed in the last few days."));
+    var list = box("px-list");
+    rows.forEach(function (r) {
+      var u = safeUrl(r.url), a = el(u ? "a" : "div", "cc-row" + (r.stock === "out" ? " out" : "") + (old(r) ? " stale" : "")), d = el("div", null, (FLAG[r.country] || "") + " " + r.shop), s = el("small");
+      if (u) { a.href = u; a.rel = "noopener"; }
+      s.append(el("span", "px-stock " + r.stock, STOCK[r.stock] || "Check stock"), " · " + r.storage + " · seen " + day(r.checked) + (r.note ? " · " + r.note : ""));
+      d.appendChild(s); a.append(d, el("strong", null, eur(r.price))); list.appendChild(a);
+    });
+    if (!rows.length) list.appendChild(el("div", "cc-row", "No prices yet."));
+    var feed = box("px-feed"), NAME = { "new-low": "New low", restock: "Back in stock", drop: "Price drop", rise: "Price up" };
+    (P.events || []).slice(0, 10).forEach(function (e) {
+      var c = el("div", "alert"), top = el("div", "alert-top"); top.append(el("span", "tag " + e.level, NAME[e.level] || e.level), el("time", null, fmtWhen(e.at)));
+      c.append(top, el("p", null, e.text)); var u = safeUrl(e.url); if (u) { var a = el("a", null, "Open shop"); a.href = u; a.rel = "noopener"; c.appendChild(a); } feed.appendChild(c);
+    });
+    if (!feed.childNodes.length) feed.appendChild(el("div", "empty", "No price changes yet."));
+    var H = P.history || [], chart = box("px-chart"), tip = document.getElementById("px-tip");
+    if (H.length > 1) {
+      var ys = H.map(function (x) { return x.best; }).concat(P.target), lo = Math.min.apply(null, ys) - 15, hi = Math.max.apply(null, ys) + 15;
+      var t0 = new Date(H[0].date).getTime(), t1 = new Date(H[H.length - 1].date).getTime();
+      var X = function (x) { return 8 + (new Date(x.date).getTime() - t0) / (t1 - t0) * 304; }, Y = function (v) { return 10 + (hi - v) / (hi - lo) * 110; };
+      var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 320 130"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Lowest Pixel 10 Pro price per day");
+      var mk = function (tag, at) { var n = document.createElementNS(ns, tag); for (var k in at) n.setAttribute(k, at[k]); svg.appendChild(n); };
+      mk("path", { d: "M8 " + Y(P.target) + "H312", stroke: "var(--good)", "stroke-width": 1.5, "stroke-dasharray": "5 5" });
+      mk("path", { d: H.map(function (x, i) { return (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(x.best).toFixed(1); }).join(" "), fill: "none", stroke: "var(--bar)", "stroke-width": 3, "stroke-linejoin": "round" });
+      H.forEach(function (x) { mk("circle", { cx: X(x), cy: Y(x.best), r: 3.5, fill: "var(--bar)" }); });
+      chart.appendChild(svg);
+    }
+    var L = H[H.length - 1];
+    tip.textContent = L ? day(L.date) + ": " + eur(L.best) + " at " + L.where + (H.length > 1 ? ". Dashed line: your target." : ". The line starts tomorrow, once there are two days to compare.") : "No history yet.";
+    var bad = (P.sources || []).filter(function (s) { return !/^ok|unchanged/.test(s.status); }).map(function (s) { return s.shop; }).filter(function (s, i, a) { return a.indexOf(s) === i; });
+    var inf = box("px-info");
+    ["Last check: " + (P.lastChecked ? fmtWhen(P.lastChecked) : "not yet") + ". Prices are read every 3 hours on GitHub, so your laptop can stay off.",
+     "Only new phones in the Netherlands and Italy. The XL, the Fold and refurbished phones are left out.",
+     "At " + eur(P.target) + " or less you get a GitHub notification.",
+     bad.length ? "Couldn't be read last time: " + bad.join(", ") + "." : ""].forEach(function (x) { if (x) inf.appendChild(el("span", null, x)); });
+  }
+  if (location.protocol !== "file:") {
+    fetch("pixel.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(drawPixel).catch(function (e) { if (window.console) console.error("pixel", e); document.getElementById("px-list").textContent = "Couldn't load the Pixel prices. Check your connection."; });
+  }
+
   /* tabs */
-  var views = ["deals", "promos", "alerts", "history", "info"];
+  var views = ["deals", "promos", "alerts", "history", "pixel", "info"];
   function route() {
     var v = (location.hash || "#deals").slice(1); if (views.indexOf(v) < 0) v = "deals";
     views.forEach(function (n) { document.getElementById("view-" + n).hidden = n !== v; });

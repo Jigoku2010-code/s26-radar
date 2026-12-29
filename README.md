@@ -18,3 +18,12 @@ Open it at https://jigoku2010-code.github.io/s26-radar/ once GitHub Pages is on.
 - Writes what it finds to `codes.json`, shown under **Codes spotted** on the Promos tab. Each new code also opens a GitHub issue, which sends you a GitHub notification.
 - Plays by the rules: follows robots.txt, identifies itself, makes one request per source per run with pauses in between, backs off for 24 h when a site refuses, never logs in and never tries codes at checkout.
 - To add or remove a source, edit the `SOURCES` list at the top of the script. Tests: `python3 -m unittest scripts/test_code_hunter.py`.
+
+## Pixel radar
+
+`scripts/pixel_radar.py` tracks the price of a new Google Pixel 10 Pro in Dutch and Italian shops, shown on the **Pixel** tab.
+
+- Runs every 3 hours on GitHub Actions (`.github/workflows/pixel-radar.yml`). Start it by hand under **Actions → Pixel radar → Run workflow**.
+- Keeps its data in `pixel.json`, apart from the S26 files. Refurbished phones, the XL and the Fold are left out.
+- To change the target price, edit `"target"` in `pixel.json`. At or under it, a GitHub issue is opened, which sends you a notification.
+- To add or remove a shop, edit `SOURCES` in the script. Tests: `python3 -m unittest scripts/test_pixel_radar.py`.
