@@ -27,19 +27,7 @@
       "checked": "2026-12-29T21:40:00+00:00"
     },
     {
-      "title": "Google Pixel 10 Pro 128GB",
-      "storage": "128GB",
-      "price": 749.0,
-      "stock": "in",
-      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html",
-      "source": "euronics-black",
-      "shop": "Euronics",
-      "country": "IT",
-      "note": "",
-      "checked": "2026-12-29T21:40:00+00:00"
-    },
-    {
-      "title": "Google Pixel 10 Pro 128GB",
+      "title": "Google Pixel 10 Pro 128Gb 5G - Obsidian - EU",
       "storage": "128GB",
       "price": 617.0,
       "stock": "out",
@@ -48,7 +36,175 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-29T21:40:00+00:00"
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 128Gb 5G - Moonstone - EU",
+      "storage": "128GB",
+      "price": 661.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-128gb-5g-moonstone-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 128Gb 5G - Porcelain - EU",
+      "storage": "128GB",
+      "price": 661.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-128gb-5g-porcelain-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 128GB Grijs 5G",
+      "storage": "128GB",
+      "price": 728.0,
+      "stock": "out",
+      "url": "https://www.coolblue.nl/product/972026/google-pixel-10-pro-128gb-grijs-5g.html",
+      "source": "coolblue",
+      "shop": "Coolblue",
+      "country": "NL",
+      "note": "",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "GOOGLE - PIXEL 10 PRO 128GB-Nero ossidiana",
+      "storage": "128GB",
+      "price": 749.0,
+      "stock": "out",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html",
+      "source": "euronics-black",
+      "shop": "Euronics",
+      "country": "IT",
+      "note": "",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "GOOGLE - PIXEL 10 PRO 128GB-Grigio creta",
+      "storage": "128GB",
+      "price": 749.0,
+      "stock": "out",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-grigio-creta/252010605.html",
+      "source": "euronics-grey",
+      "shop": "Euronics",
+      "country": "IT",
+      "note": "",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "GOOGLE - PIXEL 10 PRO 128GB-Grigio argento",
+      "storage": "128GB",
+      "price": 749.0,
+      "stock": "out",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-grigio-argento/252010606.html",
+      "source": "euronics-silver",
+      "shop": "Euronics",
+      "country": "IT",
+      "note": "",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 256Gb 5G - Porcelain - EU",
+      "storage": "256GB",
+      "price": 766.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-256gb-5g-porcelain-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 256Gb 5G - Moonstone - EU",
+      "storage": "256GB",
+      "price": 812.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-256gb-5g-moonstone-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 256Gb 5G - Jade - EU",
+      "storage": "256GB",
+      "price": 812.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-256gb-5g-jade-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 256Gb 5G - Obsidian - EU",
+      "storage": "256GB",
+      "price": 812.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-256gb-5g-obsidian-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 512Gb 5G - Obsidian - EU",
+      "storage": "512GB",
+      "price": 922.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-512gb-5g-obsidian-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 512Gb 5G - Porcelain - EU",
+      "storage": "512GB",
+      "price": 922.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-512gb-5g-porcelain-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 512Gb 5G - Moonstone - EU",
+      "storage": "512GB",
+      "price": 922.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-512gb-5g-moonstone-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
+    },
+    {
+      "title": "Google Pixel 10 Pro 1TB 5G - Obsidian - EU",
+      "storage": "128GB",
+      "price": 1315.0,
+      "stock": "out",
+      "url": "https://multibrandproject.it/products/google-pixel-10-pro-1tb-5g-obsidian-eu",
+      "source": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "note": "Call 06 8635 8692 before you go.",
+      "checked": "2026-12-29T21:45:35+00:00"
     }
   ],
   "events": [],
@@ -59,6 +215,56 @@
       "where": "Trovaprezzi (cheapest shop)"
     }
   ],
-  "sources": [],
-  "lastChecked": "2026-12-29T21:40:00+00:00"
+  "sources": [
+    {
+      "id": "multibrand",
+      "shop": "MultiBrand Project (San Giorgio a Cremano)",
+      "country": "IT",
+      "status": "ok"
+    },
+    {
+      "id": "euronics-black",
+      "shop": "Euronics",
+      "country": "IT",
+      "status": "ok"
+    },
+    {
+      "id": "euronics-grey",
+      "shop": "Euronics",
+      "country": "IT",
+      "status": "ok"
+    },
+    {
+      "id": "euronics-silver",
+      "shop": "Euronics",
+      "country": "IT",
+      "status": "ok"
+    },
+    {
+      "id": "mediaworld",
+      "shop": "MediaWorld",
+      "country": "IT",
+      "status": "http-403 (pausing this site for 24 h)"
+    },
+    {
+      "id": "trovaprezzi",
+      "shop": "Trovaprezzi (cheapest shop)",
+      "country": "IT",
+      "status": "http-403 (pausing this site for 24 h)"
+    },
+    {
+      "id": "coolblue",
+      "shop": "Coolblue",
+      "country": "NL",
+      "status": "ok"
+    },
+    {
+      "id": "mediamarkt",
+      "shop": "MediaMarkt",
+      "country": "NL",
+      "status": "http-403 (pausing this site for 24 h)"
+    }
+  ],
+  "lastChecked": "2026-12-29T21:45:35+00:00",
+  "lastRun": "2026-12-29T21:45:35+00:00"
 }
