@@ -139,7 +139,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-30T03:02:52+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -168,7 +168,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-30T03:02:52+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -176,7 +176,7 @@
       "verified": false,
       "s26Ultra": true,
       "context": "Extra 10% on the Galaxy S26 family (Ultra included) on samsung.com/it. Christmas campaign ends 29 Dec at 09:00. Use this or TUTTOANDROID4U, not both.",
-      "expired": false
+      "expired": true
     },
     {
       "code": "TUTTOANDROID4U",
@@ -191,7 +191,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-30T03:02:52+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -199,13 +199,13 @@
       "verified": false,
       "s26Ultra": true,
       "context": "Partner version of GALAXY4U: extra 10% on Galaxy S26, S26+ and S26 Ultra on samsung.com/it, until 29 Dec 09:00.",
-      "expired": false
+      "expired": true
     },
     {
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-29T20:58:17+00:00",
+      "lastSeen": "2026-12-30T03:02:52+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -241,7 +241,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-29T20:58:17+00:00",
+  "lastRun": "2026-12-30T03:02:52+00:00",
   "countries": [
     "NL",
     "IT"
@@ -251,15 +251,15 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "androidworld",
       "name": "Androidworld",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "galaxyclub",
@@ -300,14 +300,14 @@
       "id": "samsung-it-newsroom",
       "name": "Samsung Newsroom Italia",
       "country": "IT",
-      "status": "ok",
-      "items": 10
+      "status": "robots-unavailable",
+      "items": 0
     },
     {
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "unchanged",
+      "status": "robots-unavailable",
       "items": 0
     },
     {
@@ -315,8 +315,8 @@
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 13,
-      "crawled": "12 of 14 linked pages this run"
+      "items": 3,
+      "crawled": "2 of 14 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
@@ -344,8 +344,8 @@
       "id": "tecnoandroid",
       "name": "TecnoAndroid",
       "country": "IT",
-      "status": "ok",
-      "items": 20
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "tomshw",
@@ -358,15 +358,15 @@
       "id": "tuttoandroid",
       "name": "TuttoAndroid",
       "country": "IT",
-      "status": "ok",
-      "items": 12
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "ok",
-      "items": 15
+      "status": "unchanged",
+      "items": 0
     }
   ]
 }
