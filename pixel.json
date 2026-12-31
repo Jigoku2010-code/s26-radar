@@ -36,7 +36,7 @@
       "shop": "Androidworld (cheapest shop)",
       "country": "NL",
       "note": "Comparison site: check the seller.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 128GB",
@@ -48,7 +48,19 @@
       "shop": "Android Planet (cheapest shop)",
       "country": "NL",
       "note": "Comparison site: check the seller.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
+    },
+    {
+      "title": "GOOGLE - PIXEL 10 PRO 128GB-Nero ossidiana",
+      "storage": "128GB",
+      "price": 749.0,
+      "stock": "in",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html",
+      "source": "euronics-black",
+      "shop": "Euronics",
+      "country": "IT",
+      "note": "",
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 128Gb 5G - Obsidian - EU",
@@ -60,7 +72,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 128Gb 5G - Moonstone - EU",
@@ -72,7 +84,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 128Gb 5G - Porcelain - EU",
@@ -84,7 +96,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 128GB Grijs 5G",
@@ -96,19 +108,7 @@
       "shop": "Coolblue",
       "country": "NL",
       "note": "",
-      "checked": "2026-12-30T20:46:41+00:00"
-    },
-    {
-      "title": "GOOGLE - PIXEL 10 PRO 128GB-Nero ossidiana",
-      "storage": "128GB",
-      "price": 749.0,
-      "stock": "out",
-      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html",
-      "source": "euronics-black",
-      "shop": "Euronics",
-      "country": "IT",
-      "note": "",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "GOOGLE - PIXEL 10 PRO 128GB-Grigio creta",
@@ -120,7 +120,7 @@
       "shop": "Euronics",
       "country": "IT",
       "note": "",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "GOOGLE - PIXEL 10 PRO 128GB-Grigio argento",
@@ -132,7 +132,7 @@
       "shop": "Euronics",
       "country": "IT",
       "note": "",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 256Gb 5G - Porcelain - EU",
@@ -144,7 +144,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 256Gb 5G - Moonstone - EU",
@@ -156,7 +156,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 256Gb 5G - Jade - EU",
@@ -168,7 +168,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 256Gb 5G - Obsidian - EU",
@@ -180,7 +180,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 512Gb 5G - Obsidian - EU",
@@ -192,7 +192,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 512Gb 5G - Porcelain - EU",
@@ -204,7 +204,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 512Gb 5G - Moonstone - EU",
@@ -216,7 +216,7 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     },
     {
       "title": "Google Pixel 10 Pro 1TB 5G - Obsidian - EU",
@@ -228,10 +228,16 @@
       "shop": "MultiBrand Project (San Giorgio a Cremano)",
       "country": "IT",
       "note": "Call 06 8635 8692 before you go.",
-      "checked": "2026-12-30T20:46:41+00:00"
+      "checked": "2026-12-31T03:41:54+00:00"
     }
   ],
   "events": [
+    {
+      "at": "2026-12-31T03:41:54+00:00",
+      "level": "restock",
+      "text": "Euronics 128GB is back in stock at €749.",
+      "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/google---pixel-10-pro-128gb-nero-ossidiana/252010604.html"
+    },
     {
       "at": "2026-12-30T20:46:41+00:00",
       "level": "drop",
@@ -253,6 +259,11 @@
     },
     {
       "date": "2026-12-30",
+      "best": 671.99,
+      "where": "Trovaprezzi (cheapest shop)"
+    },
+    {
+      "date": "2026-12-31",
       "best": 671.99,
       "where": "Trovaprezzi (cheapest shop)"
     }
@@ -301,6 +312,6 @@
       "status": "ok"
     }
   ],
-  "lastChecked": "2026-12-30T20:46:41+00:00",
-  "lastRun": "2026-12-30T20:46:41+00:00"
+  "lastChecked": "2026-12-31T03:41:54+00:00",
+  "lastRun": "2026-12-31T03:41:54+00:00"
 }
