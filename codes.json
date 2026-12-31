@@ -139,7 +139,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-31T12:45:18+00:00",
+      "lastSeen": "2026-12-31T20:42:32+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -168,7 +168,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-31T12:45:18+00:00",
+      "lastSeen": "2026-12-31T20:42:32+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -191,7 +191,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-31T12:45:18+00:00",
+      "lastSeen": "2026-12-31T20:42:32+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -205,7 +205,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-31T12:45:18+00:00",
+      "lastSeen": "2026-12-31T20:42:32+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -241,7 +241,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-31T12:45:18+00:00",
+  "lastRun": "2026-12-31T20:42:32+00:00",
   "countries": [
     "NL",
     "IT"
@@ -315,8 +315,8 @@
       "name": "Samsung.com IT offerte",
       "country": "IT",
       "status": "ok",
-      "items": 1,
-      "crawled": "0 of 14 linked pages this run"
+      "items": 2,
+      "crawled": "1 of 14 linked pages this run"
     },
     {
       "id": "samsung-nl-offers",
@@ -330,8 +330,8 @@
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "ok",
-      "items": 10
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "smartworld",
