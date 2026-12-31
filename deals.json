@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2026-12-31T07:30:00+01:00",
+  "lastChecked": "2026-12-31T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -145,7 +145,7 @@
       "storage": "512GB",
       "price": 1229.0,
       "sellerType": "shop",
-      "note": "Price on the Android Planet tracker, 21 Dec.",
+      "note": "€1,229 on the Android Planet tracker (29 Dec). GSMweb shows Sky Blue at €1,175 without a date, so check the live price.",
       "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
       "checked": "2026-12-29"
     },
@@ -176,11 +176,11 @@
       "site": "mediaworld.it",
       "shop": "MediaWorld",
       "storage": "512GB",
-      "price": 1399.49,
+      "price": 1567.37,
       "sellerType": "shop",
-      "note": "Sky Blue, sold by MediaWorld, free store pickup (Casoria, Marcianise). Black is €1,499.49. The 15% app discount ended on 28 Dec.",
+      "note": "Sky Blue, online on 31 December (was €1,399.49). The free MediaWorld CLUB card seems to take off a further €78.37 (about €1,489). The €110 extra shown needs a trade-in. Shops in Casoria and Marcianise may differ.",
       "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html",
-      "checked": "2026-12-25"
+      "checked": "2026-12-31"
     },
     {
       "country": "IT",
@@ -1155,6 +1155,12 @@
   ],
   "alerts": [
     {
+      "at": "2026-12-31T13:00:00+01:00",
+      "level": "info",
+      "text": "MediaWorld now asks €1,567.37 online for the 512GB Sky Blue (was €1,399.49). Samsung prices didn't change since this morning. XMAS26 ends tonight at 22:59.",
+      "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html"
+    },
+    {
       "at": "2026-12-31T07:30:00+01:00",
       "level": "info",
       "text": "Last day for XMAS26 (until 22:59). Samsung NL 512GB is still €1,699, about €1,040 with all your discounts; the 1TB dropped to €2,099, about €1,285.",
@@ -1326,12 +1332,6 @@
       "level": "expired",
       "text": "Black Friday is over: MediaMarkt NL app deals ended 30 Nov; Samsung Italy Black Friday ends today 09:00. Code BF26 on samsung.com/nl may no longer work.",
       "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/"
-    },
-    {
-      "at": "2026-11-30T07:30:00+01:00",
-      "level": "ending",
-      "text": "Cyber Monday: last day for most Black Friday promos (Samsung DE, Coolblue) — they end tonight 23:59.",
-      "url": "https://www.coolblue.nl/en/mobile-phones/smartphones/samsung/black-friday/coolblues-choice"
     }
   ],
   "history": [
@@ -1708,7 +1708,7 @@
     }
   ],
   "colourBoard": {
-    "updated": "2026-12-31T07:30:33+01:00",
+    "updated": "2026-12-31T13:00:40+01:00",
     "rows": [
       {
         "country": "NL",
@@ -1949,9 +1949,9 @@
         "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-m3-512gb-1024-gb-titanium-jetblack-564033.html",
         "storage": "512GB",
         "colour": "Sky Blue",
-        "price": 1399.49,
-        "checked": "2026-12-26",
-        "note": "The 15% app discount ended on 28 Dec."
+        "price": 1567.37,
+        "checked": "2026-12-31",
+        "note": "Online price; about €1,489 with the free club card."
       },
       {
         "country": "IT",
@@ -2011,7 +2011,8 @@
         "colour": "Black",
         "price": 1499.49,
         "checked": "2026-12-26",
-        "note": "The 15% app discount ended on 28 Dec."
+        "note": "The 15% app discount ended on 28 Dec.",
+        "stale": true
       },
       {
         "country": "NL",
@@ -2031,7 +2032,8 @@
         "colour": "Cobalt Violet",
         "price": 1567.37,
         "checked": "2026-12-27",
-        "note": "Sky Blue is much cheaper."
+        "note": "Sky Blue is much cheaper.",
+        "stale": true
       },
       {
         "country": "NL",
@@ -2612,6 +2614,61 @@
         "price": 2149.0,
         "checked": "2026-12-31",
         "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "NL",
+        "shop": "Amazon Netherlands",
+        "url": "https://gsmweb.nl/samsung/galaxy-s26-ultra-5g/los-toestel",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1175,
+        "checked": "2026-12-31",
+        "note": "From GSMweb, undated.",
+        "stale": true
+      },
+      {
+        "country": "NL",
+        "shop": "Amazon Netherlands",
+        "url": "https://gsmweb.nl/samsung/galaxy-s26-ultra-5g/los-toestel",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1245,
+        "checked": "2026-12-31",
+        "note": "From GSMweb, undated.",
+        "stale": true
+      },
+      {
+        "country": "NL",
+        "shop": "Amazon Netherlands",
+        "url": "https://gsmweb.nl/samsung/galaxy-s26-ultra-5g/los-toestel",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1255,
+        "checked": "2026-12-31",
+        "note": "From GSMweb, undated.",
+        "stale": true
+      },
+      {
+        "country": "NL",
+        "shop": "Belsimpel",
+        "url": "https://gsmweb.nl/samsung/galaxy-s26-ultra-5g/los-toestel",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1179,
+        "checked": "2026-12-31",
+        "note": "From GSMweb, undated.",
+        "stale": true
+      },
+      {
+        "country": "NL",
+        "shop": "Belsimpel",
+        "url": "https://gsmweb.nl/samsung/galaxy-s26-ultra-5g/los-toestel",
+        "storage": "1TB",
+        "colour": "Black",
+        "price": 1549,
+        "checked": "2026-12-31",
+        "note": "From GSMweb, undated.",
+        "stale": true
       }
     ]
   },
