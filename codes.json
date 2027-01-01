@@ -139,7 +139,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-31T20:42:32+00:00",
+      "lastSeen": "2027-01-01T03:18:14+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -168,7 +168,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-31T20:42:32+00:00",
+      "lastSeen": "2027-01-01T03:18:14+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -191,7 +191,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2026-12-31T20:42:32+00:00",
+      "lastSeen": "2027-01-01T03:18:14+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -205,7 +205,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2026-12-31T20:42:32+00:00",
+      "lastSeen": "2027-01-01T03:18:14+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -228,7 +228,7 @@
       "discount": "5%",
       "expires": "2026-12-31",
       "verified": false,
-      "expired": false
+      "expired": true
     }
   ],
   "tips": [
@@ -241,7 +241,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2026-12-31T20:42:32+00:00",
+  "lastRun": "2027-01-01T03:18:14+00:00",
   "countries": [
     "NL",
     "IT"
@@ -251,15 +251,15 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "androidworld",
       "name": "Androidworld",
       "country": "NL",
-      "status": "ok",
-      "items": 50
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "galaxyclub",
@@ -330,7 +330,7 @@
       "id": "smartphonology",
       "name": "Smartphonology",
       "country": "IT",
-      "status": "unchanged",
+      "status": "ok, but no items (feed address may have changed)",
       "items": 0
     },
     {
@@ -344,8 +344,8 @@
       "id": "tecnoandroid",
       "name": "TecnoAndroid",
       "country": "IT",
-      "status": "ok",
-      "items": 20
+      "status": "unchanged",
+      "items": 0
     },
     {
       "id": "tomshw",
@@ -365,8 +365,8 @@
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "ok",
-      "items": 15
+      "status": "ok, but no items (feed address may have changed)",
+      "items": 0
     }
   ]
 }
