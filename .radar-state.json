@@ -5,13 +5,13 @@
     "www.samsung.com": "2026-12-20T07:01:40.342057+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 18,
-    "samsung-nl-offers": 15
+    "samsung-it-offers": 16,
+    "samsung-nl-offers": 14
   },
   "http": {
     "https://androidworld.nl/feed/": {
-      "etag": "\"f0cbe2564334989aad8386fb011bbf99\"",
-      "modified": "Fri, 01 Jan 2027 12:32:00 GMT"
+      "etag": "\"bde2c86665e5d9c4ae3f6f4206ccc14d\"",
+      "modified": "Fri, 01 Jan 2027 19:00:00 GMT"
     },
     "https://images.samsung.com/is/content/samsung/assets/nl/actievoorwaarden/26-255_NL_Actievoorwaarden_Base_S10_FE_S12_Book_Cover_FOC_W49_W53_V2.pdf": {
       "etag": "\"540b2516d57b76db13b6da22ff24a614:1794926469.507009\"",
@@ -46,29 +46,29 @@
       "modified": "Wed, 30 Dec 2026 10:06:33 GMT"
     },
     "https://news.samsung.com/nl/feed": {
-      "etag": "\"3481d5e8c8414ec93eb7eea43f0e2289\"",
-      "modified": "Mon, 28 Dec 2026 08:27:10 GMT"
+      "etag": "\"847c8d508e62a6894005919c4af76dd6\"",
+      "modified": "Thu, 31 Dec 2026 12:12:58 GMT"
     },
     "https://nl.pepper.com/rss/hot": {},
     "https://nl.pepper.com/rss/nieuw": {},
     "https://www.androidplanet.nl/feed/": {
-      "etag": "\"6c8f946110dd42d9f322456f4af40c42\"",
-      "modified": "Fri, 01 Jan 2027 12:00:00 GMT"
+      "etag": "\"76b8e4423439029c4694e3280533b2c1\"",
+      "modified": "Fri, 01 Jan 2027 18:15:00 GMT"
     },
     "https://www.galaxyclub.nl/feed/": {
       "modified": "Wed, 30 Dec 2026 15:10:39 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "02e49fd2e991286cfe962da3862c4e94",
-      "modified": "Fri, 01 Jan 2027 13:12:03 GMT"
+      "etag": "82c8e8312178c5e605e2f6243bf24043",
+      "modified": "Fri, 01 Jan 2027 20:47:37 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
       "etag": "W/\"f6a83f35b7e7c7abc0fba37bdb172816-gzip\"",
       "modified": "Fri, 01 Jan 2027 10:30:59 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddc01-66400fa6b0070\"",
-      "modified": "Fri, 01 Jan 2027 12:07:04 GMT"
+      "etag": "W/\"ddb03-66407ffce3260\"",
+      "modified": "Fri, 01 Jan 2027 20:29:39 GMT"
     },
     "https://www.samsung.com/it/offer/holiday/": {
       "etag": "W/\"85919-663fdcd55a228\"",
@@ -87,12 +87,12 @@
       "modified": "Fri, 01 Jan 2027 09:32:54 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-club/": {
-      "etag": "W/\"721b1-663d8c5f7bce8\"",
-      "modified": "Wed, 30 Dec 2026 12:09:05 GMT"
+      "etag": "W/\"721b1-663ffb4d2b4f0\"",
+      "modified": "Fri, 01 Jan 2027 10:36:01 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-giftcard/": {
-      "etag": "W/\"80599-663d572b008b8\"",
-      "modified": "Wed, 30 Dec 2026 08:11:03 GMT"
+      "etag": "W/\"80599-663fe61af14b8\"",
+      "modified": "Fri, 01 Jan 2027 09:01:11 GMT"
     },
     "https://www.samsung.com/it/offer/samsung-offer-elettrodomestici/": {
       "etag": "W/\"802fe-663fe8a9beef0\"",
@@ -127,8 +127,8 @@
       "modified": "Fri, 01 Jan 2027 09:56:47 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e01d9-6640157a94968\"",
-      "modified": "Fri, 01 Jan 2027 12:33:08 GMT"
+      "etag": "W/\"e00d6-6640796536788\"",
+      "modified": "Fri, 01 Jan 2027 20:00:09 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
       "etag": "W/\"90ab9-663ff29753b58\"",
@@ -146,29 +146,32 @@
       "etag": "W/\"8824d-663fdfcc71870\"",
       "modified": "Fri, 01 Jan 2027 08:32:59 GMT"
     },
-    "https://www.samsung.com/nl/offer/samsung-care-plus/": {},
+    "https://www.samsung.com/nl/offer/samsung-care-plus/": {
+      "etag": "W/\"9aa92-663fefa652aa8\"",
+      "modified": "Fri, 01 Jan 2027 09:43:54 GMT"
+    },
     "https://www.samsung.com/nl/offer/tvs-and-soundbars/": {
       "etag": "W/\"94c2b-663fe38fbad88\"",
       "modified": "Fri, 01 Jan 2027 08:49:49 GMT"
     },
     "https://www.smartphonology.it/feed/": {
-      "etag": "\"4da2257d4517c16bec3d63d3dafc0d78\""
+      "etag": "\"de653be1441a81a6a25c5c73ba5fb05c\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Fri, 01 Jan 2027 11:40:25 GMT"
+      "modified": "Fri, 01 Jan 2027 19:54:14 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
-      "modified": "Fri, 01 Jan 2027 13:10:00 GMT"
+      "modified": "Fri, 01 Jan 2027 20:10:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Fri, 01 Jan 2027 13:15:25 GMT"
+      "modified": "Fri, 01 Jan 2027 21:02:47 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
-      "etag": "\"02a927d6368ffe3f0302d9c12d5cc774\"",
-      "modified": "Fri, 01 Jan 2027 11:50:16 GMT"
+      "etag": "\"cb2f3f33db2af753142b8af8498bc58a\"",
+      "modified": "Fri, 01 Jan 2027 16:09:03 GMT"
     },
     "https://www.xiaomitoday.it/feed/": {
-      "modified": "Fri, 01 Jan 2027 13:03:00 GMT"
+      "modified": "Fri, 01 Jan 2027 16:00:00 GMT"
     }
   }
 }
