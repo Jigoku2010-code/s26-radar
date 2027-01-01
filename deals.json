@@ -11,10 +11,10 @@
       "site": "bol.com",
       "shop": "bol.com plaza",
       "storage": "512GB",
-      "price": 1175.0,
+      "price": 1145.63,
       "sellerType": "marketplace",
-      "note": "Marketplace seller, so no JBL gift. Price on the Android Planet tracker.",
-      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/512gb/",
+      "note": "Marketplace seller on bol, 2-year warranty, colour not named. Android Planet tracker, evening of 31 December. Check the seller and the live price.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/",
       "checked": "2026-12-31"
     },
     {
@@ -1180,8 +1180,8 @@
     {
       "at": "2027-01-01T13:00:00+01:00",
       "level": "info",
-      "text": "Samsung prices didn't change since this morning, and Samsung NL has no successor for XMAS26 yet. Expert Italy's flyer price for the 512GB is €1,499.90.",
-      "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59"
+      "text": "Cheapest 512GB in the Netherlands: €1,145.63 from a seller on bol (31 December). Samsung prices didn't change, and Samsung NL has no successor for XMAS26 yet.",
+      "url": "https://www.androidplanet.nl/samsung/galaxy-s26-ultra/prijzen/"
     },
     {
       "at": "2027-01-01T07:30:00+01:00",
@@ -1565,8 +1565,8 @@
     },
     {
       "date": "2027-01-01",
-      "best512": 1159.0,
-      "where": "Dutch Plaza (price of 29 Dec)"
+      "best512": 1145.63,
+      "where": "bol.com plaza (price of 31 Dec)"
     }
   ],
   "dates": [
