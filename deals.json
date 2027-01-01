@@ -1,6 +1,6 @@
 {
   "target": "Samsung Galaxy S26 Ultra, 512GB or 1TB, new",
-  "lastChecked": "2027-01-01T07:30:00+01:00",
+  "lastChecked": "2027-01-01T13:00:00+01:00",
   "checkEveryHours": 2,
   "budget": 900,
   "listPrice512": 1749,
@@ -489,6 +489,17 @@
       "note": "Samsung's shop price is €2,099 (Sky Blue, Black, Cobalt Violet, White). Calculated with every discount in the title. Phone only, extras not included.",
       "url": "https://www.samsung.com/nl/smartphones/galaxy-s26-ultra/buy/",
       "checked": "2027-01-01"
+    },
+    {
+      "country": "IT",
+      "site": "expert.it",
+      "shop": "Expert Italy (web shop)",
+      "storage": "512GB",
+      "price": 1499.9,
+      "sellerType": "shop",
+      "note": "Price of the Fuoritutto flyer, until 13 January. Black, Sky Blue, Cobalt Violet and White. Single Expert groups can be cheaper, such as Di Lella.",
+      "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59",
+      "checked": "2027-01-01"
     }
   ],
   "promos": [
@@ -532,13 +543,13 @@
       "title": "Expert Italy: Fuoritutto flyer until 13 January",
       "country": "IT",
       "kind": "discount",
-      "status": "check",
+      "status": "active",
       "channel": "public",
       "site": "expert.it",
       "ends": "2027-01-13",
       "who": "Everyone, in participating shops",
-      "detail": "No S26 Ultra price found in the national flyer. Prices differ per Expert group, so check the shops in Ercolano and Torre del Greco (Expert Somma).",
-      "url": "https://www.anteprimavolantino.it/157327/volantino-expert-dal-28-dicembre-2026/"
+      "detail": "The Expert web shop sells the 512GB at €1,499.90 under this flyer. Prices differ per Expert group: Di Lella asks €1,199.90 online. Ask the shops in Ercolano and Torre del Greco (Expert Somma) for theirs.",
+      "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59"
     },
     {
       "title": "Samsung Italy: New Year New You campaign",
@@ -1167,6 +1178,12 @@
   ],
   "alerts": [
     {
+      "at": "2027-01-01T13:00:00+01:00",
+      "level": "info",
+      "text": "Samsung prices didn't change since this morning, and Samsung NL has no successor for XMAS26 yet. Expert Italy's flyer price for the 512GB is €1,499.90.",
+      "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59"
+    },
+    {
       "at": "2027-01-01T07:30:00+01:00",
       "level": "info",
       "text": "XMAS26 has ended and Samsung NL has no new code yet. The 512GB is still €1,699: about €1,300 today with the bundle and your code. Dutch shops are cheaper, from €1,159.",
@@ -1338,12 +1355,6 @@
       "level": "new-low",
       "text": "Germany: white 512GB listed from €1,039.90 on Heise price comparison (EU model). Still above your €900 budget.",
       "url": "https://preisvergleich.heise.de/samsung-galaxy-s26-ultra-512gb-weiss-sm-s948bzwg-a3736465.html?va=b"
-    },
-    {
-      "at": "2026-12-05T07:30:00+01:00",
-      "level": "info",
-      "text": "FYI France only (not a tracked country): Samsung FR refunds €200 on an S26 Ultra bought 13 Nov–20 Dec 2026 from French shops. Usually needs a French purchase/address, so likely not usable from NL.",
-      "url": "https://www.lesmobiles.com/actualite/galaxy-s26-ultra-170-de-remise-immediate-et-jusqu-a-200-rembourses-chez-samsung"
     }
   ],
   "history": [
@@ -1703,7 +1714,7 @@
     }
   ],
   "colourBoard": {
-    "updated": "2027-01-01T07:31:19+01:00",
+    "updated": "2027-01-01T13:00:57+01:00",
     "rows": [
       {
         "country": "NL",
@@ -2664,6 +2675,46 @@
         "price": 2149.0,
         "checked": "2027-01-01",
         "note": "Read from Samsung's shop. Before codes and bundle."
+      },
+      {
+        "country": "IT",
+        "shop": "Expert Italy (web shop)",
+        "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59",
+        "storage": "512GB",
+        "colour": "Black",
+        "price": 1499.9,
+        "checked": "2027-01-01",
+        "note": "Fuoritutto flyer, until 13 January."
+      },
+      {
+        "country": "IT",
+        "shop": "Expert Italy (web shop)",
+        "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59",
+        "storage": "512GB",
+        "colour": "Sky Blue",
+        "price": 1499.9,
+        "checked": "2027-01-01",
+        "note": "Fuoritutto flyer, until 13 January."
+      },
+      {
+        "country": "IT",
+        "shop": "Expert Italy (web shop)",
+        "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59",
+        "storage": "512GB",
+        "colour": "Cobalt Violet",
+        "price": 1499.9,
+        "checked": "2027-01-01",
+        "note": "Fuoritutto flyer, until 13 January."
+      },
+      {
+        "country": "IT",
+        "shop": "Expert Italy (web shop)",
+        "url": "https://www.expert.it/it/it/exp/shop/attribute/samsung-galaxy-s26-ultra/zv59",
+        "storage": "512GB",
+        "colour": "White",
+        "price": 1499.9,
+        "checked": "2027-01-01",
+        "note": "Fuoritutto flyer, until 13 January."
       }
     ]
   },
