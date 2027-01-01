@@ -12,10 +12,10 @@ COLOURS = {"ZD": "Pink Gold", "ZS": "Silver Shadow", "ZV": "Cobalt Violet", "LB"
 STORAGE = {"G": "512GB", "H": "1TB"}
 # Combined prices in the Deals list: shop name -> (country, share of the price left, last day)
 STACKS = {
-    "Samsung: bundle 15% + XMAS26 + your personal code": ("NL", .8 * .85 * .9, "2026-12-31"),
-    "Samsung: bundle 15% + code XMAS26": ("NL", .8 * .85, "2026-12-31"),
-    "Samsung: code XMAS26 only": ("NL", .8, "2026-12-31"),
-    "Samsung Italy: code TUTTOANDROID4U + Gift Card 5%": ("IT", .9 * .95, "2026-12-28"),
+    "Samsung: bundle 15% + your personal code": ("NL", .85 * .9, "2027-01-01"),
+    "Samsung: your personal code only": ("NL", .9, "2027-01-31"),
+    "Samsung Italy: no code": ("IT", 1, "2027-12-31"),
+    "Samsung Italy: code GALAXY4U": ("IT", .9, "2027-01-11"),
 }
 
 
