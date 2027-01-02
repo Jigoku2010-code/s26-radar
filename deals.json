@@ -1606,10 +1606,10 @@
     {
       "code": "NY27",
       "country": "NL",
-      "discount": "20%",
+      "discount": "up to €250",
       "expires": "2027-01-31",
-      "verified": true,
-      "s26Ultra": true,
+      "verified": false,
+      "s26Ultra": false,
       "type": "checkout",
       "firstSeen": "2027-01-02T13:00:00+01:00",
       "lastSeen": "2027-01-02T13:00:00+01:00",
