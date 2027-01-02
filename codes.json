@@ -1,6 +1,94 @@
 {
   "codes": [
     {
+      "code": "XTRA272",
+      "country": "NL",
+      "firstSeen": "2027-01-02T11:47:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
+      "s26Ultra": false,
+      "prices": [
+        300
+      ],
+      "context": "Ontvang tijdelijk tot €300 extra inruilvoordeel met de code XTRA272",
+      "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "De Samsung-deals en aanbieding voor je beste shopervaring | Samsung Nederland",
+          "url": "https://www.samsung.com/nl/offer/",
+          "published": null
+        }
+      ],
+      "type": "checkout",
+      "discount": "€300",
+      "expires": null,
+      "expired": false
+    },
+    {
+      "code": "SALE56",
+      "country": "NL",
+      "firstSeen": "2027-01-02T11:47:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "Ontvang tijdelijk 5% voordeel met code SALE56",
+      "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "De Samsung-deals en aanbieding voor je beste shopervaring | Samsung Nederland",
+          "url": "https://www.samsung.com/nl/offer/",
+          "published": null
+        }
+      ],
+      "type": "checkout",
+      "discount": "5%",
+      "expires": null,
+      "expired": false
+    },
+    {
+      "code": "NY271",
+      "country": "NL",
+      "firstSeen": "2027-01-02T11:47:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
+      "s26Ultra": false,
+      "prices": [
+        350
+      ],
+      "context": "Ontvang tijdelijk tot €350 voordeel met de code: NY271",
+      "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "De Samsung-deals en aanbieding voor je beste shopervaring | Samsung Nederland",
+          "url": "https://www.samsung.com/nl/offer/",
+          "published": null
+        }
+      ],
+      "type": "checkout",
+      "discount": "€350",
+      "expires": null,
+      "expired": false
+    },
+    {
+      "code": "SALE5",
+      "country": "NL",
+      "firstSeen": "2027-01-02T11:47:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
+      "s26Ultra": false,
+      "prices": [],
+      "context": "met code SALE5 op alle Monitoren",
+      "sources": [
+        {
+          "name": "Samsung.com NL offers",
+          "title": "Monitor aanbiedingen: Gaming & smart aanbiedingen | Samsung NL",
+          "url": "https://www.samsung.com/nl/offer/computing/",
+          "published": null
+        }
+      ],
+      "type": "checkout",
+      "discount": null,
+      "expires": null,
+      "expired": false
+    },
+    {
       "code": "PROMOTV",
       "country": "IT",
       "firstSeen": "2026-12-29T20:58:17+00:00",
@@ -139,7 +227,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2027-01-02T02:56:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
       "manual": true,
       "type": "benefits",
       "discount": "15%",
@@ -168,7 +256,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2027-01-02T02:56:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -191,7 +279,7 @@
         }
       ],
       "prices": [],
-      "lastSeen": "2027-01-02T02:56:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
       "manual": true,
       "type": "checkout",
       "discount": "10%",
@@ -205,7 +293,7 @@
       "code": "TVHOLIDAYS",
       "country": "NL",
       "firstSeen": "2026-12-14T09:48:04+00:00",
-      "lastSeen": "2027-01-02T02:56:40+00:00",
+      "lastSeen": "2027-01-02T11:47:40+00:00",
       "s26Ultra": false,
       "prices": [],
       "context": "TV and audio only, first purchase only. Doesn't work on phones.",
@@ -241,7 +329,7 @@
       "firstSeen": "2026-12-20T20:19:20+00:00"
     }
   ],
-  "lastRun": "2027-01-02T02:56:40+00:00",
+  "lastRun": "2027-01-02T11:47:40+00:00",
   "countries": [
     "NL",
     "IT"
@@ -251,22 +339,22 @@
       "id": "androidplanet",
       "name": "Android Planet",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 50
     },
     {
       "id": "androidworld",
       "name": "Androidworld",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 50
     },
     {
       "id": "galaxyclub",
       "name": "Galaxyclub",
       "country": "NL",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 10
     },
     {
       "id": "hdblog",
@@ -279,8 +367,8 @@
       "id": "mondomobileweb",
       "name": "MondoMobileWeb",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 15
     },
     {
       "id": "pepper-nl-hot",
@@ -300,14 +388,14 @@
       "id": "samsung-it-newsroom",
       "name": "Samsung Newsroom Italia",
       "country": "IT",
-      "status": "unchanged",
+      "status": "robots-unavailable",
       "items": 0
     },
     {
       "id": "samsung-nl-newsroom",
       "name": "Samsung Newsroom NL",
       "country": "NL",
-      "status": "unchanged",
+      "status": "robots-unavailable",
       "items": 0
     },
     {
@@ -323,8 +411,8 @@
       "name": "Samsung.com NL offers",
       "country": "NL",
       "status": "ok",
-      "items": 7,
-      "crawled": "6 of 13 linked pages this run"
+      "items": 11,
+      "crawled": "10 of 13 linked pages this run"
     },
     {
       "id": "smartphonology",
@@ -344,8 +432,8 @@
       "id": "tecnoandroid",
       "name": "TecnoAndroid",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 20
     },
     {
       "id": "tomshw",
@@ -365,8 +453,8 @@
       "id": "xiaomitoday",
       "name": "XiaomiToday",
       "country": "IT",
-      "status": "unchanged",
-      "items": 0
+      "status": "ok",
+      "items": 15
     }
   ]
 }
