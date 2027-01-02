@@ -5,8 +5,8 @@
     "www.samsung.com": "2026-12-20T07:01:40.342057+00:00"
   },
   "crawl": {
-    "samsung-it-offers": 16,
-    "samsung-nl-offers": 14
+    "samsung-it-offers": 14,
+    "samsung-nl-offers": 13
   },
   "http": {
     "https://androidworld.nl/feed/": {
@@ -59,16 +59,16 @@
       "modified": "Wed, 30 Dec 2026 15:10:39 GMT"
     },
     "https://www.hdblog.it/feed/": {
-      "etag": "82c8e8312178c5e605e2f6243bf24043",
-      "modified": "Fri, 01 Jan 2027 20:47:37 GMT"
+      "etag": "e62d0bb35234d3cd40602ffd8dc8d453",
+      "modified": "Sat, 02 Jan 2027 02:12:00 GMT"
     },
     "https://www.mondomobileweb.it/feed/": {
       "etag": "W/\"f6a83f35b7e7c7abc0fba37bdb172816-gzip\"",
       "modified": "Fri, 01 Jan 2027 10:30:59 GMT"
     },
     "https://www.samsung.com/it/offer/": {
-      "etag": "W/\"ddb03-66407ffce3260\"",
-      "modified": "Fri, 01 Jan 2027 20:29:39 GMT"
+      "etag": "W/\"ddb03-6640b0ba17360\"",
+      "modified": "Sat, 02 Jan 2027 00:07:42 GMT"
     },
     "https://www.samsung.com/it/offer/holiday/": {
       "etag": "W/\"85919-663fdcd55a228\"",
@@ -127,48 +127,48 @@
       "modified": "Fri, 01 Jan 2027 09:56:47 GMT"
     },
     "https://www.samsung.com/nl/offer/": {
-      "etag": "W/\"e00d6-6640796536788\"",
-      "modified": "Fri, 01 Jan 2027 20:00:09 GMT"
+      "etag": "W/\"e01d9-6640a9eaeb038\"",
+      "modified": "Fri, 01 Jan 2027 23:37:14 GMT"
     },
     "https://www.samsung.com/nl/offer/computing/": {
-      "etag": "W/\"90ab9-663ff29753b58\"",
-      "modified": "Fri, 01 Jan 2027 09:57:03 GMT"
+      "etag": "W/\"90bbf-6640bf91fe1d0\"",
+      "modified": "Sat, 02 Jan 2027 01:14:07 GMT"
     },
     "https://www.samsung.com/nl/offer/holiday/": {
-      "etag": "W/\"981ec-663fe391d9920\"",
-      "modified": "Fri, 01 Jan 2027 08:49:51 GMT"
+      "etag": "W/\"981ec-6640a76004278\"",
+      "modified": "Fri, 01 Jan 2027 23:25:52 GMT"
     },
     "https://www.samsung.com/nl/offer/home-appliances/": {
-      "etag": "W/\"92ac3-663fdcace6e90\"",
-      "modified": "Fri, 01 Jan 2027 08:19:00 GMT"
+      "etag": "W/\"90d99-6640a1f534b78\"",
+      "modified": "Fri, 01 Jan 2027 23:01:38 GMT"
     },
     "https://www.samsung.com/nl/offer/mobile/": {
-      "etag": "W/\"8824d-663fdfcc71870\"",
-      "modified": "Fri, 01 Jan 2027 08:32:59 GMT"
+      "etag": "W/\"8824d-6640bb6f89450\"",
+      "modified": "Sat, 02 Jan 2027 00:55:37 GMT"
     },
     "https://www.samsung.com/nl/offer/samsung-care-plus/": {
-      "etag": "W/\"9aa92-663fefa652aa8\"",
-      "modified": "Fri, 01 Jan 2027 09:43:54 GMT"
+      "etag": "W/\"9aa91-6640a4b8d4928\"",
+      "modified": "Fri, 01 Jan 2027 23:14:00 GMT"
     },
     "https://www.samsung.com/nl/offer/tvs-and-soundbars/": {
-      "etag": "W/\"94c2b-663fe38fbad88\"",
-      "modified": "Fri, 01 Jan 2027 08:49:49 GMT"
+      "etag": "W/\"94c2b-6640a6e248690\"",
+      "modified": "Fri, 01 Jan 2027 23:23:40 GMT"
     },
     "https://www.smartphonology.it/feed/": {
-      "etag": "\"de653be1441a81a6a25c5c73ba5fb05c\""
+      "etag": "\"8c0e1f96eb7412d2ba54fa0f736d6bda\""
     },
     "https://www.smartworld.it/feed": {
-      "modified": "Fri, 01 Jan 2027 19:54:14 GMT"
+      "modified": "Sat, 02 Jan 2027 01:57:00 GMT"
     },
     "https://www.tecnoandroid.it/feed/": {
       "modified": "Fri, 01 Jan 2027 20:10:00 GMT"
     },
     "https://www.tomshw.it/feed": {
-      "modified": "Fri, 01 Jan 2027 21:02:47 GMT"
+      "modified": "Sat, 02 Jan 2027 02:57:17 GMT"
     },
     "https://www.tuttoandroid.net/feed/": {
-      "etag": "\"cb2f3f33db2af753142b8af8498bc58a\"",
-      "modified": "Fri, 01 Jan 2027 16:09:03 GMT"
+      "etag": "\"fc3ca4dd819b1ea7aadb11ff8594b3e4\"",
+      "modified": "Fri, 01 Jan 2027 22:08:24 GMT"
     },
     "https://www.xiaomitoday.it/feed/": {
       "modified": "Fri, 01 Jan 2027 16:00:00 GMT"
